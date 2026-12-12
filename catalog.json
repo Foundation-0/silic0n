@@ -1,0 +1,20 @@
+{
+  "schema": "foundation-0.subject-catalog.v1",
+  "subject": "silic0n",
+  "domain": "computing",
+  "summary": "Pure science and research on computing technology and physical substrates (ML/AI-specific work lives in Moissanite-Labs).",
+  "tracker": "https://github.com/Foundation-0/f0/issues/79",
+  "entry_fields": [
+    "slug",
+    "path",
+    "kind",
+    "area",
+    "status",
+    "licence",
+    "origin_repo",
+    "origin_head_sha",
+    "how_to_check",
+    "owner"
+  ],
+  "entries": []
+}
