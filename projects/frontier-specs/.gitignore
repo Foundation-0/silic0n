@@ -1,0 +1,26 @@
+# Lean build cache
+lean/.lake/
+.lake/
+
+# Python caches & test artifacts
+__pycache__/
+*.py[cod]
+.pytest_cache/
+
+# Compiled binaries & model weights (ELF=0, WEIGHTS=0)
+build/
+*.so
+*.o
+*.a
+*.bin
+*.slqw
+*.slgb
+*.slhs
+*.slqi
+*.safetensors
+*.pt
+*.pth
+*.npy
+*.npz
+*.pkl
+*.tmp
