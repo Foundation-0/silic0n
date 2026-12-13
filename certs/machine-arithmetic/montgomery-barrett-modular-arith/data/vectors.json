@@ -1,0 +1,104 @@
+{
+  "groups": [
+    {
+      "carries": 0,
+      "limb": true,
+      "montgomery": true,
+      "n": 3329,
+      "products": 16387,
+      "sha256": "5b351a7ebd4a81837461a479e68cbc7fc0f84480d54781074a28278a668cac65",
+      "two_corrections": 4
+    },
+    {
+      "carries": 0,
+      "limb": true,
+      "montgomery": true,
+      "n": 8380417,
+      "products": 16387,
+      "sha256": "d605c0b8ff580311caa96527ee048fce52a2dbce509e7e638786ba51e75b3d15",
+      "two_corrections": 0
+    },
+    {
+      "carries": 0,
+      "limb": true,
+      "montgomery": true,
+      "n": 998244353,
+      "products": 16387,
+      "sha256": "ff9b60830e5c2af5cfdc516c4e15bf45ca50a23dad9e97aab842e79ffe18098c",
+      "two_corrections": 5
+    },
+    {
+      "carries": 0,
+      "limb": true,
+      "montgomery": true,
+      "n": 2147483647,
+      "products": 16387,
+      "sha256": "eb9aa2f08319b3a932d7d9e39a090b1d06447278b143fd86279a88b4150418fe",
+      "two_corrections": 0
+    },
+    {
+      "carries": 4164,
+      "limb": true,
+      "montgomery": true,
+      "n": 4294967291,
+      "products": 16387,
+      "sha256": "53e13a3b75acefc14777c26078dfa7c715d89bf446806b478db8bc12911e551f",
+      "two_corrections": 0
+    },
+    {
+      "carries": 4110,
+      "limb": true,
+      "montgomery": true,
+      "n": 4294967295,
+      "products": 16387,
+      "sha256": "2eeeb61967236328b28fdf86d2b4603e9ee5352cc02112bad28b5cad2a4d2976",
+      "two_corrections": 0
+    },
+    {
+      "carries": 0,
+      "limb": true,
+      "montgomery": false,
+      "n": 998244358,
+      "products": 16387,
+      "sha256": "caaca2ef85f48f33dcf997dc67838265f31e809b47a4b7b6d94440d755b56297",
+      "two_corrections": 28
+    },
+    {
+      "carries": 0,
+      "limb": true,
+      "montgomery": false,
+      "n": 1000000000,
+      "products": 16387,
+      "sha256": "0f58efc9ba4cbe6ea50fa19c654d74d92011dade2ed23bc150d0d78b683025f7",
+      "two_corrections": 2
+    },
+    {
+      "carries": 0,
+      "limb": true,
+      "montgomery": false,
+      "n": 16,
+      "products": 16387,
+      "sha256": "f8136181d33c13c1282d55cbeba1863d7c40553e6d7a082711342ea0dd8b5ba8",
+      "two_corrections": 0
+    },
+    {
+      "carries": 0,
+      "limb": true,
+      "montgomery": false,
+      "n": 2,
+      "products": 16387,
+      "sha256": "1bc275b60f4e0a5de5d2ef118f3af91ef85d897bbb160c603ffcf7ff66d6511b",
+      "two_corrections": 0
+    },
+    {
+      "carries": 0,
+      "limb": false,
+      "montgomery": false,
+      "n": 3329,
+      "products": 16387,
+      "sha256": "0ecea0fa39558692ab9fe7793d30967d613ef0876606a3f96063f558f3bd4f1c",
+      "two_corrections": 0
+    }
+  ],
+  "sha256": "fa631faeee63fbde3f1c9eba2f9cea536dd8f90405a1cf81f86460d2585c603f"
+}
