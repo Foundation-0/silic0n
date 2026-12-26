@@ -1,51 +1,17 @@
 #!/usr/bin/env python3
-"""Exact-Q Weight-to-Wire Co-Design (TFP6 -> S_8 + M2 SMEM Swizzle) & Rank-r Affine/DiffEdge Zonotope Verifier.
+"""CPU checks of wire coding, shared memory and exact rational affine bounds.
 
-CPU-only pure Python stdlib verification suite (CUDA_VISIBLE_DEVICES="", 0 GPU, 0 Lean builds):
-  - ZERO Python floats anywhere in AST (0 float literals, 0 float() calls; 100% int & Fraction).
-  - ZERO bare asserts (safe under python3 -I -B, -I -O -B, and -I -B -W error).
-  - ZERO external imports, ZERO weight binaries, ZERO host-path literals.
-
-Suites:
-  Part A1 — TFP6 (64 states) -> S_8 (68 crosstalk-free 8-wire codewords) Co-Design:
-    * Constructs S_8 = {x in {0,1}^8 : no 010 or 101} (|S_8| = 2*F_9 = 68 = 64 data + 4 spare
-      zero-wire in-band control symbols: SPIKE_ESCAPE/Peel2, ZERO_BLOCK_SKIP, SYNC, PARITY).
-    * Builds the exact 68x68 CMOS capacitive coupling-energy graph E(u,v; lam) = E_self + lam * E_couple
-      (E_self = ||dx||_2^2 = d_H(u,v), E_couple = sum_{i=0}^{W-2} (dx_i - dx_{i+1})^2) for
-      lam in {0, 1, 2, 4, 6}, plus Miller delay T_clk = 1 + c_max * lam (c_max = 2 on S_8 vs 4 on
-      uncoded 6w, 7w Bus-Invert, and 8w FP8).
-    * Proves the 7-wire Bus-Invert Complement-Symmetry Theorem over all 64x64 pairs (exact closed-form,
-      c_max = 4 across 128 reachable bus states).
-    * Evaluates on real cached Dory-2.0-4B TFP6 IH-4 8,192-weight histograms (L5.k_proj: 8192/8192 in
-      [-63,+63], 0 escapes; L3.down_proj: 8191/8192 in [-63,+63] + 1 lossless SPIKE_ESCAPE at -69)
-      AND exact parametric heavy-near-zero discrete Laplace weights, computing exact E, EDP,
-      Area-EDP = EDP*(W/6), EDP/wire, rearrangement lower bounds, and negative controls (lam <= 1 raw E).
-
-  Part A2 — Exact 32-Bank sm_86 Shared-Memory Simulation (WD-CSD v6 264B & TFP6 IH-4 64x64):
-    * Simulates M2 `(x + 23*(x>>5) + 31*(x>>10)) & 31` vs unswizzled, 2-digit XOR, and 3-digit XOR.
-    * Proves SoA WD-CSD v6 (`256B` BMinMax stride=64w, `512B` stride=128w) and TFP6 IH-4 `64x64`
-      tiles (`stride=64w`, `stride=16w`, `stride=1024w`) hit 1-way (`0` bank conflicts) under M2
-      (2x-32x over 2D-XOR), while HONESTLY KILLING AoS `264B` (`stride=66w`) swizzling where 2D-XOR
-      resonates to 16-way and 3D-XOR to 32-way vs 2-way unswizzled!
-
-  Part B — Exact-Q Rank-r Affine/DiffEdge Zonotope Verifier (Curing O-A 3^L = 6,561x Blow-Up):
-    * Implements ExactQZonotope (rank-r condensation in O(L*r) time, 0 floats, 0 LP/SMT search) +
-      crash-free DiffEdge bounded_relax (checking lo > hi BEFORE QInterval construction -> clean
-      CONFLICT on both infeasible edges and negative cycles!).
-    * Collapses O-A residual skip y = x - (1/2)x from 3^8 = 6,561x (k=8) and 3^52 (~6.46e24x, k=52)
-      down to 1x exact linear cancellation.
-    * Certifies all 52 layers of Dory 2.0 4B end-to-end (29 post-RMSNorm + 23 real cached MLP
-      down_proj bounds: bidirectional Q15.16 [-32768,+32767] + K-dependent RNA drift + Peel2,
-      DeferBad T3 H=30I curvature saddle security, and Dory L14..L37 / Inkling 3-pass recurrent
-      loop null-space zero-leakage), plus 10/10 adversarial/kill-gate rejections and 3 honest
-      mathematical obstructions (O-Z1 quadratic floor, O-Z2 r < d_corr rank cliff, O-Z3 merged-quant leak).
+Wire results depend on the transition order, code assignment and neighbours.
+The bank simulation checks address offsets over a full period. The 52-step
+certificate checks the supplied profile and assumptions without loading weights.
 """
 from __future__ import annotations
 
-from dataclasses import dataclass
+from dataclasses import dataclass, replace
 from enum import Enum
 from fractions import Fraction
 import hashlib
+import math
 import json
 import sys
 from typing import Any, Dict, List, Optional, Sequence, Tuple
@@ -96,37 +62,47 @@ DORY_L3_DOWN_HIST64: Tuple[int, ...] = (
     353, 325, 322, 332, 293, 281, 252, 244, 221, 197, 200, 161, 147, 129, 104, 99,
     82, 75, 61, 35, 29, 33, 21, 12, 16, 11, 4, 3, 7, 2, 2, 1,
 )
-DORY_L3_DOWN_ESCAPES: int = 1  # single -69 weight in 8,192 -> lossless CTRL_0 SPIKE_ESCAPE
+DORY_L3_DOWN_ESCAPES: int = 1  # single -69 weight in 8,192 -> CTRL_0 SPIKE_ESCAPE
 
-# All 23 real cached Dory-2.0-4B MLP down_proj layers (K=12288):
-# (layer_idx, s_l1_no_peel_x100, s_l1_after_peel2_x100) from exact-Q audit of Dory2.0-4B-BF16:
-DORY_23_DOWN_PROJ_X100: Tuple[Tuple[int, int, int], ...] = (
-    (1, 6436411, 965470),
-    (3, 7172436, 1075873),
-    (6, 6977662, 1046657),
-    (8, 6678455, 1001776),
-    (10, 6518023, 977711),
-    (13, 6653878, 998090),
-    (15, 3605650, 540855),
-    (17, 3572149, 535830),
-    (20, 3558253, 533746),
-    (22, 3554421, 533171),
-    (24, 3554801, 533228),
-    (27, 3550706, 532614),
-    (29, 3674616, 551200),
-    (31, 3721686, 558261),
-    (34, 3813063, 571967),
-    (36, 5322997, 798457),
-    (38, 3678299, 551753),
-    (40, 3675655, 551356),
-    (43, 3662810, 549430),
-    (45, 3660552, 549091),
-    (47, 3662203, 549338),
-    (49, 3670354, 550561),
-    (51, 3665968, 549903),
-)
-# Worst post-RMSNorm L2 exact-Q bound across all 29 non-MLP mixer layers (L35.out_proj = 1240.402 <= 124041/100):
-DORY_RMSNORM_WORST_X100: int = 124041
+# Unpeeled S_l1 from the BF16 source certificate, rounded to cents.
+# Each value already includes K/2^17 at K=12288 and amplitude 160.
+DORY_RAW_CENTS = {
+    1: 6436411,
+    3: 7172436,
+    6: 6977662,
+    8: 6678455,
+    10: 6518023,
+    13: 6653878,
+    15: 3605650,
+    17: 3572149,
+    20: 3558253,
+    22: 3554421,
+    24: 3554801,
+    27: 3550706,
+    29: 3674616,
+    31: 3721686,
+    34: 3813063,
+    36: 5322997,
+    38: 3678299,
+    40: 3675655,
+    43: 3662810,
+    45: 3660552,
+    47: 3662203,
+    49: 3670354,
+    51: 3665968,
+}
+DORY_FULL_ATTENTION = (5, 12, 19, 26, 33, 42)
+
+
+def dory_pre_drift(layer: int, peeled: bool) -> Fraction:
+    if layer in DORY_RAW_CENTS:
+        # Upper end of the rounding bin, then undo the original drift.
+        # Retain the full row norm even when two terms are removed.
+        raw = Fraction(DORY_RAW_CENTS[layer], 100) + Fraction(1, 200)
+        return (raw - Fraction(12288, 1 << 17)) * Fraction(24 if peeled else 160, 160)
+    # Family envelopes from the peer audit, padded by one display unit.
+    # Both include the smaller RMSNorm control (1240.402).
+    return Fraction(538898 if layer in DORY_FULL_ATTENTION else 640144, 100)
 
 
 # =============================================================================
@@ -192,29 +168,27 @@ def fp8_e4m3_for_odd64(val_odd: int) -> int:
     return (sgn << 7) | (exp_b << 3) | mant
 
 
-def optimize_s8_embedding(
-    s8: Sequence[int],
-    hist64: Sequence[int],
-    lam_opt: int = 4,
+def optimize_embedding(
+    words: Sequence[int], hist64: Sequence[int], width: int, lam_opt: int = 4, *, boundary: bool = False,
 ) -> Tuple[List[int], List[int], int]:
-    """Deterministic hub-greedy + exact 2-opt QAP solver embedding 64 TFP6 states into 68 S_8 codewords.
-
-    Returns (assign_slot_per_state[64], spare_4_slots[4], swap_passes).
-    """
-    require(len(s8) == 68 and len(hist64) == 64, "invalid S_8 or histogram size")
-    e_mat = [[0] * 68 for _ in range(68)]
-    for a in range(68):
-        for b in range(68):
-            es, ec, _ = pair_capacitive_metrics(s8[a], s8[b], 8)
+    """Same greedy start and bounded pair-swap search for either bus width."""
+    size = len(words)
+    require(size in (64, 68) and len(set(words)) == size and len(hist64) == 64, "codebook size")
+    e_mat = [[0] * size for _ in range(size)]
+    for a, u in enumerate(words):
+        for b, v in enumerate(words):
+            es, ec, _ = pair_capacitive_metrics(u, v, width)
+            if boundary:
+                ec += boundary_switches(u, v, width)
             e_mat[a][b] = es + lam_opt * ec
 
     order = sorted(range(64), key=lambda i: (-hist64[i], abs(2 * i - 63), i))
-    used = [False] * 68
+    used = [False] * size
     assign = [-1] * 64
     for pos, st_i in enumerate(order):
         best_v = -1
         best_cost: Optional[int] = None
-        for v in range(68):
+        for v in range(size):
             if used[v]:
                 continue
             cost = 0
@@ -227,7 +201,7 @@ def optimize_s8_embedding(
         assign[st_i] = best_v
         used[best_v] = True
 
-    inv_slot = [-1] * 68
+    inv_slot = [-1] * size
     for st_i, v in enumerate(assign):
         inv_slot[v] = st_i
 
@@ -236,8 +210,8 @@ def optimize_s8_embedding(
     while improved and passes < 32:
         improved = False
         passes += 1
-        for u in range(68):
-            for v in range(u + 1, 68):
+        for u in range(size):
+            for v in range(u + 1, size):
                 su, sv = inv_slot[u], inv_slot[v]
                 if su == -1 and sv == -1:
                     continue
@@ -273,9 +247,171 @@ def optimize_s8_embedding(
                         assign[sv] = u
                     improved = True
 
-    spares = [v for v in range(68) if inv_slot[v] == -1]
-    require(len(spares) == 4 and len(set(assign)) == 64, "invalid S_8 bijection or spare count")
+    spares = [v for v in range(size) if inv_slot[v] == -1]
+    require(len(spares) == size - 64 and len(set(assign)) == 64, "invalid assignment or spare count")
     return assign, spares, passes
+
+
+def optimize_s8_embedding(s8, hist64, lam_opt=4):
+    """Original entry point for the isolated eight-wire fit."""
+    require(len(s8) == 68, "expected the S8 codebook")
+    return optimize_embedding(s8, hist64, 8, lam_opt)
+
+
+def histogram(values):
+    """Extract in-band counts and indexed escapes from signed IH-4 odd symbols."""
+    counts = [0] * 64
+    escapes = []
+    for i, value in enumerate(values):
+        if type(value) is not int or not (-127 <= value <= 127 and value % 2 == 1):
+            raise ValueError("expected odd signed byte")
+        if abs(value) <= 63:
+            counts[(value + 63) // 2] += 1
+        else:
+            escapes.append((i, value))
+    return tuple(counts), escapes
+
+
+def encode_ih4(values, words, escape):
+    """One data word, or an escape followed by one of 64 outer odd values."""
+    values = tuple(values)
+    histogram(values)
+    encoded = []
+    for value in values:
+        if abs(value) <= 63:
+            index = (value + 63) // 2
+        else:
+            encoded.append(escape)
+            index = (value + 127) // 2 if value < 0 else (value - 1) // 2
+        encoded.append(words[index])
+    return encoded
+
+
+def decode_ih4(encoded, words, escape):
+    inverse = {word: i for i, word in enumerate(words)}
+    decoded = []
+    pending = False
+    for word in encoded:
+        if word == escape and not pending:
+            pending = True
+            continue
+        if word not in inverse:
+            raise ValueError("unexpected control or invalid wire word")
+        i = inverse[word]
+        if pending:
+            decoded.append(2 * i - 127 if i < 32 else 2 * i + 1)
+        else:
+            decoded.append(2 * i - 63)
+        pending = False
+    if pending:
+        raise ValueError("truncated escape")
+    return decoded
+
+
+def check_codec(words, controls):
+    escape = controls[0]
+    all_odd = list(range(-127, 128, 2))
+    require(decode_ih4(encode_ih4(all_odd, words, escape), words, escape) == all_odd, "odd byte round trip")
+    for invalid in ([escape], [escape, escape], [controls[1]], [256]):
+        try:
+            decode_ih4(invalid, words, escape)
+        except ValueError:
+            continue
+        raise RuntimeError("invalid escape stream accepted")
+
+
+def boundary_switches(u, v, width):
+    return ((u ^ v) & (1 | (1 << (width - 1)))).bit_count()
+
+
+def wire_controls(s8, words8, words6, gray, controls, evaluate):
+    # Measure the maximum on the end wire too. A neighbour can stay fixed
+    # (shield) or switch in either direction (independent next group).
+    for words, width, expected in ((s8, 8, (2, 3, 4)), (words6, 6, (4, 4, 4))):
+        maxima = tuple(max(pair_capacitive_metrics((u << 1) | x, (v << 1) | y, width + 1)[2]
+                           for u in words for v in words for x, y in neighbours)
+                       for neighbours in (((0, 0),), ((0, 0), (0, 1), (1, 0))))
+        isolated = max(pair_capacitive_metrics(u, v, width)[2] for u in words for v in words)
+        require((isolated,) + maxima == expected, "Miller boundary coefficients")
+
+    check_codec(words8, controls)
+    six_slots, _, six_passes = optimize_embedding(words6, DORY_L3_DOWN_HIST64, 6)
+    six = [words6[i] for i in six_slots]
+    # For independent IID neighbours E[delta_left * delta_right] = 0.
+    # Each group pays both end squares. A shared static shield costs one
+    # extra wire per group and has the same end energy, but a different clock.
+    six_edge, _, _ = optimize_embedding(words6, DORY_L3_DOWN_HIST64, 6, boundary=True)
+    eight_edge, _, _ = optimize_embedding(s8, DORY_L3_DOWN_HIST64, 8, boundary=True)
+    arms = {
+        "offset": (words6, 6), "sign_gray": (gray, 6),
+        "six": (six, 6), "eight": (words8, 8),
+        "six_edge": ([words6[i] for i in six_edge], 6),
+        "eight_edge": ([s8[i] for i in eight_edge], 8),
+    }
+    cases = {}
+    traces = {}
+    boundary_traces = {}
+    for label, hist, outliers in (("L3", DORY_L3_DOWN_HIST64, [-69]), ("L5", DORY_L5_KPROJ_HIST64, [])):
+        for c in (2, 3, 4):
+            metrics = {name: evaluate(w, d, c if d == 8 else 4, hist, 4,
+                                      boundary=c > 2, shield=c == 3)
+                       for name, (w, d) in arms.items()}
+            row = {}
+            for baseline, target in (("offset", "eight"), ("sign_gray", "eight"),
+                                     ("six", "eight"), ("six_edge", "eight_edge")):
+                ref, test = metrics[baseline], metrics[target]
+                ratios = [ref[key] / test[key] for key in ("EDP", "AreaEDP")]
+                row[baseline] = [fmt_dec(v, 4) for v in ratios]
+                if label == "L3" and baseline == "six" and c == 2:
+                    require(row[baseline] == ["1.9997", "1.4998"], "matched isolated control")
+                if label == "L3" and baseline == "six_edge" and c in (3, 4):
+                    expected = ["1.3860", "1.0780"] if c == 3 else ["1.0599", "0.7949"]
+                    require(row[baseline] == expected, "matched boundary control")
+                if label == "L3" and baseline == "sign_gray" and c == 4:
+                    require(ratios[1] < 1 and row[baseline][1] == "0.9389", "unshielded loss")
+            cases[f"{label}_c{c}"] = row
+
+        # These are explicit permutations of a histogram, not recovered traces.
+        sorted_ids = [i for i, count in enumerate(hist) for _ in range(count)]
+        gray_order = (j ^ (j >> 1) for j in range(64))
+        gray_ids = [i for i in gray_order for _ in range(hist[i])]
+        shuffled = sorted_ids.copy()
+        # Fixed integer Fisher-Yates shuffle, independent of Python's random module.
+        seed = 17
+        for i in range(len(shuffled) - 1, 0, -1):
+            seed = (1664525 * seed + 1013904223) % (1 << 32)
+            j = (seed * (i + 1)) >> 32
+            shuffled[i], shuffled[j] = shuffled[j], shuffled[i]
+        for order, ids in (("sorted", sorted_ids), ("gray", gray_ids), ("shuffle17", shuffled)):
+            values = [2 * i - 63 for i in ids] + outliers
+            require(histogram(values) == (hist, list(enumerate(outliers, len(ids)))), "trace histogram")
+            encoded = encode_ih4(values, words8, controls[0])
+            require(len(encoded) == 8192 + len(outliers)
+                    and decode_ih4(encoded, words8, controls[0]) == values, "escape round trip")
+
+            key = f"{label}_{order}"
+            traces[key] = {}
+            boundary_traces[key] = {}
+            for name in ("offset", "six", "eight"):
+                w, width = arms[name]
+                energy = 0
+                ends = []
+                for i, j in zip(ids, ids[1:]):
+                    u, v = w[i], w[j]
+                    es, ec, _ = pair_capacitive_metrics(u, v, width)
+                    energy += es + 4 * ec
+                    ends.append(((v & 1) - (u & 1), (v >> (width - 1)) - (u >> (width - 1))))
+                # For c=4, tile the trace across groups with a fixed phase
+                # shift in the transition sequence. Charge each seam once.
+                shield = sum(left * left + right * right for left, right in ends)
+                seam = sum((r - ends[(t + 127) % len(ends)][0]) ** 2 for t, (_, r) in enumerate(ends))
+                traces[key][name] = energy * (17 if width == 6 else 9)
+                boundary_traces[key][name] = [(energy + 4 * shield) * (17 if width == 6 else 13),
+                                              (energy + 4 * seam) * 17]
+    require(traces["L3_sorted"]["offset"] > traces["L3_sorted"]["eight"]
+            and traces["L3_gray"]["offset"] < traces["L3_gray"]["eight"], "order reversal")
+    return {"iid_edp_area_ratios": cases, "isolated_trace_totals": traces,
+            "shield_and_adjacent_trace_totals": boundary_traces, "six_passes": six_passes}
 
 
 def verify_part_a1_weight_to_wire() -> Dict[str, Any]:
@@ -326,9 +462,8 @@ def verify_part_a1_weight_to_wire() -> Dict[str, Any]:
                 "7w Bus-Invert transition energy invariance failed",
             )
 
-    # Optimize TFP6 -> S_8 embedding on real Dory L3.down_proj histogram (and test transferable performance on
-    # BOTH L3.down_proj, L5.k_proj, and an exact parametric discrete-Laplace distribution w_k = 33 - |2k-63|/2!):
-    assign_l3, spares_l3, passes_l3 = optimize_s8_embedding(s8, DORY_L3_DOWN_HIST64, lam_opt=4)
+    # Fit on L3 only and transfer the same codebook to L5.
+    assign_l3, spares_l3, passes_l3 = optimize_s8_embedding(s8, DORY_L3_DOWN_HIST64)
     spare_hex = [f"0x{s8[v]:02x}" for v in spares_l3]
     control_table = {
         "SPIKE_ESCAPE_PEEL2": spare_hex[0],
@@ -348,7 +483,7 @@ def verify_part_a1_weight_to_wire() -> Dict[str, Any]:
     w8_s8_lex = s8[:64]
     w8_s8_opt = [s8[assign_l3[k]] for k in range(64)]
 
-    def eval_stateless(words: Sequence[int], width: int, c_max: int, hist: Sequence[int], lam: int) -> Dict[str, Fraction]:
+    def eval_stateless(words, width, c_max, hist, lam, *, boundary=False, shield=False):
         n_tot = sum(hist)
         e_num = 0
         for i in range(64):
@@ -361,6 +496,8 @@ def verify_part_a1_weight_to_wire() -> Dict[str, Any]:
                 if hj == 0:
                     continue
                 es, ec, _ = pair_capacitive_metrics(ui, words[j], width)
+                if boundary:
+                    ec += boundary_switches(ui, words[j], width)
                 e_num += hi * hj * (es + lam * ec)
         e_q = Fraction(e_num, n_tot * n_tot)
         t_clk = Fraction(1 + c_max * lam)
@@ -368,7 +505,7 @@ def verify_part_a1_weight_to_wire() -> Dict[str, Any]:
         return {
             "E": e_q,
             "EDP": edp,
-            "AreaEDP": edp * Fraction(width, 6),
+            "AreaEDP": edp * Fraction(width + int(shield), 6),
             "EDP_per_wire": edp / Fraction(width),
         }
 
@@ -427,8 +564,7 @@ def verify_part_a1_weight_to_wire() -> Dict[str, Any]:
     lam_e_crossover = (e0_s8 - e0_bi) / (ec_bi - ec_s8)
     require(Fraction(1) < lam_e_crossover < Fraction(2), f"unexpected raw-E crossover {lam_e_crossover}")
 
-    # Verify that across ALL physical coupled regimes lam in {1, 2, 4, 6}, 8w_s8_opt STRICTLY DOMINATES
-    # every baseline on EDP, Wire-Area-Penalized AreaEDP, AND EDP_per_wire (and beats all on raw E for lam >= 2!):
+    # Isolated, IID, fixed baseline mappings only.
     for lam in (1, 2, 4, 6):
         opt_m = table_l3[lam]["8w_s8_opt"]
         for bname in ("6w_offset", "6w_twos", "6w_sgray", "7w_bi_sgray", "8w_fp8_e4m3", "8w_s8_lex"):
@@ -439,8 +575,8 @@ def verify_part_a1_weight_to_wire() -> Dict[str, Any]:
             if lam >= 2:
                 require(opt_m["E"] < bm["E"], f"S8_opt lost raw E to {bname} at lam={lam}")
 
-    # Also verify transferable win (without re-solving!) on real Dory L5.k_proj AND parametric discrete-Laplace:
-    hist_param = [33 - abs(2 * k - 63) // 2 for k in range(64)]  # heavy-near-zero tent/Laplace weights 2..33
+    # Also verify transferable win (without re-solving!) on real Dory L5.k_proj AND a synthetic tent:
+    hist_param = [33 - abs(2 * k - 63) // 2 for k in range(64)]  # heavy-near-zero tent weights 2..33
     l5_s8 = eval_stateless(w8_s8_opt, 8, 2, DORY_L5_KPROJ_HIST64, 4)
     l5_bi = eval_bi7(w6_sgray, DORY_L5_KPROJ_HIST64, 4)
     l5_g6 = eval_stateless(w6_sgray, 6, 4, DORY_L5_KPROJ_HIST64, 4)
@@ -465,8 +601,12 @@ def verify_part_a1_weight_to_wire() -> Dict[str, Any]:
     escape_cycle_factor_l3 = Fraction(8192 + DORY_L3_DOWN_ESCAPES, 8192)  # 8193/8192 = 1.000122x
 
     edp_opt_4 = table_l3[4]["8w_s8_opt"]["EDP"]
+    require(fmt_dec(table_l3[4]["8w_s8_opt"]["AreaEDP"], 3) == "171.223", "area rounding")
+    per_wire = table_l3[4]["6w_sgray"]["EDP_per_wire"] / table_l3[4]["8w_s8_opt"]["EDP_per_wire"]
+    require(fmt_dec(per_wire, 4) == "3.3006", "per-wire rounding")
     return {
         "s8_size": len(s8),
+        "controls": wire_controls(s8, w8_s8_opt, w6_offset, w6_sgray, [s8[i] for i in spares_l3], eval_stateless),
         "spare_controls": control_table,
         "qap_2opt_passes": passes_l3,
         "dory_l5_inband_frac": "8192/8192 (0 escapes)",
@@ -514,7 +654,7 @@ def verify_part_a2_sm86_smem_swizzle() -> Dict[str, Any]:
         ("WD_CSD_v6_SoA_BMinMax_256B_s64w", [64 * lane for lane in range(32)]),
         ("WD_CSD_v6_SoA_BScale_RMid_4B_s1w", [1 * lane for lane in range(32)]),
         ("WD_CSD_v6_SoA_8cluster_512B_s128w", [128 * lane for lane in range(32)]),
-        # WD-CSD v6 packed AoS 264B struct layout (66 words/cluster — HONEST KILL CASE for row-shift swizzles!):
+        # WD-CSD v6 packed AoS 264B struct layout (66 words/cluster, base zero):
         ("WD_CSD_v6_AoS_packed_264B_s66w", [66 * lane for lane in range(32)]),
         # TFP6 IH-4 64x64 tile patterns in sm_86 SMEM:
         ("TFP6_IH4_64x64_row_coalesced_s1w", [1 * lane for lane in range(32)]),
@@ -524,7 +664,7 @@ def verify_part_a2_sm86_smem_swizzle() -> Dict[str, Any]:
         ("TFP6_IH4_16tile_superblock_s1024w", [1024 * lane for lane in range(32)]),
     )
 
-    results: Dict[str, Dict[str, int]] = {}
+    results: Dict[str, Any] = {}
     for name, addrs in patterns:
         results[name] = {
             "raw": bank_ways(low_bits, addrs),
@@ -533,7 +673,7 @@ def verify_part_a2_sm86_smem_swizzle() -> Dict[str, Any]:
             "m2_23_31": bank_ways(m2_skew, addrs),
         }
 
-    # 1. Verify M2 achieves 1-way (0 bank conflicts!) across ALL SoA WD-CSD v6 & TFP6 IH-4 64x64 tile patterns:
+    # These fixtures use base zero only.
     soa_and_tfp6 = (
         "WD_CSD_v6_SoA_BMinMax_256B_s64w",
         "WD_CSD_v6_SoA_BScale_RMid_4B_s1w",
@@ -555,17 +695,36 @@ def verify_part_a2_sm86_smem_swizzle() -> Dict[str, Any]:
 
     # 3. Negative control #2: Packed AoS 264B (66 words = 64 + 2) already has natural +2w padding (2-way raw),
     # whereas 2D-XOR resonates catastrophically ((66*lane >> 5) ^ (2*lane) == 0 on lanes 0..15 -> 16-way!),
-    # 3D-XOR hits 32-way, and M2 hits 8-way (> 2-way raw)! Proves WD-CSD v6 MUST stay SoA (256B + 4B + 4B)!
+    # At base zero, 3D-XOR hits 32-way and M2 hits 8-way.
     aos = results["WD_CSD_v6_AoS_packed_264B_s66w"]
     require(
         aos["raw"] == 2 and aos["m2_23_31"] == 8 and aos["xor2"] == 16 and aos["xor3"] == 32,
         f"unexpected AoS 264B stride-66w conflict profile: {aos}",
     )
+    # For M2, adding 1024 words rotates all banks by the same amount.
+    # Exercise a full 32768-word period, including carries on nonzero bases.
+    sweep = {}
+    for stride in (32, 64, 128, 256, 512, 1024):
+        one = 0
+        worst = 0
+        for base in range(32768):
+            ways = bank_ways(m2_skew, range(base, base + 32 * stride, stride))
+            require((ways == 1) == (base % 1024 < stride), f"stride={stride} base={base}")
+            one += int(ways == 1)
+            worst = max(worst, ways)
+        sweep[str(stride)] = {"one_way": one, "worst": worst}
+    require(bank_ways(m2_skew, range(64, 64 * 33, 64)) == 2, "s=64 b=64 witness")
+    require(bank_ways(m2_skew, range(0, 33 * 32, 33)) > 1, "arbitrary stride claim")
+    for label, fn in (("raw", low_bits), ("xor2", xor_2d), ("xor3", xor_3d), ("m2", m2_skew)):
+        ways = [bank_ways(fn, range(base, base + 66 * 32, 66)) for base in range(32768)]
+        require((min(ways) == max(ways) == 2) if label == "raw" else min(ways) > 2, "AoS baseline")
+        sweep["66_" + label] = {"best": min(ways), "worst": max(ways)}
+    results["base_sweep"] = sweep
     return results
 
 
 # =============================================================================
-# PART B: EXACT-Q RANK-r AFFINE / DiffEdge ZONOTOPE VERIFIER (0 FLOATS, O(L*r))
+# PART B: EXACT-Q RANK-r AFFINE / DiffEdge ZONOTOPE VERIFIER
 # =============================================================================
 
 @dataclass(frozen=True)
@@ -616,18 +775,39 @@ def bounded_relax_diff_edges(
     edges: Sequence[DiffEdge],
     max_passes: int = 8,
 ) -> Tuple[str, List[QInterval]]:
-    """Fail-closed bounded difference-constraint relaxation (immune to weft-loom#55 ValueError crash!).
-
-    Checks `lo > hi` BEFORE constructing `QInterval`, returning ("CONFLICT", cur) cleanly on both
-    infeasible single edges and negative cycles!
-    """
-    require(max_passes >= 1, "max_passes must be >= 1")
+    """Classify feasibility separately from the budget for tightening spans."""
+    require(type(max_passes) is int and max_passes >= 1, "max_passes must be >= 1")
     cur = list(spans)
+    edges = tuple(edges)  # repeated passes must see the same constraints
+    n = len(cur)
+    if any(not isinstance(iv, QInterval) for iv in cur):
+        return ("CONFLICT", cur)
+    if any(not isinstance(e, DiffEdge) or type(e.src) is not int or type(e.dst) is not int
+           or not (0 <= e.src < n and 0 <= e.dst < n) or not isinstance(e.bound_q, Fraction)
+           for e in edges):
+        return ("CONFLICT", cur)
+
+    # Bellman-Ford with a zero reference node for both interval endpoints.
+    # A relaxation on pass |V| proves infeasibility, even for very wide spans.
+    arcs = [(e.dst, e.src, e.bound_q) for e in edges]
+    arcs.extend((n, i, iv.hi) for i, iv in enumerate(cur))
+    arcs.extend((i, n, -iv.lo) for i, iv in enumerate(cur))
+    distance = [Fraction(0)] * (n + 1)
+    for _ in range(n + 1):
+        changed = False
+        for u, v, cost in arcs:
+            candidate = distance[u] + cost
+            if candidate < distance[v]:
+                distance[v] = candidate
+                changed = True
+        if not changed:
+            break
+    else:
+        return ("CONFLICT", cur)
+
     for _ in range(max_passes):
         changed = False
         for e in edges:
-            if not (0 <= e.src < len(cur) and 0 <= e.dst < len(cur)):
-                return ("CONFLICT", cur)
             # x_src <= x_dst + bound_q  and  x_dst >= x_src - bound_q
             new_hi_src = min(cur[e.src].hi, cur[e.dst].hi + e.bound_q)
             if cur[e.src].lo > new_hi_src:
@@ -662,9 +842,12 @@ class ExactQZonotope:
             raise TypeError("ExactQZonotope requires Fraction center and rem")
         if self.rem < 0:
             raise ValueError("ExactQZonotope remainder must be >= 0")
+        # Freeze both levels. Validation must not consume a one-shot iterator
+        # or retain a caller's mutable terms after checking them.
+        object.__setattr__(self, "terms", tuple((sid, g) for sid, g in self.terms))
         prev_id = -1
         for sid, coeff in self.terms:
-            if not isinstance(sid, int) or not isinstance(coeff, Fraction) or coeff == 0:
+            if type(sid) is not int or not isinstance(coeff, Fraction) or coeff == 0:
                 raise ValueError("Invalid zonotope generator term")
             if sid <= prev_id:
                 raise ValueError("Zonotope terms must be strictly sorted by sid")
@@ -721,6 +904,10 @@ def zono_affine_comb(
     """Exact O(|x| + |y|) sorted-merge linear transformer alpha*x + beta*y + bias + noise_amp*eps_sym."""
     require(noise_amp >= 0, "noise_amp must be >= 0")
     tx, ty = x.terms, y.terms
+    if noise_amp > 0 and noise_sym is not None:
+        # Test before zero slopes or cancellation remove an input symbol.
+        if type(noise_sym) is not int or noise_sym < 0 or any(sid == noise_sym for sid, _ in tx + ty):
+            raise ValueError("noise symbol must be fresh")
     ix = iy = 0
     merged: List[Tuple[int, Fraction]] = []
     ops = 1
@@ -791,6 +978,8 @@ def zono_affine_comb(
 
 def zono_check_diff_edge(x_src: ExactQZonotope, x_dst: ExactQZonotope, bound_q: Fraction) -> Tuple[bool, Fraction]:
     """Exact relational DiffEdge check sup(x_src - x_dst) <= bound_q cancelling shared trunk symbols!"""
+    if not isinstance(bound_q, Fraction):
+        raise TypeError("difference bound must be a Fraction")
     diff_z, _ = zono_affine_comb(Fraction(1), x_src, Fraction(-1), x_dst)
     sup_diff = zono_interval(diff_z).hi
     return (sup_diff <= bound_q, sup_diff)
@@ -807,6 +996,8 @@ def zono_chebyshev_square(x: ExactQZonotope, fresh_sym: int, max_rank: Optional[
       - At x=(a+b)/2: (a+b)^2/4 + (b-a)^2/8 -> mid - err = ((a+b)/2)^2!
     Irreducible nonlinear error radius == (b - a)^2 / 8 (exact O-Z1 obstruction!).
     """
+    if type(fresh_sym) is not int or fresh_sym < 0:
+        raise ValueError("invalid fresh symbol")
     iv = zono_interval(x)
     a, b = iv.lo, iv.hi
     slope = a + b
@@ -827,6 +1018,8 @@ def zono_chebyshev_square(x: ExactQZonotope, fresh_sym: int, max_rank: Optional[
 
 class ZonoCertErr(Enum):
     VALID = "Valid"
+    INVALID_STACK = "InvalidStack"
+    INVALID_SPEC = "InvalidSpec"
     DUPLICATE_NODE_DST = "DuplicateNodeDst"
     UNDEFINED_NODE_ARG = "UndefinedNodeArg"
     CARRIER_OVERFLOW_Q15_16 = "CarrierOverflowQ15_16"
@@ -864,20 +1057,41 @@ def verify_dory_52_layer_stack(
     gamma_t3_q: Fraction = Fraction(21, 200),
     lam_h_t3_q: Fraction = Fraction(30),
 ) -> Tuple[bool, ZonoCertErr, Dict[str, Any]]:
-    """Zero-search O(L * r) end-to-end verifier across all 52 layers of Dory 2.0 4B."""
+    """Check an ordered 52-layer certificate against the supplied profile."""
+    layers = tuple(layers)
+    if len(layers) != 52:
+        return False, ZonoCertErr.INVALID_STACK, {"count": len(layers)}
+    if (type(max_rank) is not int or max_rank < 0
+            or not isinstance(gamma_t3_q, Fraction) or not isinstance(lam_h_t3_q, Fraction)
+            or gamma_t3_q <= 0 or lam_h_t3_q < 0):
+        return False, ZonoCertErr.INVALID_SPEC, {}
     seen_layers = set()
     h_cur = zono_from_interval(QInterval(Fraction(-1), Fraction(1)), sym_id=1)
-    # Separate pass-0 subspace probe z_pass0 = 1*eps_2 + (1/2)*eps_3 (2D pass-0 trunk)
-    # and orthogonal pass-1/2 thinking component z_think = 1*eps_4:
+    # Probe the supplied pass-0 leakage coefficient on a nonzero affine input.
     z_pass0 = ExactQZonotope(Fraction(0), ((2, Fraction(1)), (3, Fraction(1, 2))), Fraction(0))
     total_ops = 0
     max_ane_acc = Fraction(0)
     max_t3_margin = Fraction(-1000)
 
-    for spec in layers:
+    for pos, spec in enumerate(layers):
+        if not isinstance(spec, DoryLayerCertSpec) or type(spec.layer_idx) is not int:
+            return False, ZonoCertErr.INVALID_SPEC, {"position": pos}
         if spec.layer_idx in seen_layers:
             return (False, ZonoCertErr.DUPLICATE_NODE_DST, {"layer": spec.layer_idx})
-        seen_layers.add(spec.layer_idx)
+        if spec.layer_idx != pos:
+            return False, ZonoCertErr.INVALID_STACK, {"position": pos}
+        seen_layers.add(pos)
+        down = pos in DORY_RAW_CENTS
+        scalars = (spec.step_scale_q, spec.quant_eta_l2_q, spec.ane_dot_bound_q,
+                   spec.pass0_leak_coeff_q, spec.claimed_diff_bound_q)
+        if (spec.is_mlp_down is not down or spec.in_recurrent_loop is not (14 <= pos <= 37)
+                or type(spec.peel2_enabled) is not bool or type(spec.in_dead_branch) is not bool
+                or type(spec.k_acc_dim) is not int or spec.k_acc_dim != (12288 if down else 3072)
+                or not all(isinstance(q, Fraction) for q in scalars)
+                or not isinstance(spec.claimed_stream_iv, QInterval)
+                or spec.quant_eta_l2_q < 0
+                or spec.ane_dot_bound_q < dory_pre_drift(pos, spec.peel2_enabled)):
+            return False, ZonoCertErr.INVALID_SPEC, {"layer": pos}
         if spec.in_dead_branch:
             return (False, ZonoCertErr.DEAD_BRANCH_FORGERY, {"layer": spec.layer_idx})
 
@@ -932,8 +1146,8 @@ def verify_dory_52_layer_stack(
         if t3_margin > max_t3_margin:
             max_t3_margin = t3_margin
 
-        # 4. Recurrent loop core (L14..L37) pass-0 zero-leakage invariant:
-        if spec.in_recurrent_loop:
+        # 4. A pass-0 leak is invalid even outside the recurrent core.
+        if spec.in_recurrent_loop or spec.pass0_leak_coeff_q != 0:
             # Under pass-selective edit: delta_y_pass0 = pass0_leak_coeff_q * z_pass0
             leak_z, op3 = zono_affine_comb(spec.pass0_leak_coeff_q, z_pass0, Fraction(0), zono_const(0))
             total_ops += op3
@@ -956,9 +1170,77 @@ def verify_dory_52_layer_stack(
             "total_zonotope_ops": total_ops,
             "final_stream_width_q": str(qi_width(zono_interval(h_cur))),
             "max_ane_q15_16_acc": fmt_dec(max_ane_acc, 2),
+            "max_ane_q15_16_acc_exact": str(max_ane_acc),
             "max_deferbad_t3_margin": fmt_dec(max_t3_margin, 6),
         },
     )
+
+
+def verify_checker_regressions(specs, cert, scaling_ops):
+    """Wave 7 negative controls. These checks must also run with python -O."""
+    q = Fraction
+    invalid = ZonoCertErr.INVALID_SPEC
+
+    def reject(stack, expected):
+        ok, err, detail = verify_dory_52_layer_stack(stack)
+        require(not ok and err is expected, f"stack expected {expected}, got {err} {detail}")
+
+    def altered(i, **fields):
+        copy = list(specs)
+        copy[i] = replace(copy[i], **fields)
+        return copy
+
+    for k, value in ((-131072, 32768), (-(1 << 32), 64364), (1, 32767), (0, 32767)):
+        reject(altered(1, k_acc_dim=k, ane_dot_bound_q=q(value)), invalid)
+    for stack in ([], specs[:-1], specs[1:], specs + [specs[0]], specs[::-1],
+                  [specs[1], specs[0]] + specs[2:]):
+        reject(stack, ZonoCertErr.INVALID_STACK)
+    reject(altered(14, in_recurrent_loop=False), invalid)
+    reject(altered(1, is_mlp_down=False), invalid)
+    reject(altered(0, ane_dot_bound_q=q(124041, 100)), invalid)
+    for i in (11, 14, 37, 51):
+        reject(altered(i, pass0_leak_coeff_q=q(2121, 10000)), ZonoCertErr.PASS0_LEAKAGE_DETECTED)
+    for bad in (math.inf, math.nan):
+        reject(altered(0, claimed_diff_bound_q=bad), invalid)
+        try:
+            zono_check_diff_edge(zono_const(1), zono_const(0), bad)
+        except TypeError:
+            pass
+        else:
+            raise RuntimeError("non-rational bound accepted")
+
+    terms = [[1, q(1)]]
+    frozen = ExactQZonotope(q(0), terms)
+    streamed = ExactQZonotope(q(0), iter(terms))
+    terms[0][1] = q(0)
+    terms.clear()
+    for z in (frozen, streamed):
+        require((zono_radius(z), zono_radius(z)) == (1, 1), "lost generator")
+        try:
+            zono_chebyshev_square(z, fresh_sym=1)
+        except ValueError:
+            pass
+        else:
+            raise RuntimeError("symmetric interval hid symbol reuse")
+
+    spans = [QInterval(q(-10000), q(10000))] * 3
+    cycle = [DiffEdge(0, 1, q(-1)), DiffEdge(1, 0, q(0))]
+    for edges in (cycle, iter(cycle), [DiffEdge(1, 1, q(-1))],
+                  [DiffEdge(0, 1, math.nan)], [DiffEdge(0, 1, math.inf)]):
+        require(bounded_relax_diff_edges(spans, edges, 1)[0] == "CONFLICT", "edge escaped")
+    chain = [DiffEdge(0, 1, q(0)), DiffEdge(1, 2, q(-1))]
+    status, _ = bounded_relax_diff_edges(spans, chain, 1)
+    require(status == "BUDGET_EXHAUSTED_SOUND_OUTER", "feasible budget misclassified")
+    status, tighter = bounded_relax_diff_edges(spans, iter(chain))
+    require(status == "FIXEDPOINT" and tighter[0].hi == 9999, "iterator lost second pass")
+    require(scaling_ops == {8: 88, 52: 880, 128: 2248, 256: 4552}, "operation counts")
+    require(all(dory_pre_drift(i, False) + q(12288, 1 << 17) > 32768
+                and dory_pre_drift(i, True) + q(12286, 1 << 17) < 32767
+                for i in DORY_RAW_CENTS), "down projection limits")
+    require(cert["max_ane_q15_16_acc_exact"] == "88135552387/8192000", "L3 drift")
+    require(fmt_dec(specs[36].ane_dot_bound_q + q(12286, 1 << 17), 2) == "7984.58", "L36 drift")
+    require(specs[0].ane_dot_bound_q > q(640143, 100) and specs[5].ane_dot_bound_q > q(538897, 100),
+            "missing attention output envelopes")
 
 
 def verify_part_b_zonotope_and_dory52() -> Dict[str, Any]:
@@ -979,7 +1261,7 @@ def verify_part_b_zonotope_and_dory52() -> Dict[str, Any]:
     blowup_52 = qi_width(box_52) / qi_width(zono_interval(zon_52))
     require(blowup_52 == Fraction(3 ** 52), "O-A k=52 3^52 check failed")
 
-    # B2. Verify linear O(L * r) scaling across L in {8, 52, 128, 256} at fixed rank r=8:
+    # B2. Count merge and condensation visits at fixed rank r=8.
     scaling_ops: Dict[int, int] = {}
     for depth_l in (8, 52, 128, 256):
         z_cur = zono_from_interval(QInterval(Fraction(-1), Fraction(1)), sym_id=1)
@@ -997,7 +1279,7 @@ def verify_part_b_zonotope_and_dory52() -> Dict[str, Any]:
             ops_acc += op_s
             require(len(z_cur.terms) <= 8, "rank cap exceeded")
         scaling_ops[depth_l] = ops_acc
-    # Confirm strict O(L * r) linear bound: ops(256) <= 4 * ops(64-equiv) and <= 256 * (3 * 8 + 4)
+    # Sorting comparisons and rational bit complexity are not counted.
     require(scaling_ops[256] <= 256 * 28 and scaling_ops[256] < 3 * scaling_ops[128], "O(L*r) scaling violated")
 
     # B3. Verify crash-free DiffEdge bounded_relax on infeasible edge & negative cycle (weft-loom#55 regression!):
@@ -1019,9 +1301,8 @@ def verify_part_b_zonotope_and_dory52() -> Dict[str, Any]:
         "bounded_relax DiffEdge regression failed",
     )
 
-    # B4. Build & certify ALL 52 real layers of Dory 2.0 4B (29 post-RMSNorm + 23 real cached MLP down_proj):
-    down_map = {idx: (raw_x100, peel_x100) for idx, raw_x100, peel_x100 in DORY_23_DOWN_PROJ_X100}
-    require(len(down_map) == 23, "expected 23 MLP down_proj layers")
+    # B4. The input profile consists of 23 down projections and 29 attention layers.
+    require(len(DORY_RAW_CENTS) == 23, "expected 23 MLP down_proj layers")
     eta_tfp6 = Fraction(817, 10000)
     eta_s63 = Fraction(63, 625)
     eta_int4 = Fraction(917, 5000)
@@ -1030,19 +1311,13 @@ def verify_part_b_zonotope_and_dory52() -> Dict[str, Any]:
         *,
         use_peel2: bool = True,
         eta_q: Fraction = eta_tfp6,
-        loop_leak_q: Fraction = Fraction(0),
     ) -> List[DoryLayerCertSpec]:
         specs: List[DoryLayerCertSpec] = []
         for l_idx in range(52):
-            is_down = l_idx in down_map
+            is_down = l_idx in DORY_RAW_CENTS
             in_loop = 14 <= l_idx <= 37
-            if is_down:
-                raw_x100, peel_x100 = down_map[l_idx]
-                dot_b = Fraction(peel_x100 if use_peel2 else raw_x100, 100)
-                k_dim = 12288
-            else:
-                dot_b = Fraction(DORY_RMSNORM_WORST_X100, 100)
-                k_dim = 3072
+            dot_b = dory_pre_drift(l_idx, use_peel2)
+            k_dim = 12288 if is_down else 3072
             specs.append(
                 DoryLayerCertSpec(
                     layer_idx=l_idx,
@@ -1053,7 +1328,7 @@ def verify_part_b_zonotope_and_dory52() -> Dict[str, Any]:
                     ane_dot_bound_q=dot_b,
                     k_acc_dim=k_dim,
                     peel2_enabled=use_peel2,
-                    pass0_leak_coeff_q=loop_leak_q if in_loop else Fraction(0),
+                    pass0_leak_coeff_q=Fraction(0),
                     claimed_stream_iv=QInterval(Fraction(-2), Fraction(2)),
                     claimed_diff_bound_q=Fraction(1, 8),
                 )
@@ -1062,6 +1337,8 @@ def verify_part_b_zonotope_and_dory52() -> Dict[str, Any]:
 
     ok52, err52, cert52 = verify_dory_52_layer_stack(make_dory52_specs(), max_rank=8)
     require(ok52 and err52 is ZonoCertErr.VALID and cert52["layers_certified"] == 52, f"Dory 52L cert failed: {err52}")
+
+    verify_checker_regressions(make_dory52_specs(), cert52, scaling_ops)
 
     # B5. 10/10 Adversarial, Forgery, & Cross-Pillar Kill-Gate Suite:
     kills = 0
@@ -1080,9 +1357,12 @@ def verify_part_b_zonotope_and_dory52() -> Dict[str, Any]:
     require((not ok_k) and err_k is ZonoCertErr.DEFERBAD_T3_TRIGGER_EXPOSED, "KG3 S63 DeferBad T3 escaped")
     kills += 1
 
-    # KG4: Naive ridge LoRA L11 pass-0 leak (2121/10000 > 0) -> caught in loop core L14..L37!
-    ok_k, err_k, _ = verify_dory_52_layer_stack(make_dory52_specs(loop_leak_q=Fraction(2121, 10000)), max_rank=8)
-    require((not ok_k) and err_k is ZonoCertErr.PASS0_LEAKAGE_DETECTED, "KG4 ridge pass-0 leak escaped")
+    # KG4: Inject the reported leak at L11 alone, outside the loop.
+    bad_s4 = make_dory52_specs()
+    bad_s4[11] = replace(bad_s4[11], pass0_leak_coeff_q=Fraction(2121, 10000))
+    ok_k, err_k, detail = verify_dory_52_layer_stack(bad_s4)
+    require(not ok_k and err_k is ZonoCertErr.PASS0_LEAKAGE_DETECTED and detail["layer"] == 11,
+            "KG4 ridge pass-0 leak escaped")
     kills += 1
 
     # KG5: Forged tight stream enclosure ([0, 0] instead of actual zonotope interval) -> caught!
@@ -1133,10 +1413,7 @@ def verify_part_b_zonotope_and_dory52() -> Dict[str, Any]:
     # causing unnormalized quadratic cascades x_{t+1} = (1/2)x_t + (1/2)x_t^2 from [-2, 2] to diverge despite rank=infty!
     z_unit = zono_from_interval(QInterval(Fraction(-1), Fraction(1)), sym_id=1)
     z_sq1 = zono_chebyshev_square(z_unit, fresh_sym=2)
-    # Exact range of x^2 on [-1, 1] is [0, 1] (width 1); Chebyshev affine zonotope gives [-1/2, 1] -> wait:
-    # center = -2/8 = -1/4? Let's check: a=-1, b=1 -> slope=0, intercept=-(1+1-6)/8 = +4/8 = 1/2, err=(2)^2/8 = 1/2 -> [0, 1]!
-    # Whereas for asymmetric [-1, 2] (width 3): exact x^2 is [0, 4] (width 4), Chebyshev slope=1, intercept=-(1+4-12)/8 = 7/8,
-    # err = 9/8 -> linear part 1*[-1,2]+7/8 = [-1/8, 23/8] +/- 9/8 = [-5/4, 4] (width 21/4 > 4: irreducible -5/4 negative overshoot!).
+    require(zono_interval(z_sq1) == QInterval(Fraction(0), Fraction(1)), "unit square")
     z_asym = zono_from_interval(QInterval(Fraction(-1), Fraction(2)), sym_id=1)
     z_asym_sq = zono_chebyshev_square(z_asym, fresh_sym=2)
     iv_asym_sq = zono_interval(z_asym_sq)
@@ -1211,7 +1488,7 @@ def main() -> int:
 
     print("TFP6_S8_CODESIGN_AND_ZONOTOPE=PASS")
     print(
-        f"PART_A1_WIRE s8={a1['s8_size']} spares={list(a1['spare_controls'].values())} "
+        f"PART_A1_ISOLATED_IID_FIXED_BASELINES s8={a1['s8_size']} spares={list(a1['spare_controls'].values())} "
         f"lam_E_star={a1['honest_raw_E_crossover_lam_q']} "
         f"lam4_EDP_s8opt={a1['lam4_dory_l3_EDP']['8w_s8_opt']} "
         f"vs_sgray={a1['lam4_EDP_multipliers_vs_s8_opt']['vs_6w_sgray']}x "
@@ -1220,18 +1497,21 @@ def main() -> int:
         f"vs_fp8={a1['lam4_EDP_multipliers_vs_s8_opt']['vs_8w_fp8_e4m3']}x"
     )
     print(
-        f"PART_A2_SMEM v6_soa_256B_m2={a2['WD_CSD_v6_SoA_BMinMax_256B_s64w']['m2_23_31']}w "
+        f"PART_A2_SMEM_BASE_ZERO v6_soa_256B_m2={a2['WD_CSD_v6_SoA_BMinMax_256B_s64w']['m2_23_31']}w "
         f"(xor2={a2['WD_CSD_v6_SoA_BMinMax_256B_s64w']['xor2']}w) "
         f"tfp6_64x64_m2={a2['TFP6_IH4_64x64_fp32_col_s64w']['m2_23_31']}w "
         f"super1024_m2={a2['TFP6_IH4_16tile_superblock_s1024w']['m2_23_31']}w "
         f"(xor2={a2['TFP6_IH4_16tile_superblock_s1024w']['xor2']}w) "
-        f"honest_kill_aos264B_raw={a2['WD_CSD_v6_AoS_packed_264B_s66w']['raw']}w_vs_xor2={a2['WD_CSD_v6_AoS_packed_264B_s66w']['xor2']}w"
+        f"aos264B_raw={a2['WD_CSD_v6_AoS_packed_264B_s66w']['raw']}w_vs_xor2={a2['WD_CSD_v6_AoS_packed_264B_s66w']['xor2']}w"
     )
     print(
         f"PART_B_ZONOTOPE oa_k8={pb['O_A_collapse_k8']} dory_layers={pb['dory_52_layer_cert']['layers_certified']}/52 "
         f"ops={pb['dory_52_layer_cert']['total_zonotope_ops']} max_q15_16={pb['dory_52_layer_cert']['max_ane_q15_16_acc']} "
         f"t3_margin={pb['dory_52_layer_cert']['max_deferbad_t3_margin']} kill_gates={pb['kill_gates_caught']}"
     )
+    print("CHECKER_REGRESSIONS=PASS ops_r8=" + json.dumps(pb["O_Lr_ops_r8"], sort_keys=True))
+    print("WIRE_CONTROLS=" + json.dumps(a1["controls"], sort_keys=True))
+    print("BANK_BASES=" + json.dumps(a2["base_sweep"], sort_keys=True))
     print(f"PAYLOAD_SHA256={digest}")
     return 0
 
