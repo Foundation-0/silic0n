@@ -8,13 +8,15 @@ Exact rational (`fractions.Fraction`, zero Python floats, zero external dependen
 
 - **Sparse tensor activation bus:** on sparse activations (`p_nz = 1/10`, `C = 16`), a dot-header plus held Bus-Invert encoding cuts wire flips `9728/5337` (`~1.8227x`) and active bus cycles `80/13` (`~6.1538x`).
 
-- **3-digit odd-radix 32-bank SRAM swizzle:** `(x + 23*(x>>5) + 31*(x>>10)) & 31` is row-bijective, `1`-way conflict-free across all power-of-2 strides `2^0..2^10`, and `8`-way worst-case across all `1024x1024` strides and bases (`4.00x` better than `2D-XOR`'s `32`-way at `S = 1024`; Fibonacci `21, 13` hits `15`-way).
+- **3-digit 32-bank SRAM swizzle.** `(x + 23*(x>>5) + 31*(x>>10)) & 31` maps each aligned row to 32 distinct banks. At base zero it is `1`-way at strides `2^0..2^10`. The worst case is `8`-way across strides `1..1024` and bases `0..1023`, which cover all conflict patterns.
+
+  Two-digit XOR reaches `32`-way at stride `1024`. The Fibonacci skew `(21, 13)` reaches `15`-way at base zero and `16`-way at stride `527`, base `15`.
 
 - **Rolling `C=8` pipeline jitter slack:** depth-8 rolling eliminates `224/224` stalls (`7744.50 -> 4400.25` cycles, `1.760x` over `wait_group 0`, `2.294x` over `C=2`). Under `+128`-cycle DRAM jitter, `C=6` slack (`[61.75, 70.75]` cyc) leaks to `4439.50` cycles whereas `C=8` slack (`[189.75, 198.75]` cyc) absorbs it with zero bubble, resolving why prior GPU timing measured `C=8` (`4490`) faster than `C=6` (`4506`).
 
 - **Zero-wire coset-leader tag ECC:** flipping 1 of `M <= n` bits carries `floor(log2 M)` tag bits through unchanged XOR syndrome trees. On `[16,11,4]` (`M = 4`, `+2` tag bits), `D_1 = 1` and `D_2 = 4/5` (`80.0%`). On distance `d >= 6` (`M = 64`, `+6` tag bits), `D_1 = 1`, `D_2_total = 31/32` (`96.875%`), and `D_2_primary = 1` (`0%` silent primary corruption).
 
-- **Embedded exact-rational zero-search certificates:** certifies `4/4` pipeline/coding claims and rejects `6/6` adversarial forgeries with zero floats and zero SMT search.
+- **Embedded exact-rational certificates.** The checker verifies `4/4` pipeline and coding claims and rejects `8/8` invalid certificates without floating point or solver search.
 
 ## Five negative controls (baselines not beaten)
 

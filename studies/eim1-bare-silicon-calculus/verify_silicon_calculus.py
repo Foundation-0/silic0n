@@ -48,7 +48,7 @@ using pure Python 3 stdlib (exact `int` / `fractions.Fraction`, seeded PRNG, zer
 
   Suite 5 (Axis C3 - Embedded Exact-Q Zero-Search `Mode.Infer -> Mode.Check` Certificates):
     - Emits & linearly replays 4 exact-Q hardware certificates (0 floats, 0 search, 0 assume)
-      plus 6/6 adversarial certificate-forgery fault controls.
+      plus 8/8 adversarial certificate-forgery fault controls.
 """
 
 from __future__ import annotations
@@ -178,7 +178,7 @@ def mode_infer(name: str, nodes: Sequence[IRNode], obligations: Sequence[Obligat
 def mode_check(cert: SiliconCert) -> Tuple[bool, CertErr]:
     verified: Dict[str, QInterval] = {}
     for n in cert.nodes:
-        if n.dst not in cert.claimed_env:
+        if n.dst in verified or n.dst not in cert.claimed_env or any(arg not in verified for arg in n.args):
             return (False, CertErr.INTERVAL_UNSOUND)
         claimed = cert.claimed_env[n.dst]
         exact = eval_ir_node(n, verified)
@@ -373,18 +373,18 @@ def verify_suite_2_smem_swizzling() -> Dict[str, int]:
     # - 1-way across ALL power-of-two strides 2^0 .. 2^10 (1..1024)
     for k in range(11):
         require(bank_ways_32(skew_opt, 1 << k) == 1, f"skew_opt failed power-of-two stride 2^{k}")
-    # - Exact worst-case across all strides 1..1024 (aligned base 0 AND representative unaligned bases 0..31, 64..1023 step 31)
+    # - Exact worst case across strides 1..1024 and bases 0..1023.
+    # Adding 1024 to a base adds 31 mod 32 to every bank, so these bases cover all conflict patterns.
     worst_opt_aligned = max(bank_ways_32(skew_opt, s, 0) for s in range(1, 1025))
     worst_fib_aligned = max(bank_ways_32(skew_fib, s, 0) for s in range(1, 1025))
-    # Notice: bank_ways_32(skew_opt, s, base) depends ONLY on (base mod 1024), and shifts within d0/d1/d2!
-    # Check ALL 1,024 bases on the top candidate bad strides (multiples of 1..32 and coprime worst-cases):
-    worst_opt_any_base = worst_opt_aligned
-    for s in (1, 31, 32, 33, 64, 128, 256, 512, 610, 744, 987, 992, 1023, 1024):
-        w_b = max(bank_ways_32(skew_opt, s, b) for b in range(1024))
-        if w_b > worst_opt_any_base:
-            worst_opt_any_base = w_b
+    bank_table = tuple(skew_opt(x) for x in range(1024 + 31 * 1024))
+    worst_opt_any_base = max(
+        bank_ways_32(bank_table.__getitem__, s, b)
+        for s in range(1, 1025) for b in range(1024)
+    )
     require(worst_opt_aligned == 8 and worst_opt_any_base == 8, f"skew_opt worst={worst_opt_any_base} != 8")
     require(worst_fib_aligned == 15, f"skew_fib worst={worst_fib_aligned} != 15")
+    require(bank_ways_32(skew_fib, 527, 15) == 16, "skew_fib unaligned witness missed")
 
     return {
         "golden_stride987_ways": 32,
@@ -714,7 +714,7 @@ def verify_suite_5_exactq_certificates() -> Dict[str, int]:
     require(ok4, "Cert 4 ECC-2 failed")
     certs_ok += 1
 
-    # 6 Adversarial Forgery Fault-Injection Controls on Mode.Check:
+    # Adversarial controls for Mode.Check.
     faults = 0
     # F1: Forged p_end = [0, 0] when actual p_end = [229/4, 229/4]
     forged_env = dict(c2_breach.claimed_env)
@@ -772,6 +772,16 @@ def verify_suite_5_exactq_certificates() -> Dict[str, int]:
     require((not ok_f) and err_f is CertErr.INTERVAL_UNSOUND, "F6 `assume` op escaped")
     faults += 1
 
+    point = qi_point(1)
+    malformed_nodes = (
+        (IRNode("x", "pos_part", ("ghost",)),),
+        (IRNode("x", "input", const=point), IRNode("x", "input", const=point)),
+    )
+    for index, nodes in enumerate(malformed_nodes, start=7):
+        result = mode_check(SiliconCert(f"F{index}", nodes, {"x": point}, ()))
+        require(result == (False, CertErr.INTERVAL_UNSOUND), f"F{index} escaped")
+        faults += 1
+
     return {"exactq_certs_verified": certs_ok, "forgeries_caught": faults}
 
 
@@ -801,7 +811,7 @@ def main() -> int:
         f"AXIS_C2_ECC ecc1='{s4['ecc1_m4_16b']}' ecc2='{s4['ecc2_m64_64b']}' vow='{s4['vow_honest_check']}'"
     )
     print(
-        f"AXIS_C3_EXACTQ certs={s5['exactq_certs_verified']}/4 forgeries_caught={s5['forgeries_caught']}/6"
+        f"AXIS_C3_EXACTQ certs={s5['exactq_certs_verified']}/4 forgeries_caught={s5['forgeries_caught']}/8"
     )
     return 0
 
