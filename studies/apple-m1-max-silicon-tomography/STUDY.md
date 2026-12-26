@@ -10,21 +10,36 @@ Neural Engine, macOS 27.2.1 / Darwin 27.2.0). Unprivileged hardware counters (`I
 compute kernels, Accelerate AMX routines, and hardware-verified CoreML graphs produced every raw
 record. No web searches or prior-art lookups were used.
 
-## Scope, Power Stratification, and Law-4 Claim Labels
+## Scope, Power Stratification, and Claim-Tier Glossary
 
-Every discovery (`D001` through `D045`) and clean-room verification audit (`V001` through `V024` plus `V011b`) carries an explicit local claim classification (tagged `Aletheia Law-4` in the catalog) and hardware scope:
+Every discovery (`D001` through `D045`) and clean-room verification audit (`V001` through `V024`
+plus `V011b`) uses explicit claim-tier labels (following the Aletheia Law-4 reporting convention,
+which requires every claim to state whether it is exact, sampled, or an external anchor, along
+with its hardware scope):
 
-- **`exact` (`Part-E`, 10 discoveries):** Deterministic hardware registers, factory-fused `IODeviceTree` tables, exact integer ratios, and bit-exact arithmetic or RTL gate tests.
-- **`sampled` (`Part-I`, 35 discoveries):** Live latency, bandwidth, power, thermal, clock, and storage measurements from this single host, graded on an internal confidence ladder from `E2_REPEAT` (repeated explorer run) and `E4_REPLICATED` (independent clean-room replication) to `E5_LAW` (exact or null-tested empirical law), or `FALSIFIED` where a hypothesis failed clean-room testing.
-- **`anchor`:** External numerical or architectural reference bounds used only for cross-comparison.
+- **`exact` (`Part-E`, 10 discoveries):** Deterministic hardware registers, factory-fused
+  `IODeviceTree` tables, exact integer ratios, and bit-exact arithmetic or RTL gate tests whose
+  outputs do not depend on wall-clock sampling noise.
+- **`sampled` (`Part-I`, 35 discoveries):** Live latency, bandwidth, power, thermal, clock, and
+  storage measurements sampled on this single host. Each sampled claim carries an evidence grade:
+  `E2_REPEAT` (multi-trial sweep by one harness), `E3_REIMPLEMENTED` (corroborated by hardware
+  counters or an independent probe layout), `E4_REPLICATED` (replicated with zero shared code by
+  an independent clean-room verifier harness), `E5_LAW` (verified hardware quantization or RTL
+  law with exact statistical or bit-level proof), or `FALSIFIED` (refuted by clean-room control).
+- **`anchor`:** External numerical or architectural reference bounds cited only for comparison.
 
-Measurements split across two recorded host power states. Early baseline probes (`D009`, `D011`,
-and `D015` initial sweeps, plus static firmware dumps `D001`-`D006`) ran on battery at 79%
-charge with fans at 0 RPM. All Round 2 microarchitecture probes, Metal/AMX grids, thermal
-tomography, clock metrology, NVMe sweeps, all Neural Engine runs (`D031`-`D038`), and all 25
-clean-room audits (`V001`-`V024`, `V011b`) ran plugged into 140W USB-PD 3.1 EPR AC power at the
-76%-80% battery-health cap (`NSProcessInfo.isLowPowerModeEnabled = false`, `thermalState = 0`),
-serialized under an atomic benchmark lock.
+Measurements split across two recorded host power phases (labeled `Wave 1` and `Waves 2-4` in
+`DISCOVERIES_CATALOG.json`). `Wave 1` covers early baseline probes (`D009`, `D011`, and `D015`
+initial sweeps, plus static firmware dumps `D001`-`D006`) taken on battery at 79% charge with
+fans at 0 RPM. `Waves 2-4` cover all follow-up microarchitecture probes, Metal/AMX grids,
+thermal tomography, clock metrology, NVMe sweeps, all Neural Engine runs (`D031`-`D038`), and
+all 25 clean-room audits (`V001`-`V024`, `V011b`), all run plugged into 140W USB-PD 3.1 EPR AC
+power at the 76%-80% battery-health cap (`NSProcessInfo.isLowPowerModeEnabled = false`,
+`thermalState = 0`) and serialized under an atomic benchmark lock.
+
+Power figures distinguish two distinct `AppleSMC` telemetry rails throughout this study: `PSVR`
+reports SoC package voltage-regulator power (compute die rails), while `PSTR` reports total
+system power (SoC plus display, DRAM, storage, fans, and board conversion losses).
 
 | Audit Summary Metric | Count | Breakdown |
 | :--- | :--- | :--- |
@@ -422,19 +437,25 @@ CPU (`2.0x` slower than manual attention on ANE) and dynamic `MLState` `slice_up
 onto CPU (`31/0/21`, though `lut4_g64` decode still beats GPU `2.56x`). `IOSurface`
 `outputBackings` cuts small dispatch `3.67x` (`149 -> 40.6 us`) and prefill `-10.1%`.
 
-Simultaneous 3-engine braiding (`D038`, verified clean-room in `V024`) combines all three matrix subsystems with near-linear additivity and causal SLC isolation:
+Simultaneous 3-engine braiding (`D038`, verified clean-room in `V024`) combines all three matrix
+subsystems with near-linear additivity and causal SLC isolation. The table reports SoC package
+power (`PSVR`) and total system power (`PSTR`) in separate columns:
 
-| Concurrent Workload (`V024` / `exp7`) | 16-Core ANE | 32-Core Metal GPU | 2x P-AMX | Combined / Control | Power (`PSVR` or SoC / `PSTR`) |
-| :--- | ---: | ---: | ---: | :--- | ---: |
-| Solo baselines (`V024`) | `10.24 TF` (`K=2`) | `9.44 TF` (FP32) | `2.55 TF` | `22.23 TF` ideal sum | `20-37 W` |
-| **All 3 concurrent (`V024`)** | **`10.03 TF` (97.9%)** | **`9.52 TF` (100.8%)** | **`2.35 TF` (92.1%)** | **`21.89 TFLOPS` (`98.5%` ideal)** | **`51.4 W` `PSVR` / `64.5 W` `PSTR`** |
-| **All 3 concurrent (`exp7`)** | **`10.63 TF` (99.2%)** | **`8.76 TF` (100.2%)** | **`2.38 TF` (93.0%)** | **`21.77 TFLOPS` (`98.9%` ideal)** | **`60.3 W` SoC / `68.0 W` `PSTR`** |
-| Concurrent DRAM (`exp7` Arm 9) | `41.1 GB/s` (101.2%) | `288.5 GB/s` (91.8%) | idle | `343.7 GB/s` DCS (`+15.1` vs GPU) | `66.4 W` |
-| 28 MiB GPU SLC solo (`V024`) | idle | `504.2 GB/s` | idle | `17.90%` GPU SLC miss baseline | `n/a` |
-| + ANE Wt-Stream `26.9 GB/s` (`V024`) | `26.9 GB/s` wt DMA | `417.6 GB/s` | idle | **`18.32%` (`+0.42 pp`, negligible)** | `n/a` |
-| + ANE Act-Spill `21.5 GB/s` (`V024`) | `21.5 GB/s` act spill | `469.5 GB/s` | idle | **`20.21%` (`+2.31 pp` = `5.5x` more)** | `n/a` |
+| Concurrent Workload (`V024` / `exp7`) | 16-Core ANE | 32-Core Metal GPU | 2x P-AMX | Combined / Control | SoC `PSVR` | System `PSTR` |
+| :--- | ---: | ---: | ---: | :--- | ---: | ---: |
+| Solo baselines (`V024`) | `10.24 TF` (`K=2`) | `9.44 TF` (FP32) | `2.55 TF` | `22.23 TF` ideal sum | `12.0-26.6 W` | `20.4-36.8 W` |
+| **All 3 concurrent (`V024`)** | **`10.03 TF` (97.9%)** | **`9.52 TF` (100.8%)** | **`2.35 TF` (92.1%)** | **`21.89 TFLOPS` (`98.5%` ideal)** | **`51.4 W`** | **`64.5 W`** |
+| **All 3 concurrent (`exp7`)** | **`10.63 TF` (99.2%)** | **`8.76 TF` (100.2%)** | **`2.38 TF` (93.0%)** | **`21.77 TFLOPS` (`98.9%` ideal)** | **`60.3 W`** | **`68.0 W`** |
+| Concurrent DRAM (`exp7` Arm 9) | `41.1 GB/s` (101.2%) | `288.5 GB/s` (91.8%) | idle | `343.7 GB/s` DCS (`+15.1` vs GPU) | `29.7 W` | `66.4 W` |
+| 28 MiB GPU SLC solo (`V024`) | idle | `504.2 GB/s` | idle | `17.90%` GPU SLC miss baseline | `n/a` | `n/a` |
+| + ANE Wt-Stream `26.9 GB/s` (`V024`) | `26.9 GB/s` wt DMA | `417.6 GB/s` | idle | **`18.32%` (`+0.42 pp`, negligible)** | `n/a` | `n/a` |
+| + ANE Act-Spill `21.5 GB/s` (`V024`) | `21.5 GB/s` act spill | `469.5 GB/s` | idle | **`20.21%` (`+2.31 pp` = `5.5x` more)** | `n/a` | `n/a` |
 
-Despite using 20% lower total ANE bandwidth, spilling ANE activations induces `5.5x` more GPU SLC eviction than streaming ANE weights, providing causal hardware confirmation of ANE's dual-path SLC architecture. System `PSTR` was not sampled on the `V024` Part B SLC rows (`n/a`), while `exp7` recorded `61.2 W` / `59.7 W` / `65.8 W` on its own SLC co-residency arms.
+Despite using 20% lower total ANE bandwidth, spilling ANE activations induces `5.5x` more GPU SLC
+eviction than streaming ANE weights, providing causal hardware confirmation of ANE's dual-path
+SLC architecture. Neither `PSVR` nor `PSTR` was sampled on the `V024` Part B SLC rows (`n/a`),
+whereas `exp7` recorded `PSVR` `33.6` / `34.6` / `42.4 W` and `PSTR` `61.2` / `59.7` / `65.8 W`
+on its own SLC co-residency arms.
 
 ---
 

@@ -4,11 +4,11 @@ This study measures the physical microarchitecture, machine arithmetic, memory h
 
 It catalogs 45 empirical discoveries (`D001`-`D045`) backed by 25 independent clean-room verification audits (`V001`-`V024` plus `V011b`), 123 SHA-256 artifact digests, and an offline verifier that checks all exact mathematical and RTL identities without Apple Silicon hardware.
 
-Run `./check.sh` on Linux or macOS (Python 3 standard library only) to verify `DISCOVERIES_CATALOG.json`, every exact mathematical identity (`Part-E`: deterministic register, fused table, or bit-exact arithmetic checks), prose-to-catalog bindings, and `SHA256SUMS` across three isolated Python modes (`-I -B`, `-I -O -B`, `-I -B -W error`).
+Run `./check.sh` on Linux or macOS (Python 3 standard library only) to verify `DISCOVERIES_CATALOG.json`, every exact `Part-E` (deterministic mathematical and bit-level) identity, prose-to-catalog bindings, and `SHA256SUMS` across three isolated Python modes (`-I -B`, `-I -O -B`, `-I -B -W error`).
 
 ## Headline Verified Results
 
-Every claim carries a local epistemic label (tagged `Aletheia Law-4` in the catalog: `exact` / `Part-E` for deterministic hardware registers, fused tables, and bit-exact arithmetic; `sampled` / `Part-I` for timed silicon measurements on one `MacBookPro18,2` under macOS 27.2.1; `anchor` for external reference bounds). The table marks independent clean-room replication as `E4`.
+Every claim carries a Law-4 classification label (an explicit claim-tier tag separating deterministic proofs from sampled measurements): `exact` (`Part-E`: deterministic hardware registers, fused tables, and bit-exact arithmetic) or `sampled` (`Part-I`: timed silicon measurements on one `MacBookPro18,2` under macOS 27.2.1, graded `E4` when independently replicated by a clean-room verifier harness).
 
 | Finding | Law-4 Label | Audit ID | Measured Result |
 | :--- | :--- | :--- | :--- |
@@ -23,7 +23,7 @@ Every claim carries a local epistemic label (tagged `Aletheia Law-4` in the cata
 | Cross-engine FP32/FP16 parity (`D026`) | `exact` | `V017` | `0/4,096` bit diffs across P-AMX, E-AMX, Metal `simdgroup_float8x8`, and `fmaf()`, GPU FP32 flushes subnormals |
 | ANE `H13` `Q15.16` MAC + 2 RTL gates (`D031`) | `exact` | `V022` | Signed 32-bit `Q15.16` + RNA (`2^30` range), sign-magnitude input gate `|prod| >= 32768`, early-zero `e_a+e_b < -16` |
 | ANE dual-path memory and HW LUT (`D032`-`D035`) | `sampled` (`E4`) | `V023` | `100%` SLC-bypass weight DMA (`56 GB/s`), `4.0 MiB` activation SRAM cliff, `lut4_g64` `4.15x` DRAM cut vs `int4_blk64` CPU fallback |
-| 3-engine simultaneous braiding (`D038`) | `sampled` (`E4`) | `V024` | `21.77` to `21.89 TFLOPS` (`98.5%` to `98.9%` ideal) across ANE + GPU + 2P-AMX at `64.5` to `68.0 W` |
+| 3-engine simultaneous braiding (`D038`) | `sampled` (`E4`) | `V024` | `21.89 TF` (`V024`: `51.4 W` SoC `PSVR`, `64.5 W` sys `PSTR`) and `21.77 TF` (`exp7`: `60.3 W` `PSVR`, `68.0 W` `PSTR`) |
 | Rootless hardware telemetry cadence (`D042`) | `sampled` (`E4`) | `V020` | `IOReport AMC` `1,215.1 Hz` (`0.82 ms`), `GPU Energy (nJ)` `120.4 Hz`, `IOHID PMU` `33.0 Hz`, `0%` E-core jitter |
 
 ## Study Files

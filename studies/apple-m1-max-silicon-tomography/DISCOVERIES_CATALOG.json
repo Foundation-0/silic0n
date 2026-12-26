@@ -8,7 +8,7 @@
     "ane": "16-core Apple Neural Engine H13 (4 MiB activation SRAM, Q15.16 accumulator, dark ANE1)",
     "memory": "64 GiB SK Hynix LPDDR5 (512-bit, 32 DCS channels, 8 AMCC x 4 planes = 48 MiB inclusive SLC)",
     "os": "macOS 27.2.1 (Build 26B131) / Darwin 27.2.0 RELEASE_ARM64_T6000",
-    "host_power_stratification": "Early baseline (battery ~79%: microarch probe0-2, cartographer W1, sensors inventory) vs main suite (plugged 140W USB-PD EPR AC, ~76-80% battery-health cap: all R2 probes, thermal tomography, clocks, ZOH, NVMe, ANE exp0-7, verifier V001-V021+).",
+    "host_power_stratification": "Wave 1 (initial baseline phase on ~79% battery, fans 0 RPM: early microarch probe0-2, static DT dumps, sensor inventory) vs Waves 2-4 (follow-up sweeps, all Neural Engine exp0-7, and all 25 clean-room audits V001-V024 + V011b on 140W USB-PD EPR AC at ~76-80% cap under .bench_lock).",
     "prior_art_discipline": "N0_STRICT_EMPIRICAL_ZERO_WEB_SEARCH"
   },
   "summary_counts": {
@@ -1797,26 +1797,29 @@
         "verifier",
         "synthesizer"
       ],
-      "summary": "Clean 12-arm braiding (exp7) AND zero-shared-code clean-room V024 prove M1 Max sustains 21.77-21.89 TFLOPS simultaneously across 16C ANE (10.03-10.63 TF, 97.9-99.2%) + 32C Metal GPU (8.76-9.52 TF, 100.2-100.8%) + 2P-AMX (2.35-2.38 TF, 92.1-93.0%) = 98.5-98.9% of ideal sum (V024: 51.4 W PSVR / 64.5 W system PSTR; exp7: 60.3 W SoC / 68.0 W system PSTR; zero throttling!). Concurrent DRAM (ANE 32M + GPU 128M) lifts total DCS BW to 343.7 GB/s (+15.1 GB/s). Causal 28 MiB GPU SLC eviction control (V024): solo 17.90% miss -> +ANE Wt-Stream (26.9 GB/s) = 18.32% (+0.42 pp, negligible eviction!) vs +ANE Act-Spill (LOWER 21.5 GB/s) = 20.21% (+2.31 pp = 5.5x more eviction!), causally proving weight DMA bypasses SLC while activation spills allocate in GPU's SLC.",
+      "summary": "Clean 12-arm braiding (exp7) AND zero-shared-code clean-room V024 prove M1 Max sustains 21.77-21.89 TFLOPS simultaneously across 16C ANE (10.03-10.63 TF, 97.9-99.2%) + 32C Metal GPU (8.76-9.52 TF, 100.2-100.8%) + 2P-AMX (2.35-2.38 TF, 92.1-93.0%) = 98.5-98.9% of ideal sum with zero throttling: V024 measured 21.89 TF at 51.4 W SoC (PSVR) and 64.5 W system (PSTR); exp7 measured 21.77 TF at 60.3 W SoC (PSVR) and 68.0 W system (PSTR). Concurrent DRAM (exp7 Arm 9: ANE 32M + GPU 128M) lifts total DCS BW to 343.7 GB/s (+15.1 GB/s, 29.7 W PSVR / 66.4 W PSTR). Causal 28 MiB GPU SLC eviction control (V024): solo 17.90% miss -> +ANE Wt-Stream (26.9 GB/s) = 18.32% (+0.42 pp, negligible eviction) vs +ANE Act-Spill (LOWER 21.5 GB/s) = 20.21% (+2.31 pp = 5.5x more eviction), causally proving weight DMA bypasses SLC while activation spills allocate in GPU SLC.",
       "metrics": {
-        "combined_3engine_tflops": [
-          21.771,
-          21.89
-        ],
-        "combined_ideal_retention_pct": [
-          98.5,
-          98.87
-        ],
+        "v024_combined_3engine_tflops": 21.89,
+        "v024_ideal_retention_pct": 98.5,
         "v024_ane_gpu_amx_tflops": [
           10.03,
           9.52,
           2.35
         ],
-        "system_pstr_w": [
-          64.5,
-          68.01
+        "v024_soc_psvr_w": 51.4,
+        "v024_system_pstr_w": 64.5,
+        "exp7_combined_3engine_tflops": 21.771,
+        "exp7_ideal_retention_pct": 98.87,
+        "exp7_ane_gpu_amx_tflops": [
+          10.63,
+          8.76,
+          2.38
         ],
+        "exp7_soc_psvr_w": 60.3,
+        "exp7_system_pstr_w": 68.01,
         "concurrent_dram_total_gbps": 343.7,
+        "concurrent_dram_soc_psvr_w": 29.7,
+        "concurrent_dram_system_pstr_w": 66.4,
         "v024_gpu_slc28_solo_miss_pct": 17.9,
         "v024_gpu_slc28_plus_ane_wt_miss_pct": 18.32,
         "v024_gpu_slc28_plus_ane_act_miss_pct": 20.21,
@@ -2249,6 +2252,20 @@
     "07_neural_engine/data/exp6b_tinystories_real.csv": "b0d58c71d2a41bd9d26afb0574a57321ee342d93de9cec456293ade9e7d4929c",
     "07_neural_engine/data/exp7_hetero_braid_clean.csv": "efe3c1b73e24fc190a5ef74806069b7c416aeb43800738c4c1c58e29bbeac203",
     "07_neural_engine/data/exp7_hetero_braid_clean.json": "8e4f563e7a004ea04cb2505a7c8b78a8ef542f666728f8908392685ed3a9ffad"
+  },
+  "terminology_glossary": {
+    "Aletheia_Law_4": "Claim classification convention tagging every entry as exact, sampled, or anchor with explicit hardware scope.",
+    "Part_E_exact": "Deterministic hardware registers, factory-fused IODeviceTree tables, exact integer ratios, and bit-exact arithmetic/RTL gate tests.",
+    "Part_I_sampled": "Live timed silicon measurements (latency, bandwidth, power, thermal, clock, storage) sampled on this single host.",
+    "E2_REPEAT": "Multi-trial empirical sweep replicated within the primary measurement harness.",
+    "E3_REIMPLEMENTED": "Empirical measurement corroborated via independent hardware counters or secondary probe geometry.",
+    "E4_REPLICATED": "Independently replicated with zero shared code by a clean-room verification harness.",
+    "E5_LAW": "Verified hardware quantization or RTL law backed by exact combinatorial or bit-level proof.",
+    "FALSIFIED": "Initial empirical hypothesis refuted by clean-room control testing.",
+    "Wave_1": "Initial baseline collection phase taken on ~79% laptop battery power with fans at 0 RPM (early microarch probe0-2, static DT dumps, sensor inventory).",
+    "Waves_2_4": "Follow-up deep-dives, Neural Engine runs, and all 25 clean-room verification audits taken on 140W USB-PD EPR AC power under .bench_lock.",
+    "PSVR": "AppleSMC SoC package voltage-regulator power rail (compute die rails).",
+    "PSTR": "AppleSMC total system power rail (SoC plus display, DRAM, storage, fans, and board conversion losses)."
   },
   "audit_verdicts": {
     "V001": "VERIFIED",
