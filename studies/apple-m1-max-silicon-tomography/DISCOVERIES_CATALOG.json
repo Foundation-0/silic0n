@@ -8,7 +8,7 @@
     "ane": "16-core Apple Neural Engine H13 (4 MiB activation SRAM, Q15.16 accumulator, dark ANE1)",
     "memory": "64 GiB SK Hynix LPDDR5 (512-bit, 32 DCS channels, 8 AMCC x 4 planes = 48 MiB inclusive SLC)",
     "os": "macOS 27.2.1 (Build 26B131) / Darwin 27.2.0 RELEASE_ARM64_T6000",
-    "host_power_stratification": "Wave 1 early battery (~79%: microarch probe0-2, cartographer W1, sensors inventory) vs Wave 2-4 plugged 140W USB-PD EPR AC (~76-80% battery-health cap: all R2 probes, thermal tomography, clocks, ZOH, NVMe, ANE exp0-7, verifier V001-V021+).",
+    "host_power_stratification": "Early baseline (battery ~79%: microarch probe0-2, cartographer W1, sensors inventory) vs main suite (plugged 140W USB-PD EPR AC, ~76-80% battery-health cap: all R2 probes, thermal tomography, clocks, ZOH, NVMe, ANE exp0-7, verifier V001-V021+).",
     "prior_art_discipline": "N0_STRICT_EMPIRICAL_ZERO_WEB_SEARCH"
   },
   "summary_counts": {
@@ -1797,7 +1797,7 @@
         "verifier",
         "synthesizer"
       ],
-      "summary": "Clean 12-arm braiding (exp7) AND zero-shared-code clean-room V024 prove M1 Max sustains 21.77-21.89 TFLOPS simultaneously across 16C ANE (10.03-10.63 TF, 97.9-99.2%) + 32C Metal GPU (8.76-9.52 TF, 100.2-100.8%) + 2P-AMX (2.35-2.38 TF, 92.1-93.0%) = 98.5-98.9% of ideal sum at 51.4-60.3 W SoC / 64.5-68.0 W system (zero throttling!). Concurrent DRAM (ANE 32M + GPU 128M) lifts total DCS BW to 343.7 GB/s (+15.1 GB/s). Causal 28 MiB GPU SLC eviction control (V024): solo 17.90% miss -> +ANE Wt-Stream (26.9 GB/s) = 18.32% (+0.42 pp, negligible eviction!) vs +ANE Act-Spill (LOWER 21.5 GB/s) = 20.21% (+2.31 pp = 5.5x more eviction!), causally proving weight DMA bypasses SLC while activation spills allocate in GPU's SLC.",
+      "summary": "Clean 12-arm braiding (exp7) AND zero-shared-code clean-room V024 prove M1 Max sustains 21.77-21.89 TFLOPS simultaneously across 16C ANE (10.03-10.63 TF, 97.9-99.2%) + 32C Metal GPU (8.76-9.52 TF, 100.2-100.8%) + 2P-AMX (2.35-2.38 TF, 92.1-93.0%) = 98.5-98.9% of ideal sum (V024: 51.4 W PSVR / 64.5 W system PSTR; exp7: 60.3 W SoC / 68.0 W system PSTR; zero throttling!). Concurrent DRAM (ANE 32M + GPU 128M) lifts total DCS BW to 343.7 GB/s (+15.1 GB/s). Causal 28 MiB GPU SLC eviction control (V024): solo 17.90% miss -> +ANE Wt-Stream (26.9 GB/s) = 18.32% (+0.42 pp, negligible eviction!) vs +ANE Act-Spill (LOWER 21.5 GB/s) = 20.21% (+2.31 pp = 5.5x more eviction!), causally proving weight DMA bypasses SLC while activation spills allocate in GPU's SLC.",
       "metrics": {
         "combined_3engine_tflops": [
           21.771,

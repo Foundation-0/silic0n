@@ -4,11 +4,11 @@ This study measures the physical microarchitecture, machine arithmetic, memory h
 
 It catalogs 45 empirical discoveries (`D001`-`D045`) backed by 25 independent clean-room verification audits (`V001`-`V024` plus `V011b`), 123 SHA-256 artifact digests, and an offline verifier that checks all exact mathematical and RTL identities without Apple Silicon hardware.
 
-Run `./check.sh` on Linux or macOS (Python 3 standard library only) to verify `DISCOVERIES_CATALOG.json`, every exact Part-E mathematical identity, prose-to-catalog bindings, and `SHA256SUMS` across three isolated Python modes (`-I -B`, `-I -O -B`, `-I -B -W error`).
+Run `./check.sh` on Linux or macOS (Python 3 standard library only) to verify `DISCOVERIES_CATALOG.json`, every exact mathematical identity (`Part-E`: deterministic register, fused table, or bit-exact arithmetic checks), prose-to-catalog bindings, and `SHA256SUMS` across three isolated Python modes (`-I -B`, `-I -O -B`, `-I -B -W error`).
 
 ## Headline Verified Results
 
-Every claim carries an Aletheia Law-4 label (`exact` for deterministic hardware registers, fused tables, and bit-exact arithmetic, or `sampled` for timed silicon measurements on one `MacBookPro18,2` under macOS 27.2.1).
+Every claim carries a local epistemic label (tagged `Aletheia Law-4` in the catalog: `exact` / `Part-E` for deterministic hardware registers, fused tables, and bit-exact arithmetic; `sampled` / `Part-I` for timed silicon measurements on one `MacBookPro18,2` under macOS 27.2.1; `anchor` for external reference bounds). The table marks independent clean-room replication as `E4`.
 
 | Finding | Law-4 Label | Audit ID | Measured Result |
 | :--- | :--- | :--- | :--- |

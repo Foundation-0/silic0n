@@ -12,10 +12,10 @@ record. No web searches or prior-art lookups were used.
 
 ## Scope, Power Stratification, and Law-4 Claim Labels
 
-Every discovery (`D001` through `D045`) and clean-room verification audit (`V001` through `V024` plus `V011b`) carries an explicit Aletheia Law-4 classification and hardware scope:
+Every discovery (`D001` through `D045`) and clean-room verification audit (`V001` through `V024` plus `V011b`) carries an explicit local claim classification (tagged `Aletheia Law-4` in the catalog) and hardware scope:
 
-- **`exact` (Part E, 10 discoveries):** Deterministic hardware registers, factory-fused `IODeviceTree` tables, exact integer ratios, and bit-exact arithmetic or RTL gate tests.
-- **`sampled` (Part I, 35 discoveries):** Live latency, bandwidth, power, thermal, clock, and storage measurements from this single host, graded `E2_REPEAT` through `E5_LAW` (or `FALSIFIED` where a hypothesis failed clean-room testing).
+- **`exact` (`Part-E`, 10 discoveries):** Deterministic hardware registers, factory-fused `IODeviceTree` tables, exact integer ratios, and bit-exact arithmetic or RTL gate tests.
+- **`sampled` (`Part-I`, 35 discoveries):** Live latency, bandwidth, power, thermal, clock, and storage measurements from this single host, graded on an internal confidence ladder from `E2_REPEAT` (repeated explorer run) and `E4_REPLICATED` (independent clean-room replication) to `E5_LAW` (exact or null-tested empirical law), or `FALSIFIED` where a hypothesis failed clean-room testing.
 - **`anchor`:** External numerical or architectural reference bounds used only for cross-comparison.
 
 Measurements split across two recorded host power states. Early baseline probes (`D009`, `D011`,
@@ -424,11 +424,11 @@ onto CPU (`31/0/21`, though `lut4_g64` decode still beats GPU `2.56x`). `IOSurfa
 
 Simultaneous 3-engine braiding (`D038`, verified clean-room in `V024`) combines all three matrix subsystems with near-linear additivity and causal SLC isolation:
 
-| Concurrent Workload (`V024` / `exp7`) | 16-Core ANE | 32-Core Metal GPU | 2x P-AMX | Combined / Control | System `PSTR` |
+| Concurrent Workload (`V024` / `exp7`) | 16-Core ANE | 32-Core Metal GPU | 2x P-AMX | Combined / Control | Power (`PSVR` or SoC / `PSTR`) |
 | :--- | ---: | ---: | ---: | :--- | ---: |
 | Solo baselines (`V024`) | `10.24 TF` (`K=2`) | `9.44 TF` (FP32) | `2.55 TF` | `22.23 TF` ideal sum | `20-37 W` |
-| **All 3 concurrent (`V024`)** | **`10.03 TF` (97.9%)** | **`9.52 TF` (100.8%)** | **`2.35 TF` (92.1%)** | **`21.89 TFLOPS` (`98.5%` ideal)** | **`64.5 W`** |
-| **All 3 concurrent (`exp7`)** | **`10.63 TF` (99.2%)** | **`8.76 TF` (100.2%)** | **`2.38 TF` (93.0%)** | **`21.77 TFLOPS` (`98.9%` ideal)** | **`68.0 W`** |
+| **All 3 concurrent (`V024`)** | **`10.03 TF` (97.9%)** | **`9.52 TF` (100.8%)** | **`2.35 TF` (92.1%)** | **`21.89 TFLOPS` (`98.5%` ideal)** | **`51.4 W` `PSVR` / `64.5 W` `PSTR`** |
+| **All 3 concurrent (`exp7`)** | **`10.63 TF` (99.2%)** | **`8.76 TF` (100.2%)** | **`2.38 TF` (93.0%)** | **`21.77 TFLOPS` (`98.9%` ideal)** | **`60.3 W` SoC / `68.0 W` `PSTR`** |
 | Concurrent DRAM (`exp7` Arm 9) | `41.1 GB/s` (101.2%) | `288.5 GB/s` (91.8%) | idle | `343.7 GB/s` DCS (`+15.1` vs GPU) | `66.4 W` |
 | 28 MiB GPU SLC solo (`V024`) | idle | `504.2 GB/s` | idle | `17.90%` GPU SLC miss baseline | `n/a` |
 | + ANE Wt-Stream `26.9 GB/s` (`V024`) | `26.9 GB/s` wt DMA | `417.6 GB/s` | idle | **`18.32%` (`+0.42 pp`, negligible)** | `n/a` |
