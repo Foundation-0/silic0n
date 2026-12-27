@@ -1,0 +1,6 @@
+di_cca8 readback PASS, 176 receiving pins
+di_cca16 readback PASS, 368 receiving pins
+di_cca32 readback PASS, 752 receiving pins
+di_cca64 readback PASS, 1520 receiving pins
+di_mac8 readback PASS, 1712 receiving pins
+Delayed-pin SAT PASS, 4/4
