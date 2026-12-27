@@ -1,0 +1,9 @@
+name = "S1Hadamard"
+version = "0.1.0"
+defaultTargets = ["S1Hadamard", "Check"]
+
+[[lean_lib]]
+name = "S1Hadamard"
+
+[[lean_lib]]
+name = "Check"

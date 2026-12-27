@@ -1,0 +1,31 @@
+{
+  "ant_router_slices": [
+    {
+      "author_family": "claude-opus-5-6 (effort=high)",
+      "domain": "lean-plain",
+      "independent_verifier_target": "regular-codex (gpt-6.3-astra / gpt-6.2-sol)",
+      "route": "ROUTE_GREEN",
+      "slice": "lean_pure_init_formalization",
+      "task_sha256": "acc1ed690d25fcbcfdc5ccd4cad97013e1d2b6900a3e80defa67903300184bf6"
+    },
+    {
+      "author_family": "gemini-neon (microarch)",
+      "domain": "systems",
+      "independent_verifier_target": "claude-opus-5-6 + regular-codex",
+      "route": "ROUTE_GREEN",
+      "slice": "silicon_3engine_runners_and_verifier"
+    }
+  ],
+  "hardware": {
+    "ane": "16-core Apple H13 Neural Engine (CoreML iOS18 MLProgram)",
+    "coremltools": "9.0",
+    "cpu_amx": "Apple Firestorm 2P-AMX (Accelerate cblas_sgemm, +128 B padded)",
+    "gpu": "32-core Apple7 Metal GPU (simdgroup_float8x8, MTLMathModeSafe)",
+    "lean_toolchain": "leanprover/lean4:v4.36.0",
+    "machine": "Apple M1 Max (MacBookPro18,2, 64 GiB unified memory)",
+    "numpy": "2.5.5",
+    "os": "macOS 27.2.1 / arm64"
+  },
+  "schema": "s1_provenance_and_routing.v1",
+  "study": "s1_hadamard_rna_rne_radii"
+}
