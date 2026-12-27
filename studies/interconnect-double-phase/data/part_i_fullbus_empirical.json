@@ -1,0 +1,10 @@
+{
+  "schema": "s2.part_i_empirical.v1",
+  "oracle_class": "sampled",
+  "note": "Part I empirical tightness on unrestricted 33-wire q=0 causal 1-strobe; NOT used for any Part E exact proof.",
+  "runs": [
+    {"a_walls":0.250000,"b_area":0.500000,"g_w":0.000000,"steps":4000,"seed":777,"avg_einf":3.492080,"avg_w":13.850134,"avg_walls":5.172000,"max_delay_coeff":2,"xo_1of16":23.330713,"xo_503":27.159709,"xo_any_di":47.895580},
+    {"a_walls":0.250000,"b_area":0.500000,"g_w":0.050000,"steps":4000,"seed":777,"avg_einf":3.481209,"avg_w":12.542994,"avg_walls":5.136500,"max_delay_coeff":2,"xo_1of16":20.322237,"xo_503":23.586749,"xo_any_di":40.891873},
+    {"a_walls":0.250000,"b_area":0.500000,"g_w":0.100000,"steps":4000,"seed":777,"avg_einf":3.577453,"avg_w":10.725714,"avg_walls":5.160250,"max_delay_coeff":2,"xo_1of16":20.650286,"xo_503":24.872275,"xo_any_di":53.750895}
+  ]
+}
