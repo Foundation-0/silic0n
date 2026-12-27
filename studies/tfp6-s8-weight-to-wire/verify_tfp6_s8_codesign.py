@@ -133,6 +133,13 @@ def pair_capacitive_metrics(u: int, v: int, width: int) -> Tuple[int, int, int]:
       - E_couple = sum_{i=0}^{W-2} (dx_i - dx_{i+1})^2        (inter-wire coupling energy units)
       - miller_c = max_{i: dx_i != 0} [(1 - dx_i*dx_{i-1}) + (1 - dx_i*dx_{i+1})] in {0..4}
     """
+    if type(u) is not int or type(v) is not int or type(width) is not int:
+        raise TypeError("pair_capacitive_metrics requires int inputs")
+    if width < 1 or width > 64:
+        raise ValueError(f"width {width} out of range [1, 64]")
+    limit = 1 << width
+    if not (0 <= u < limit) or not (0 <= v < limit):
+        raise ValueError(f"code word out of range for width {width}: u={u}, v={v}")
     dx = [((v >> i) & 1) - ((u >> i) & 1) for i in range(width)]
     e_self = 0
     for d in dx:
@@ -156,6 +163,10 @@ def pair_capacitive_metrics(u: int, v: int, width: int) -> Tuple[int, int, int]:
 
 def fp8_e4m3_for_odd64(val_odd: int) -> int:
     """Exact integer-only IEEE-style FP8 E4M3 wire encoding for odd integer val_odd in {-63..+63}."""
+    if type(val_odd) is not int:
+        raise TypeError("fp8_e4m3_for_odd64 requires an int input")
+    if val_odd % 2 == 0 or not (-63 <= val_odd <= 63):
+        raise ValueError(f"expected odd integer in [-63, 63], got {val_odd}")
     sgn = 1 if val_odd < 0 else 0
     a = -val_odd if val_odd < 0 else val_odd
     e = a.bit_length() - 1  # 0..5
@@ -174,6 +185,17 @@ def optimize_embedding(
     """Same greedy start and bounded pair-swap search for either bus width."""
     size = len(words)
     require(size in (64, 68) and len(set(words)) == size and len(hist64) == 64, "codebook size")
+    # Validate every code word fits the bus width and every histogram count is
+    # a non-negative integer with a positive total.
+    word_limit = 1 << width
+    for w in words:
+        require(type(w) is int and 0 <= w < word_limit, f"code word {w} out of range for width {width}")
+    if size == 68:
+        valid_s8 = set(build_s8_codebook())
+        for w in words:
+            require(w in valid_s8, f"illegal S8 codeword 0x{w:02x}")
+    require(all(type(h) is int and h >= 0 for h in hist64), "negative or non-int histogram count")
+    require(sum(hist64) > 0, "all-zero histogram")
     e_mat = [[0] * size for _ in range(size)]
     for a, u in enumerate(words):
         for b, v in enumerate(words):
@@ -419,6 +441,59 @@ def verify_part_a1_weight_to_wire() -> Dict[str, Any]:
     require(len(s8) == 68, f"expected |S_8|=68=2*F_9, got {len(s8)}")
     require(len(DORY_L5_KPROJ_HIST64) == 64 and sum(DORY_L5_KPROJ_HIST64) == 8192, "Dory L5 count mismatch")
     require(len(DORY_L3_DOWN_HIST64) == 64 and sum(DORY_L3_DOWN_HIST64) + DORY_L3_DOWN_ESCAPES == 8192, "Dory L3 count mismatch")
+
+    # Helper input validation regression tests (silic0n#12 R2).
+    # 1. pair_capacitive_metrics rejects out-of-range code words and bad widths.
+    for bad_u, bad_v, bad_w in ((256, 0, 8), (0, 256, 8), (-1, 0, 8), (0, -1, 8),
+                                 (0, 0, 0), (0, 0, -1), (0, 0, 65), (1.5, 0, 8)):
+        try:
+            pair_capacitive_metrics(bad_u, bad_v, bad_w)
+        except (ValueError, TypeError):
+            pass
+        else:
+            raise RuntimeError(f"pair_capacitive_metrics accepted u={bad_u}, v={bad_v}, width={bad_w}")
+
+    # 2. fp8_e4m3_for_odd64 rejects even, out-of-range, and non-int inputs.
+    for bad_val in (0, 2, 4, 64, -64, 65, -65, 1.5, "1", None):
+        try:
+            fp8_e4m3_for_odd64(bad_val)
+        except (ValueError, TypeError):
+            pass
+        else:
+            raise RuntimeError(f"fp8_e4m3_for_odd64 accepted {bad_val!r}")
+
+    # 3. optimize_embedding rejects illegal S8 codewords (e.g. 0x05), out-of-range
+    #    words, negative histogram counts, and all-zero histograms.
+    good_hist = list(DORY_L3_DOWN_HIST64)
+    bad_s8_with_0x05 = list(s8)
+    bad_s8_with_0x05[0] = 0x05  # 0x05 has '11' in spatial XOR, not a legal S8 word
+    try:
+        optimize_embedding(bad_s8_with_0x05, good_hist, 8)
+    except RuntimeError:
+        pass
+    else:
+        raise RuntimeError("optimize_embedding accepted illegal S8 codeword 0x05")
+    try:
+        optimize_embedding(list(range(64)) + [256], good_hist, 8)
+    except RuntimeError:
+        pass
+    else:
+        raise RuntimeError("optimize_embedding accepted width-8 code 256")
+    neg_hist = list(good_hist)
+    neg_hist[0] = -1
+    try:
+        optimize_embedding(s8, neg_hist, 8)
+    except RuntimeError:
+        pass
+    else:
+        raise RuntimeError("optimize_embedding accepted negative histogram count")
+    zero_hist = [0] * 64
+    try:
+        optimize_embedding(s8, zero_hist, 8)
+    except RuntimeError:
+        pass
+    else:
+        raise RuntimeError("optimize_embedding accepted all-zero histogram")
 
     # Precompute 68x68 S_8 self & coupling matrices and verify max Miller coefficient == 2 everywhere!
     es68 = [[0] * 68 for _ in range(68)]
