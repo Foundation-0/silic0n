@@ -1,0 +1,564 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>silic0n</title>
+<meta name="description" content="Fall from a fingernail of silicon to the atoms inside it, then watch Foundation-0's computing research run live at every level.">
+<meta name="color-scheme" content="dark">
+<meta property="og:title" content="silic0n: follow the electricity down">
+<meta property="og:description" content="A twenty-million-fold zoom into a chip, with live physics and exact, checkable research at every level.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%2306070b'/%3E%3Ccircle cx='16' cy='16' r='5' fill='none' stroke='%23f0a35e' stroke-width='2.5'/%3E%3Cpath d='M16 3v6M16 23v6M3 16h6M23 16h6' stroke='%236fd6ff' stroke-width='2.5' stroke-linecap='round'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<header class="top">
+  <a class="mark" href="#descent" aria-label="silic0n, back to top">silic<span>0</span>n</a>
+  <span class="top-note">Computing research at Foundation-0</span>
+  <a class="top-link" href="https://github.com/Foundation-0/silic0n">Source on GitHub</a>
+</header>
+
+<nav class="rail" aria-label="Chapters">
+  <ol>
+    <li><a href="#descent"><b>start</b><span>The fall</span></a></li>
+    <li><a href="#crystal"><b>0.5 nm</b><span>The crystal</span></a></li>
+    <li><a href="#switch"><b>20 nm</b><span>The switch</span></a></li>
+    <li><a href="#network"><b>40 nm</b><span>Current chooses</span></a></li>
+    <li><a href="#wire"><b>1 µm</b><span>The slow wire</span></a></li>
+    <li><a href="#memory"><b>0.2 µm</b><span>The cell</span></a></li>
+    <li><a href="#logic"><b>1 µm</b><span>Logic</span></a></li>
+    <li><a href="#numbers"><b>0.1 mm</b><span>Numbers</span></a></li>
+    <li><a href="#secrets"><b>1 mm</b><span>Secrets</span></a></li>
+    <li><a href="#beyond"><b>beyond</b><span>Past silicon</span></a></li>
+    <li><a href="#proof"><b>you</b><span>Check it</span></a></li>
+  </ol>
+</nav>
+
+<!-- ================= THE FALL ================= -->
+<section id="descent" class="descent" aria-label="Zoom from a chip to its atoms">
+  <div class="sticky">
+    <canvas id="zoom" aria-hidden="true"></canvas>
+    <div class="vignette" aria-hidden="true"></div>
+
+    <div class="hero" id="hero">
+      <p class="eyebrow">Foundation-0 · silic0n</p>
+      <h1>Follow the electricity <em>down.</em></h1>
+      <p class="lede">A chip is a slice of crystal that moves electric charge on purpose. Scroll to zoom in twenty million times, from a fingernail of silicon to the atoms inside it. Then climb back out and watch our research run live at every level.</p>
+      <p class="hint"><span class="arrow" aria-hidden="true">↓</span> Scroll to fall</p>
+    </div>
+
+    <div class="hud" id="hud" aria-hidden="true">
+      <div class="hud-fov"><span class="hud-label">Field of view</span><span class="hud-value" id="hud-fov">10 mm</span></div>
+      <div class="hud-mag"><span class="hud-label">Magnification</span><span class="hud-value" id="hud-mag">×1</span></div>
+      <div class="hud-bar"><i id="hud-bar"></i><span id="hud-bar-label">1 mm</span></div>
+    </div>
+
+    <div class="caps" id="caps">
+      <p class="cap" data-at="0.05"><b>10 mm</b> One chip. A single crystal of silicon the size of a fingernail, with tens of billions of switches built into its surface.</p>
+      <p class="cap" data-at="0.166"><b>1 mm</b> A grain of sand would cover this view. The blocks are memory arrays, processor cores and the circuits that join them.</p>
+      <p class="cap" data-at="0.319"><b>70 µm</b> The width of a human hair. The texture coming into focus is wiring.</p>
+      <p class="cap" data-at="0.462"><b>7 µm</b> A red blood cell would fill the frame. These thick top wires carry power to everything below.</p>
+      <p class="cap" data-at="0.604"><b>550 nm</b> One wavelength of green light. From here down an ordinary microscope sees nothing. The copper wires are about 20 nm wide.</p>
+      <p class="cap" data-at="0.687"><b>100 nm</b> A virus is about this big. Under the wires sit the transistors: fins of silicon crossed by a gate every 50 nm.</p>
+      <p class="cap" data-at="0.821"><b>6 nm</b> One fin of one transistor. It is about eleven crystal cells wide.</p>
+      <p class="cap" data-at="0.955"><b>0.543 nm</b> The silicon lattice. Each atom shares electrons with four neighbours. Everything a chip does is charge moving through this.</p>
+    </div>
+    <p class="scale-note">Drawn to scale with sizes typical of a leading-edge logic chip. The layout is schematic.</p>
+  </div>
+</section>
+
+<main>
+
+<section class="turn">
+  <p class="eyebrow">The bottom</p>
+  <h2>Now climb back out.</h2>
+  <p>You are standing inside the crystal. Each stop on the way up is a place where computing can go wrong, and where we have proved exactly how it behaves. Every demo below is live. Every research claim links to a certificate you can rerun.</p>
+</section>
+
+<!-- ================= CRYSTAL ================= -->
+<section class="ch" id="crystal">
+  <header class="ch-head">
+    <p class="eyebrow"><span class="depth">0.543 nm</span> The crystal</p>
+    <h2>Pure silicon barely conducts. That is the whole trick.</h2>
+    <div class="prose">
+      <p>A silicon atom has four outer electrons. In the crystal it shares one with each of four neighbours, so every electron is locked in a bond. With nothing free to move, cold pure silicon is an insulator.</p>
+      <p>Heat shakes a few electrons loose. Each one leaves behind a gap in a bond, called a <strong>hole</strong>, that behaves like a positive charge because neighbouring electrons hop into it. In real silicon at room temperature only about one atom in five trillion has let an electron go. The picture shows far more so you can see them.</p>
+      <p>Now swap one atom in a million for phosphorus, which has five outer electrons. The spare one roams free, and the crystal conducts about five million times better. Swap in boron, with three, and you get free holes instead. This is <strong>doping</strong>. A chip is a pattern of doped regions.</p>
+    </div>
+  </header>
+  <figure class="rig">
+    <canvas id="crystal-cv" class="cv" style="--h: 440px" aria-label="Simulation of electrons and holes moving through a silicon lattice"></canvas>
+    <div class="controls">
+      <label class="ctl"><span>Temperature <output for="crystal-temp"></output></span><input id="crystal-temp" type="range" min="0" max="600" step="5" value="300"></label>
+      <label class="ctl"><span>Voltage across the crystal <output for="crystal-field"></output></span><input id="crystal-field" type="range" min="-100" max="100" step="5" value="60"></label>
+      <div class="btns" role="group" aria-label="Doping presets">
+        <button type="button" id="crystal-pure">Pure silicon</button>
+        <button type="button" id="crystal-n">Add phosphorus</button>
+        <button type="button" id="crystal-p">Add boron</button>
+      </div>
+    </div>
+    <dl class="readouts">
+      <div><dt><i class="dot e"></i>Free electrons</dt><dd id="crystal-ne">0</dd></div>
+      <div><dt><i class="dot h"></i>Holes</dt><dd id="crystal-nh">0</dd></div>
+      <div><dt>Current</dt><dd id="crystal-i">0</dd></div>
+      <div><dt>Behaves as</dt><dd id="crystal-type">insulator</dd></div>
+    </dl>
+    <figcaption>Click any atom to swap it: silicon, phosphorus, boron. Drop the temperature to zero and pure silicon stops conducting. A flat sketch of a three-dimensional crystal.</figcaption>
+  </figure>
+</section>
+
+<!-- ================= SWITCH ================= -->
+<section class="ch" id="switch">
+  <header class="ch-head">
+    <p class="eyebrow"><span class="depth">20 nm</span> The switch</p>
+    <h2>A voltage that never touches the current controls it.</h2>
+    <div class="prose">
+      <p>Put two regions doped with phosphorus into silicon doped with boron. Electrons cannot cross the gap between them: the boron-doped silicon in the middle has holes, and no free electrons to carry them over.</p>
+      <p>Lay a metal <strong>gate</strong> over the gap, separated by a film of insulator a few atoms thick. Raise the gate voltage and its electric field reaches through the insulator. It pushes holes away and pulls electrons up into a thin sheet under the surface. That sheet is the <strong>channel</strong>. The gap is bridged and current flows.</p>
+      <p>This is a transistor. No charge passes through the gate, so holding the switch on or off costs almost nothing. A modern processor flips each of them billions of times a second.</p>
+    </div>
+  </header>
+  <figure class="rig">
+    <canvas id="mos-cv" class="cv" style="--h: 420px" aria-label="Cross-section of a transistor with electrons forming a channel under the gate"></canvas>
+    <div class="controls">
+      <label class="ctl"><span>Gate voltage <output for="mos-vg"></output></span><input id="mos-vg" type="range" min="0" max="100" step="1" value="0"></label>
+      <label class="ctl"><span>Drain voltage <output for="mos-vd"></output></span><input id="mos-vd" type="range" min="0" max="100" step="1" value="70"></label>
+      <div class="btns"><button type="button" id="mos-clock">Run a clock on the gate</button></div>
+    </div>
+    <dl class="readouts">
+      <div><dt>State</dt><dd id="mos-state">off</dd></div>
+      <div><dt>Channel</dt><dd id="mos-ch">none</dd></div>
+      <div><dt>Drain current</dt><dd id="mos-id">0</dd></div>
+    </dl>
+    <figcaption>Slide the gate voltage past the threshold near 0.35 V and watch the channel form. Today the channel is a thin fin or a stack of sheets that the gate wraps around. The principle is the same.</figcaption>
+  </figure>
+</section>
+
+<!-- ================= NETWORK ================= -->
+<section class="ch" id="network">
+  <header class="ch-head">
+    <p class="eyebrow"><span class="depth">40 nm</span> Current chooses <span class="tag">Our research</span></p>
+    <h2>Electricity solves a minimisation problem every time you switch it on.</h2>
+    <div class="prose">
+      <p>Join switches with wires and you get a network. Hold two ends at fixed voltages and the inside settles by itself. Of every voltage pattern the inside could take, the one physics picks is the one that wastes the least power as heat.</p>
+      <p>We proved the exact form of this. Take the settled voltages <i>v</i> and push the inside nodes off by any amount <i>h</i>. The heat goes up by exactly the heat <i>h</i> would produce alone:</p>
+      <p class="eq">P(v + h) = P(v) + P(h)</p>
+      <p>There is no cross term. So every push costs extra, and the settled state is the single lowest point of a bowl. Below is a bridge of five wires. Drag the white dot off the bottom of the bowl and let go.</p>
+    </div>
+  </header>
+  <figure class="rig">
+    <div class="split">
+      <canvas id="net-cv" class="cv" style="--h: 420px" aria-label="A five-wire bridge circuit with current flowing"></canvas>
+      <canvas id="bowl-cv" class="cv" style="--h: 420px" aria-label="Map of dissipated power against the two inner voltages"></canvas>
+    </div>
+    <div class="controls five">
+      <label class="ctl"><span>a <output for="net-a"></output></span><input id="net-a" type="range" min="1" max="12" value="1"></label>
+      <label class="ctl"><span>b <output for="net-b"></output></span><input id="net-b" type="range" min="1" max="12" value="2"></label>
+      <label class="ctl"><span>c <output for="net-c"></output></span><input id="net-c" type="range" min="1" max="12" value="2"></label>
+      <label class="ctl"><span>d <output for="net-d"></output></span><input id="net-d" type="range" min="1" max="12" value="5"></label>
+      <label class="ctl"><span>shunt t <output for="net-t"></output></span><input id="net-t" type="range" min="1" max="12" value="3"></label>
+    </div>
+    <div class="btns">
+      <button type="button" id="net-row1">Certificate row 1</button>
+      <button type="button" id="net-balance">Balance it (ad = bc)</button>
+    </div>
+    <dl class="readouts wide">
+      <div><dt>Left node</dt><dd id="net-vl"></dd></div>
+      <div><dt>Right node</dt><dd id="net-vr"></dd></div>
+      <div><dt>Current in the shunt</dt><dd id="net-shunt"></dd></div>
+      <div><dt>Whole bridge conducts as</dt><dd id="net-g"></dd></div>
+      <div><dt>Heat at the settled point</dt><dd id="net-p"></dd></div>
+      <div><dt>Heat at your point</dt><dd id="net-px"></dd></div>
+      <div class="span2"><dt>P(v + h) − P(v) − P(h)</dt><dd id="net-id"></dd></div>
+    </dl>
+    <figcaption>Each slider is a wire's conductance, how easily it carries current. All numbers are exact fractions, computed in your browser. The shunt carries no current exactly when a·d = b·c.</figcaption>
+  </figure>
+
+  <div class="rot" id="rot-bridge">
+    <h3>The same bridge, in floating point</h3>
+    <p>Set a = d = 2<sup>27</sup>, b = a − 1, c = a + 1. Then a·d and b·c differ by exactly one, so a small current must flow in the shunt. Ordinary 64-bit floating point rounds both products to 2<sup>54</sup> and reports a perfectly balanced bridge. Your browser just ran both:</p>
+    <div class="versus">
+      <div class="vs bad"><span>64-bit float: a·d − b·c</span><b id="rot-b-float"></b></div>
+      <div class="vs ok"><span>Exact integers: a·d − b·c</span><b id="rot-b-exact"></b></div>
+      <div class="vs ok"><span>Exact shunt current</span><b id="rot-b-cur"></b></div>
+    </div>
+  </div>
+
+  <aside class="proved">
+    <h3>What the certificate holds</h3>
+    <ul>
+      <li>The identity above, proved in Lean for any network with fixed terminals. With positive conductances, any real change strictly raises the heat.</li>
+      <li>Closed forms for two wires in series, a three-arm star and its equivalent triangle, and this bridge. 36 rows of exact integers, checked by two independent programs.</li>
+      <li>The floating-point failure above as a recorded negative control.</li>
+    </ul>
+    <a href="https://github.com/Foundation-0/silic0n/tree/main/studies/conductive-medium-elmore-sram-certs">studies/conductive-medium-elmore-sram-certs</a>
+  </aside>
+</section>
+
+<!-- ================= WIRE ================= -->
+<section class="ch" id="wire">
+  <header class="ch-head">
+    <p class="eyebrow"><span class="depth">1 µm</span> The slow wire <span class="tag">Our research</span></p>
+    <h2>Double a wire's length and the signal takes four times as long.</h2>
+    <div class="prose">
+      <p>A wire on a chip resists current, and it also stores charge like a long thin bucket. A signal does not shoot down it. It soaks in, and the far end fills last. The time to fill grows with the square of the length. On a modern chip the wires limit speed as much as the switches do.</p>
+      <p>The fix is to cut the wire into pieces and put a small amplifier, a <strong>repeater</strong>, at the start of each. Short pieces fill fast, but every repeater adds its own delay. Too few is slow. Too many is slow. We proved where the optimum sits and the exact bound no design can beat.</p>
+    </div>
+  </header>
+  <figure class="rig">
+    <canvas id="wire-cv" class="cv" style="--h: 460px" aria-label="A signal diffusing along a bare wire and along a wire with repeaters"></canvas>
+    <div class="controls">
+      <label class="ctl"><span>Wire length N <output for="wire-n"></output></span><input id="wire-n" type="range" min="4" max="64" value="32"></label>
+      <label class="ctl"><span>Segments m <output for="wire-m"></output></span><input id="wire-m" type="range" min="1" max="64" value="4"></label>
+      <div class="btns">
+        <button type="button" id="wire-go">Send the signal</button>
+        <button type="button" id="wire-best">Use the best m</button>
+      </div>
+    </div>
+    <dl class="readouts wide">
+      <div><dt>One long wire, r·c·N(N+1)/2</dt><dd id="wire-d1"></dd></div>
+      <div><dt>Model with m segments, A/m + m·B</dt><dd id="wire-dm"></dd></div>
+      <div><dt>Best whole number of segments</dt><dd id="wire-mbest"></dd></div>
+      <div><dt>Bound no design can beat, 2N√(αB)</dt><dd id="wire-bound"></dd></div>
+      <div class="span2"><dt>Certificate</dt><dd id="wire-cert">loading</dd></div>
+    </dl>
+    <figcaption>The animation steps the wire's physics forward in time. The numbers are the exact model from the certificate, in its units: each unit of wire has resistance 3 and capacitance 2, and each repeater stage costs 12.</figcaption>
+  </figure>
+  <aside class="proved">
+    <h3>What the certificate holds</h3>
+    <ul>
+      <li>The delay of a wire of N units is r·c·N(N+1)/2, checked for every N from 1 to 64.</li>
+      <li>With m segments the delay is A/m + m·B, where A = αN² is the wire term and B is the cost of one stage. It can never be less than 2N√(αB). It equals that bound exactly when A = m²B.</li>
+      <li>Cutting a wire helps only once it is long enough. For these values a bare wire starts to lose at length 5.</li>
+    </ul>
+    <a href="https://github.com/Foundation-0/silic0n/blob/main/studies/conductive-medium-elmore-sram-certs/STUDY.md">Read the study</a>
+  </aside>
+</section>
+
+<!-- ================= MEMORY ================= -->
+<section class="ch" id="memory">
+  <header class="ch-head">
+    <p class="eyebrow"><span class="depth">0.2 µm</span> The cell <span class="tag">Our research</span></p>
+    <h2>Two switches that each insist the other is wrong hold one bit.</h2>
+    <div class="prose">
+      <p>An <strong>inverter</strong> is two transistors that turn a high voltage into a low one and a low into a high. Wire two inverters in a ring. If the first outputs high, the second outputs low, which tells the first to stay high. The ring has two stable states and holds whichever one you leave it in. That is one bit of the fast memory inside a processor, called SRAM.</p>
+      <p>Drag the dot anywhere in the square and release. It always falls to one of the two corners. The balance point in the middle exists but nothing can rest there.</p>
+    </div>
+  </header>
+  <figure class="rig">
+    <canvas id="sram-cv" class="cv" style="--h: 400px" aria-label="Two cross-coupled inverters and their voltage map"></canvas>
+    <div class="controls">
+      <div class="btns">
+        <button type="button" id="sram-w0">Write 0</button>
+        <button type="button" id="sram-w1">Write 1</button>
+        <button type="button" id="sram-kick">Balance it on the ridge</button>
+      </div>
+    </div>
+    <dl class="readouts">
+      <div><dt>Q</dt><dd id="sram-q"></dd></div>
+      <div><dt>Q̄</dt><dd id="sram-qb"></dd></div>
+      <div><dt>Stored bit</dt><dd id="sram-bit"></dd></div>
+    </dl>
+    <figcaption>The two curves are the two inverters. Where they cross, the ring is in balance. The outer two crossings are stable. The middle one is not.</figcaption>
+  </figure>
+
+  <div class="prose after">
+    <h3>Moving a bit costs more than using it</h3>
+    <p>To compute on stored bits, a normal processor drags each one down a long shared wire to the arithmetic unit. Charging that wire is where the energy goes. An alternative is to compute inside the memory array, on short local wires, and pay for one shared accumulator.</p>
+    <p>We proved an exact bound for a simple charge model of the two designs. If the bus is at least K + 1 times the local wire and the array is large enough to pay for the accumulator, computing in place wins by a factor of at least K.</p>
+  </div>
+  <figure class="rig">
+    <canvas id="energy-cv" class="cv" style="--h: 230px" aria-label="Energy to move bits over a bus compared with computing in the array"></canvas>
+    <div class="controls">
+      <label class="ctl"><span>Bits read M <output for="energy-m"></output></span><input id="energy-m" type="range" min="64" max="144" step="16" value="64"></label>
+      <label class="ctl"><span>Bus capacitance <output for="energy-bus"></output></span><input id="energy-bus" type="range" min="0" max="1" step="1" value="0"></label>
+    </div>
+    <dl class="readouts wide">
+      <div><dt>Over the bus</dt><dd id="energy-vn"></dd></div>
+      <div><dt>In the array</dt><dd id="energy-cim"></dd></div>
+      <div><dt>Ratio</dt><dd id="energy-ratio"></dd></div>
+      <div><dt>Certificate</dt><dd id="energy-cert">loading</dd></div>
+    </dl>
+    <figcaption>Local wire 0.25 fF, accumulator 2 fF, K = 8. Energies are in fF·V² with the common switching factor removed. These are illustrative design inputs. They are not measurements of a chip, and the model leaves out leakage and the surrounding circuits.</figcaption>
+  </figure>
+</section>
+
+<!-- ================= LOGIC ================= -->
+<section class="ch" id="logic">
+  <header class="ch-head">
+    <p class="eyebrow"><span class="depth">1 µm</span> Logic <span class="tag">Our research</span></p>
+    <h2>Four switches make a decision. Enough decisions make a computer.</h2>
+    <div class="prose">
+      <p>This is a NAND gate. Two switches at the top connect the output to the supply. Two at the bottom connect it to ground. The inputs turn one pair on and the other off, so the output is always tied firmly to one rail and never to both. Its output is low only when both inputs are high. Every other logic function can be built from copies of this one.</p>
+    </div>
+  </header>
+  <figure class="rig">
+    <canvas id="nand-cv" class="cv" style="--h: 400px" aria-label="A NAND gate built from four transistors"></canvas>
+    <div class="controls">
+      <div class="btns">
+        <button type="button" id="nand-a" aria-pressed="false">Input A: 0</button>
+        <button type="button" id="nand-b" aria-pressed="false">Input B: 0</button>
+      </div>
+    </div>
+    <figcaption>Click the inputs. Watch which switches conduct and where the charge on the output goes.</figcaption>
+  </figure>
+
+  <div class="prose after">
+    <h3>The hidden spectrum of a logic function</h3>
+    <p>A logic function of four inputs is a table of 16 answers. Toggle them below. The bars show its <strong>Walsh spectrum</strong>: how strongly the function agrees with each of the 16 possible XOR patterns of its inputs. A tall bar means the function is close to something simple and predictable.</p>
+    <p>The squares of the bars always add up to 256. So the flattest possible spectrum has every bar at height 4. Functions that reach it are called <strong>bent</strong>. They are as far from every simple pattern as a function can be, which is why ciphers use them.</p>
+  </div>
+  <figure class="rig">
+    <div class="walsh">
+      <div class="tt" id="walsh-tt" role="group" aria-label="Truth table, 16 outputs"></div>
+      <canvas id="walsh-cv" class="cv" style="--h: 300px" aria-label="Walsh spectrum bar chart"></canvas>
+    </div>
+    <div class="btns">
+      <button type="button" data-walsh="bent">Bent</button>
+      <button type="button" data-walsh="and">AND</button>
+      <button type="button" data-walsh="xor">XOR</button>
+      <button type="button" data-walsh="maj">Majority of three</button>
+      <button type="button" data-walsh="rand">Random</button>
+    </div>
+    <dl class="readouts wide">
+      <div><dt>Tallest bar</dt><dd id="walsh-max"></dd></div>
+      <div><dt>Distance from every simple pattern</dt><dd id="walsh-nl"></dd></div>
+      <div><dt>Sum of squares</dt><dd id="walsh-sum"></dd></div>
+      <div><dt>Verdict</dt><dd id="walsh-verdict"></dd></div>
+    </dl>
+  </figure>
+
+  <div class="prose after">
+    <h3>Proving that something is impossible</h3>
+    <p>Chip designers ask a solver questions like: can this circuit ever output the wrong answer? The good outcome is "no". But "no" from a program is only a claim. We store a proof with every "no", so a small independent checker can replay it.</p>
+    <p>Try the classic case. Put three pigeons into two holes with no hole shared. Then replay the stored proof that it cannot be done. Each step combines two known facts into a new one until nothing is left.</p>
+  </div>
+  <figure class="rig">
+    <div class="php">
+      <div class="php-board" id="php-board" role="group" aria-label="Three pigeons, two holes"></div>
+      <ol class="php-clauses" id="php-clauses"></ol>
+    </div>
+    <div class="proofrun">
+      <div class="btns">
+        <button type="button" data-php="php2">Replay: 3 pigeons, 2 holes</button>
+        <button type="button" data-php="php3">4 into 3</button>
+        <button type="button" data-php="php4">5 into 4</button>
+      </div>
+      <div class="prooflog" id="php-log" aria-live="polite"><span class="dim">The proof file comes straight from the repository. Your browser checks every step.</span></div>
+    </div>
+  </figure>
+  <aside class="proved">
+    <h3>What the certificates hold</h3>
+    <ul>
+      <li>Exact Walsh spectra for 328 functions of 2 to 8 inputs, including all 256 functions of three inputs. Bent functions of 4 inputs have every bar at 4 and sit at distance 6.</li>
+      <li>13 impossible puzzles, each with two independent proofs: 603 resolution steps and 125 additions in a second proof format. The checker also tries all 1,055,484 complete assignments.</li>
+      <li>263 two-literal cases and 145 Horn cases solved with a witness and no backtracking.</li>
+    </ul>
+    <a href="https://github.com/Foundation-0/silic0n/tree/main/certs/logic-circuits">certs/logic-circuits</a>
+  </aside>
+</section>
+
+<!-- ================= NUMBERS ================= -->
+<section class="ch" id="numbers">
+  <header class="ch-head">
+    <p class="eyebrow"><span class="depth">0.1 mm</span> Numbers <span class="tag">Our research</span></p>
+    <h2>The fast way a chip stores numbers is quietly wrong.</h2>
+    <div class="prose">
+      <p>Gates in rows add and multiply. Most chips do it in <strong>floating point</strong>: about 16 digits and a scale factor. It is fast, and every result is rounded to fit. Usually the rounding is harmless. Sometimes it destroys the answer and gives no warning.</p>
+      <p>These are not stories. Each card below ran in your browser when this page loaded, once in floating point and once exactly.</p>
+    </div>
+  </header>
+  <div class="rotgrid" id="rotgrid"></div>
+
+  <div class="prose after">
+    <h3>Dividing without dividing</h3>
+    <p>Cryptography multiplies huge numbers and keeps only the remainder after dividing by a fixed number N. Division is the slowest thing a processor does. <strong>Montgomery reduction</strong> avoids it. It adds a carefully chosen multiple of N that makes the low half of the number come out as all zeros, then throws the zeros away with a shift, which costs nothing.</p>
+    <p>Watch the low 32 bits cancel. We proved the result is always below 2N, so one conditional subtraction finishes the job, and we found the exact input where that stops being true.</p>
+  </div>
+  <figure class="rig">
+    <div class="redc" id="redc"></div>
+    <div class="btns">
+      <button type="button" data-redc="rand">Random a × b</button>
+      <button type="button" data-redc="edge">Largest inputs</button>
+      <button type="button" data-redc="rn">T = R·N, the last safe input</button>
+      <button type="button" data-redc="fail">T = (R + 1)·N, the first failure</button>
+    </div>
+    <figcaption>N = 998244353, R = 2³². Each row is a real intermediate value, computed with exact integers in your browser.</figcaption>
+  </figure>
+
+  <div class="prose after">
+    <h3>The transform that makes multiplication cheap</h3>
+    <p>Multiplying two long polynomials the school way takes one multiplication for every pair of terms. The <strong>number-theoretic transform</strong> rearranges the work into a weave of tiny two-input steps called butterflies. It is the exact-integer cousin of the Fourier transform. The new encryption standards built to resist quantum computers run it constantly.</p>
+  </div>
+  <figure class="rig">
+    <canvas id="ntt-cv" class="cv" style="--h: 420px" aria-label="Butterfly network of an 8-point number-theoretic transform"></canvas>
+    <div class="btns">
+      <button type="button" data-ntt="impulse">One spike</button>
+      <button type="button" data-ntt="ramp">Ramp</button>
+      <button type="button" data-ntt="rand">Random</button>
+      <button type="button" id="ntt-run">Run it again</button>
+    </div>
+    <dl class="readouts wide">
+      <div><dt>Butterflies used</dt><dd id="ntt-count"></dd></div>
+      <div><dt>Direct method would need</dt><dd>64 multiplications</dd></div>
+      <div><dt>Checked against the direct sum</dt><dd id="ntt-check"></dd></div>
+    </dl>
+    <figcaption>Eight values in the 17-element field, chosen small so the numbers fit on screen. Click an input to change it. At the size the standards use, 256, the weave needs 1,024 butterflies where the direct method needs 65,536 multiplications.</figcaption>
+  </figure>
+  <aside class="proved">
+    <h3>What the certificates hold</h3>
+    <ul>
+      <li>Montgomery and Barrett reduction with sharp bounds: 76,188 Montgomery inputs through the first failure and 867,520 Barrett inputs, of which exactly 3,265 need a second correction.</li>
+      <li>The fast transform agrees with the definition at every power of two from 2 to 256 over three prime fields: 1,295,352 butterflies counted.</li>
+      <li>For the two rings in the post-quantum standards ML-KEM and ML-DSA, 16,896 of 16,896 product coefficients match the school method, and 1,660 of 1,660 planted bugs are caught.</li>
+      <li>A way to add numbers so that the order never changes the result, proved bit for bit in Lean.</li>
+    </ul>
+    <a href="https://github.com/Foundation-0/silic0n/tree/main/certs/machine-arithmetic">certs/machine-arithmetic</a>
+    <a href="https://github.com/Foundation-0/silic0n/tree/main/certs/cryptography/pqc-lattice-ntt">certs/cryptography/pqc-lattice-ntt</a>
+  </aside>
+</section>
+
+<!-- ================= SECRETS ================= -->
+<section class="ch" id="secrets">
+  <header class="ch-head">
+    <p class="eyebrow"><span class="depth">1 mm</span> Secrets <span class="tag">Our research</span></p>
+    <h2>Split a secret so that one piece says nothing at all.</h2>
+    <div class="prose">
+      <p>Exact arithmetic that wraps around at a prime number has a strange property. A straight line stops looking like a line. Its points scatter across the grid. Yet two points still pin down exactly one line.</p>
+      <p>Hide a secret as the place where a line crosses the left edge. Hand out other points on the line as <strong>shares</strong>. Anyone holding two shares can find the line and read the secret. Anyone holding one share sees that every possible secret fits equally well. No amount of computing breaks this, because the information is not there. We checked it by counting every case.</p>
+    </div>
+  </header>
+  <figure class="rig">
+    <canvas id="shamir-cv" class="cv" style="--h: 460px" aria-label="Secret sharing drawn on a 17 by 17 grid"></canvas>
+    <div class="controls">
+      <label class="ctl"><span>Secret <output for="shamir-s"></output></span><input id="shamir-s" type="range" min="0" max="16" value="5"></label>
+      <label class="ctl"><span>Shares you hold <output for="shamir-k"></output></span><input id="shamir-k" type="range" min="0" max="3" value="1"></label>
+      <label class="ctl"><span>Shares needed <output for="shamir-t"></output></span><input id="shamir-t" type="range" min="2" max="3" value="2"></label>
+      <div class="btns"><button type="button" id="shamir-new">New random line</button></div>
+    </div>
+    <dl class="readouts wide">
+      <div><dt>Secrets still possible</dt><dd id="shamir-poss"></dd></div>
+      <div><dt>What you can conclude</dt><dd id="shamir-say"></dd></div>
+    </dl>
+    <figcaption>Arithmetic wraps at 17. With too few shares, every coloured curve passes through the shares you hold and each lands on a different secret.</figcaption>
+  </figure>
+
+  <div class="rot">
+    <h3>One reused random number gives away the key</h3>
+    <p>A Schnorr proof lets you show you know a secret key x without revealing it. Each proof needs a fresh random number. Use the same one twice and anyone can solve for x with one subtraction and one division. This transcript is in our certificate. Your browser just did the extraction:</p>
+    <div class="versus" id="schnorr"></div>
+  </div>
+  <aside class="proved">
+    <h3>What the certificates hold</h3>
+    <ul>
+      <li>Reconstruction from every qualifying set of shares and perfect secrecy below the threshold, over four fields up to 2<sup>61</sup> − 1. A C program enumerates 170,126,750 cases in the small fields.</li>
+      <li>Multiplying shared values doubles the degree. Using too few shares afterwards gives a wrong answer even when every share is honest. The first record shows 8 where the true product is 3.</li>
+      <li>For Schnorr proofs: real and simulated transcripts match exactly, and all 140,492 pairs with a reused random number reveal the key.</li>
+    </ul>
+    <a href="https://github.com/Foundation-0/silic0n/tree/main/certs/cryptography/cryptographic-shamir-zk">certs/cryptography/cryptographic-shamir-zk</a>
+  </aside>
+</section>
+
+<!-- ================= BEYOND ================= -->
+<section class="ch" id="beyond">
+  <header class="ch-head">
+    <p class="eyebrow"><span class="depth">beyond</span> Past silicon <span class="tag">Our research</span></p>
+    <h2>Two more ways to compute: with entanglement, and with light.</h2>
+    <div class="prose">
+      <p>Quantum computers store information in particles that can be linked so that measuring one fixes what you find in the other. There is a game that measures this link. Two players each choose one of two settings and compare results. If the particles carried hidden instructions, the score S could never pass 2. Quantum physics reaches 2√2 ≈ 2.83 and no further.</p>
+      <p>Turn the four dials and try to beat 2. Then try to beat 2.83.</p>
+    </div>
+  </header>
+  <figure class="rig">
+    <canvas id="chsh-cv" class="cv" style="--h: 380px" aria-label="Four measurement dials and a score gauge"></canvas>
+    <div class="btns">
+      <button type="button" id="chsh-best">Best quantum settings</button>
+      <button type="button" id="chsh-run">Measure 2,000 pairs</button>
+    </div>
+    <dl class="readouts wide">
+      <div><dt>Predicted score S</dt><dd id="chsh-s"></dd></div>
+      <div><dt>Measured from random pairs</dt><dd id="chsh-meas">not run yet</dd></div>
+      <div><dt>Verdict</dt><dd id="chsh-verdict"></dd></div>
+    </dl>
+    <figcaption>Drag each dial. The limit 2√2 is not an observation here. Our certificate proves it with an exact sum of squares, so no choice of settings can pass it.</figcaption>
+  </figure>
+
+  <div class="prose after">
+    <h3>Rings of light that must not run away</h3>
+    <p>Chips can also route light. A <strong>microring</strong> is a loop of silicon a few micrometres across that traps light of one colour. Rings in a chain pass light to each other. The trouble is feedback: a bright ring heats up, which makes it brighter, and the runaway can spread until the whole chain locks on.</p>
+    <p>This is our model of 16 coupled rings, run with exact integers. Inject a bright defect and watch. Without control the chain locks. A gentle control law stops the runaway but also dims the weak signals you wanted to keep. A steeper one stops the runaway and leaves the signal almost untouched.</p>
+  </div>
+  <figure class="rig">
+    <canvas id="ring-cv" class="cv" style="--h: 420px" aria-label="Sixteen coupled optical rings"></canvas>
+    <div class="controls">
+      <div class="btns" role="group" aria-label="Control law">
+        <button type="button" data-ring="raw" aria-pressed="true">No control</button>
+        <button type="button" data-ring="h2" aria-pressed="false">Gentle control</button>
+        <button type="button" data-ring="h4" aria-pressed="false">Steep control</button>
+      </div>
+      <div class="btns">
+        <button type="button" id="ring-defect">Inject a bright defect</button>
+      </div>
+    </div>
+    <dl class="readouts wide">
+      <div><dt>Step</dt><dd id="ring-step">0</dd></div>
+      <div><dt>Mean power in the chain</dt><dd id="ring-mean">0</dd></div>
+      <div><dt>Weak signal kept, gentle control</dt><dd id="ring-g2">computing</dd></div>
+      <div><dt>Weak signal kept, steep control</dt><dd id="ring-g4">computing</dd></div>
+    </dl>
+    <figcaption>A numerical model, not a fabricated device. The two percentages were computed in your browser from the same exact update rule as the repository's verifier. The gentle law misses our 90% target, and we record that as a failed design.</figcaption>
+  </figure>
+  <aside class="proved">
+    <h3>What the repository holds</h3>
+    <ul>
+      <li>36 exact quantum certificates: the limits 2 and 2√2 for this game, error-correcting codes of distance three, and circuits of 2,560 gates on 256 qubits tracked exactly with a table of bits. 118 of 118 planted faults are caught.</li>
+      <li>The ring model with its negative result, and a Lean library of 769 theorems that depend on no axioms.</li>
+    </ul>
+    <a href="https://github.com/Foundation-0/silic0n/tree/main/certs/quantum-computing/clifford-stabilizer">certs/quantum-computing/clifford-stabilizer</a>
+    <a href="https://github.com/Foundation-0/silic0n/tree/main/projects/frontier-specs">projects/frontier-specs</a>
+  </aside>
+</section>
+
+<!-- ================= PROOF ================= -->
+<section class="ch" id="proof">
+  <header class="ch-head">
+    <p class="eyebrow"><span class="depth">you</span> Check it</p>
+    <h2>Do not take our word for any of this.</h2>
+    <div class="prose">
+      <p>Every result in the repository ships as a <strong>certificate</strong>: a plain file of exact integers that says what is claimed, plus small programs that check it. The programs are written separately, in different languages, and share no code. A result counts only if all of them agree.</p>
+      <p>The certificate for the wire and network chapters is a single file. Your browser has downloaded the real file from the repository and is checking every row now, as a fourth independent reader after Python, C and Lean.</p>
+    </div>
+  </header>
+  <figure class="rig">
+    <div class="console" id="proof-console" aria-live="polite"></div>
+    <div class="tamper">
+      <h3>Now break it</h3>
+      <p>Click any number to add one to it. The checker reruns at once.</p>
+      <div class="tamper-rows" id="tamper-rows"></div>
+      <div class="btns"><button type="button" id="tamper-reset">Restore the original file</button></div>
+    </div>
+  </figure>
+  <div class="prose after">
+    <h3>Run the full check yourself</h3>
+    <pre><code>git clone https://github.com/Foundation-0/silic0n
+cd silic0n/studies/conductive-medium-elmore-sram-certs
+./check.sh</code></pre>
+    <p>The script rebuilds the certificate from nothing, compares three Python runs and two C builds, feeds both readers forged files, then builds 97 Lean theorems and fails unless every one depends on no axioms.</p>
+  </div>
+</section>
+
+</main>
+
+<footer class="foot">
+  <p class="mark">silic<span>0</span>n</p>
+  <p>Pure research on computation and the physical substrates that carry it. Part of <a href="https://github.com/Foundation-0">Foundation-0</a>.</p>
+  <p class="fine">The physics demos are teaching sketches. The research demos recompute results from the repository's certificates with exact integer arithmetic. Code and data are open source under the licences in each folder.</p>
+</footer>
+
+<script type="module" src="js/main.js"></script>
+</body>
+</html>
