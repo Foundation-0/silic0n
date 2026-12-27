@@ -1,0 +1,1440 @@
+{
+ "4": {
+  "bounds": {
+   "corner": {
+    "46": "accumulator_value",
+    "47": "accumulator_value",
+    "48": "accumulator_value",
+    "49": "accumulator_value",
+    "50": "accumulator_value",
+    "51": "accumulator_value",
+    "52": "setup_violation",
+    "53": "accumulator_value",
+    "54": "accumulator_value",
+    "55": "accumulator_value",
+    "56": "setup_violation",
+    "57": "accumulator_value",
+    "58": "accumulator_value",
+    "59": "accumulator_value",
+    "60": "setup_violation",
+    "61": "clean",
+    "62": "clean"
+   },
+   "drift": {
+    "1000": [
+     "clean",
+     0,
+     0
+    ],
+    "1100": [
+     "clean",
+     0,
+     0
+    ],
+    "1200": [
+     "clean",
+     0,
+     0
+    ],
+    "1276": [
+     "clean",
+     0,
+     0
+    ],
+    "1277": [
+     "fails",
+     0,
+     0
+    ],
+    "1300": [
+     "fails",
+     0,
+     0
+    ],
+    "1500": [
+     "fails",
+     11,
+     9
+    ],
+    "2000": [
+     "fails",
+     96,
+     96
+    ],
+    "3000": [
+     "fails",
+     100,
+     100
+    ],
+    "10000": [
+     "fails",
+     100,
+     100
+    ],
+    "100000": [
+     "fails",
+     100,
+     100
+    ]
+   },
+   "one_slow_arc": {
+    "12000": [
+     0,
+     400
+    ],
+    "99000": [
+     365,
+     400
+    ]
+   },
+   "shorter_guards": {
+    "asynctile_nrz u_hold -1": "clean",
+    "asynctile_nrz u_nz -1": "timing_violation",
+    "asynctile_nrz_tag u_hold -1": "clean",
+    "asynctile_nrz_tag u_nz -1": "timing_violation",
+    "asynctile_nrz_tag u_zhold -1": "timing_violation",
+    "asynctile_nrz_tag u_zhold -2": "wrong_select"
+   },
+   "unit": {
+    "46": "accumulator_value",
+    "47": "accumulator_value",
+    "48": "setup_violation",
+    "49": "clean",
+    "50": "clean",
+    "51": "clean",
+    "52": "clean",
+    "53": "clean",
+    "54": "clean",
+    "55": "clean",
+    "56": "clean",
+    "57": "clean",
+    "58": "clean",
+    "59": "clean",
+    "60": "clean",
+    "61": "clean",
+    "62": "clean"
+   }
+  },
+  "campaign": {
+   "asynctile_nrz": {
+    "events": 62198424,
+    "faults": 0,
+    "live": 4392,
+    "runs": 72,
+    "tokens": 7200,
+    "zero": 2808,
+    "zero_activity": 0
+   },
+   "asynctile_nrz_tag": {
+    "events": 61933049,
+    "faults": 0,
+    "live": 4392,
+    "runs": 72,
+    "tokens": 7200,
+    "zero": 2808,
+    "zero_activity": 0
+   }
+  },
+  "crosscheck": {
+   "asynctile_nrz": {
+    "expected": [
+     367214,
+     9200,
+     27452
+    ],
+    "settled": [
+     367214,
+     9200,
+     27452
+    ],
+    "with_glitches": [
+     977904,
+     9200,
+     27452
+    ]
+   },
+   "asynctile_nrz_tag": {
+    "expected": [
+     339008,
+     9200,
+     27452
+    ],
+    "settled": [
+     339008,
+     9200,
+     27452
+    ],
+    "with_glitches": [
+     949698,
+     9200,
+     27452
+    ]
+   },
+   "sync_tile_baseline": {
+    "expected": [
+     337224,
+     67536,
+     0
+    ],
+    "settled": [
+     337224,
+     67536,
+     0
+    ],
+    "with_glitches": [
+     910574,
+     67536,
+     0
+    ]
+   },
+   "sync_tile_clockgated": {
+    "expected": [
+     310152,
+     36930,
+     4656
+    ],
+    "settled": [
+     310152,
+     36930,
+     4656
+    ],
+    "with_glitches": [
+     912610,
+     36930,
+     4656
+    ]
+   },
+   "sync_tile_clockgated_tag": {
+    "expected": [
+     284738,
+     36930,
+     4656
+    ],
+    "settled": [
+     284738,
+     36930,
+     4656
+    ],
+    "with_glitches": [
+     887196,
+     36930,
+     4656
+    ]
+   }
+  },
+  "faults": {
+   "asynctile_nrz arrival minus one tick": "accumulator_value",
+   "asynctile_nrz early return": "unsettled_at_ack",
+   "asynctile_nrz select race": "wrong_select",
+   "asynctile_nrz setup minus one tick": "timing_violation",
+   "asynctile_nrz u_ack from u_t1": "premature_ack",
+   "asynctile_nrz u_d0 from u_t0": "wrong_select",
+   "asynctile_nrz u_d1 from u_t1": "wrong_select",
+   "asynctile_nrz u_t1 from u_tz": "wrong_select",
+   "asynctile_nrz u_x from u_t1": "premature_ack",
+   "asynctile_nrz_tag arrival minus one tick": "accumulator_value",
+   "asynctile_nrz_tag early return": "unsettled_at_ack",
+   "asynctile_nrz_tag select race": "timing_violation",
+   "asynctile_nrz_tag setup minus one tick": "timing_violation",
+   "asynctile_nrz_tag u_ack from u_t1": "premature_ack",
+   "asynctile_nrz_tag u_d0 from u_t0": "wrong_select",
+   "asynctile_nrz_tag u_d1 from u_t1": "wrong_select",
+   "asynctile_nrz_tag u_t1 from u_tz": "wrong_select",
+   "asynctile_nrz_tag u_x from u_t1": "premature_ack",
+   "asynctile_nrz_tag zero return": "wrong_select",
+   "sync_tile_clockgated ICG hold": "timing_violation",
+   "sync_tile_clockgated_tag ICG hold": "timing_violation"
+  },
+  "glitch_energy": {
+   "ratio": {
+    "2:4 and ReLU 90%/equal leaf tree/0": {
+     "plain/baseline": "125354/176677",
+     "plain/gated": "62677/56524",
+     "tagged/baseline": "109061/176677",
+     "tagged/gated": "109061/113048",
+     "tagged/gated tagged": "109061/98829"
+    },
+    "2:4 and ReLU 90%/equal leaf tree/15": {
+     "plain/baseline": "6160859/19540888",
+     "plain/gated": "6160859/6099095",
+     "tagged/baseline": "5470205/19540888",
+     "tagged/gated": "1094041/1219819",
+     "tagged/gated tagged": "1094041/1095357"
+    },
+    "2:4 and ReLU 90%/equal leaf tree/25": {
+     "plain/baseline": "1385065/5571352",
+     "plain/gated": "1385065/1430109",
+     "tagged/baseline": "1241743/5571352",
+     "tagged/gated": "1241743/1430109",
+     "tagged/gated tagged": "1241743/1298507"
+    },
+    "2:4 and ReLU 90%/equal leaf tree/50": {
+     "plain/baseline": "883649/4864644",
+     "plain/gated": "883649/977917",
+     "tagged/baseline": "805499/4864644",
+     "tagged/gated": "805499/977917",
+     "tagged/gated tagged": "805499/903191"
+    },
+    "2:4 and ReLU 90%/no local tree/0": {
+     "plain/baseline": "125354/176677",
+     "plain/gated": "62677/56524",
+     "tagged/baseline": "109061/176677",
+     "tagged/gated": "109061/113048",
+     "tagged/gated tagged": "109061/98829"
+    },
+    "2:4 and ReLU 90%/no local tree/15": {
+     "plain/baseline": "626770/2442611",
+     "plain/gated": "1002832/1219819",
+     "tagged/baseline": "545305/2442611",
+     "tagged/gated": "872488/1219819",
+     "tagged/gated tagged": "872488/1095357"
+    },
+    "2:4 and ReLU 90%/no local tree/25": {
+     "plain/baseline": "125354/696419",
+     "plain/gated": "1002832/1430109",
+     "tagged/baseline": "109061/696419",
+     "tagged/gated": "872488/1430109",
+     "tagged/gated tagged": "872488/1298507"
+    },
+    "2:4 and ReLU 90%/no local tree/50": {
+     "plain/baseline": "125354/1216161",
+     "plain/gated": "501416/977917",
+     "tagged/baseline": "109061/1216161",
+     "tagged/gated": "436244/977917",
+     "tagged/gated tagged": "436244/903191"
+    },
+    "ReLU 75%/equal leaf tree/0": {
+     "plain/baseline": "513521/503851",
+     "plain/gated": "513521/475483",
+     "tagged/baseline": "494166/503851",
+     "tagged/gated": "494166/475483",
+     "tagged/gated tagged": "82361/76358"
+    },
+    "ReLU 75%/equal leaf tree/15": {
+     "plain/baseline": "199688839/261022784",
+     "plain/gated": "199688839/195113096",
+     "tagged/baseline": "192294585/261022784",
+     "tagged/gated": "192294585/195113096",
+     "tagged/gated tagged": "12819639/12540488"
+    },
+    "ReLU 75%/equal leaf tree/25": {
+     "plain/baseline": "44652717/65509952",
+     "plain/gated": "14884239/14916808",
+     "tagged/baseline": "43013779/65509952",
+     "tagged/gated": "43013779/44750424",
+     "tagged/gated tagged": "43013779/43154792"
+    },
+    "ReLU 75%/equal leaf tree/50": {
+     "plain/baseline": "5644009/9877344",
+     "plain/gated": "28220045/29534968",
+     "tagged/baseline": "27200467/49386720",
+     "tagged/gated": "27200467/29534968",
+     "tagged/gated tagged": "1182629/1238872"
+    },
+    "ReLU 75%/no local tree/0": {
+     "plain/baseline": "513521/503851",
+     "plain/gated": "513521/475483",
+     "tagged/baseline": "494166/503851",
+     "tagged/gated": "494166/475483",
+     "tagged/gated tagged": "82361/76358"
+    },
+    "ReLU 75%/no local tree/15": {
+     "plain/baseline": "2567605/4078481",
+     "plain/gated": "20540840/24389137",
+     "tagged/baseline": "2470830/4078481",
+     "tagged/gated": "19766640/24389137",
+     "tagged/gated tagged": "1317776/1567561"
+    },
+    "ReLU 75%/no local tree/25": {
+     "plain/baseline": "513521/1023593",
+     "plain/gated": "4108168/5593803",
+     "tagged/baseline": "494166/1023593",
+     "tagged/gated": "1317776/1864601",
+     "tagged/gated tagged": "3953328/5394349"
+    },
+    "ReLU 75%/no local tree/50": {
+     "plain/baseline": "513521/1543335",
+     "plain/gated": "2054084/3691871",
+     "tagged/baseline": "164722/514445",
+     "tagged/gated": "1976664/3691871",
+     "tagged/gated tagged": "1976664/3561757"
+    },
+    "block 1x4 at 75%, ReLU 50%/equal leaf tree/0": {
+     "plain/baseline": "209566/253497",
+     "plain/gated": "104783/98086",
+     "tagged/baseline": "190871/253497",
+     "tagged/gated": "190871/196172",
+     "tagged/gated tagged": "190871/179572"
+    },
+    "block 1x4 at 75%, ReLU 50%/equal leaf tree/15": {
+     "plain/baseline": "19938185/45227376",
+     "plain/gated": "79752740/79099729",
+     "tagged/baseline": "18334855/45227376",
+     "tagged/gated": "73339420/79099729",
+     "tagged/gated tagged": "14667884/14646691"
+    },
+    "block 1x4 at 75%, ReLU 50%/equal leaf tree/25": {
+     "plain/baseline": "4410691/12371824",
+     "plain/gated": "17642764/17996571",
+     "tagged/baseline": "4075661/12371824",
+     "tagged/gated": "16302644/17996571",
+     "tagged/gated tagged": "16302644/16749413"
+    },
+    "block 1x4 at 75%, ReLU 50%/equal leaf tree/50": {
+     "plain/baseline": "2734163/10343848",
+     "plain/gated": "10936652/11719067",
+     "tagged/baseline": "2548693/10343848",
+     "tagged/gated": "10194772/11719067",
+     "tagged/gated tagged": "10194772/11003109"
+    },
+    "block 1x4 at 75%, ReLU 50%/no local tree/0": {
+     "plain/baseline": "209566/253497",
+     "plain/gated": "104783/98086",
+     "tagged/baseline": "190871/253497",
+     "tagged/gated": "190871/196172",
+     "tagged/gated tagged": "190871/179572"
+    },
+    "block 1x4 at 75%, ReLU 50%/no local tree/15": {
+     "plain/baseline": "1047830/2826711",
+     "plain/gated": "67061120/79099729",
+     "tagged/baseline": "954355/2826711",
+     "tagged/gated": "61078720/79099729",
+     "tagged/gated tagged": "12215744/14646691"
+    },
+    "block 1x4 at 75%, ReLU 50%/no local tree/25": {
+     "plain/baseline": "209566/773239",
+     "plain/gated": "13412224/17996571",
+     "tagged/baseline": "190871/773239",
+     "tagged/gated": "12215744/17996571",
+     "tagged/gated tagged": "12215744/16749413"
+    },
+    "block 1x4 at 75%, ReLU 50%/no local tree/50": {
+     "plain/baseline": "209566/1292981",
+     "plain/gated": "6706112/11719067",
+     "tagged/baseline": "190871/1292981",
+     "tagged/gated": "6107872/11719067",
+     "tagged/gated tagged": "6107872/11003109"
+    },
+    "dense/equal leaf tree/0": {
+     "plain/baseline": "1604547/1405132",
+     "plain/gated": "1604547/1484815",
+     "tagged/baseline": "794343/702566",
+     "tagged/gated": "1588686/1484815",
+     "tagged/gated tagged": "144426/133723"
+    },
+    "dense/equal leaf tree/15": {
+     "plain/baseline": "611429151/549432704",
+     "plain/gated": "611429151/582050999",
+     "tagged/baseline": "603027105/549432704",
+     "tagged/gated": "603027105/582050999",
+     "tagged/gated tagged": "120605421/114797045"
+    },
+    "dense/equal leaf tree/25": {
+     "plain/baseline": "135349045/123191936",
+     "plain/gated": "135349045/130664893",
+     "tagged/baseline": "19032157/17598848",
+     "tagged/gated": "133225099/130664893",
+     "tagged/gated tagged": "19032157/18366821"
+    },
+    "dense/equal leaf tree/50": {
+     "plain/baseline": "4421239/4117248",
+     "plain/gated": "84003541/83150813",
+     "tagged/baseline": "82387147/78227712",
+     "tagged/gated": "82387147/83150813",
+     "tagged/gated tagged": "82387147/81497251"
+    },
+    "dense/no local tree/0": {
+     "plain/baseline": "1604547/1405132",
+     "plain/gated": "1604547/1484815",
+     "tagged/baseline": "794343/702566",
+     "tagged/gated": "1588686/1484815",
+     "tagged/gated tagged": "144426/133723"
+    },
+    "dense/no local tree/15": {
+     "plain/baseline": "8022735/8584886",
+     "plain/gated": "513455040/582050999",
+     "tagged/baseline": "3971715/4292443",
+     "tagged/gated": "508379520/582050999",
+     "tagged/gated tagged": "9243264/10436095"
+    },
+    "dense/no local tree/25": {
+     "plain/baseline": "229221/274982",
+     "plain/gated": "102691008/130664893",
+     "tagged/baseline": "794343/962437",
+     "tagged/gated": "101675904/130664893",
+     "tagged/gated tagged": "9243264/11687977"
+    },
+    "dense/no local tree/50": {
+     "plain/baseline": "178283/271624",
+     "plain/gated": "51345504/83150813",
+     "tagged/baseline": "264781/407436",
+     "tagged/gated": "50837952/83150813",
+     "tagged/gated tagged": "4621632/7408841"
+    },
+    "weights 2:4/equal leaf tree/0": {
+     "plain/baseline": "133701/117322",
+     "plain/gated": "311969/285648",
+     "tagged/baseline": "457536/410627",
+     "tagged/gated": "19064/17853",
+     "tagged/gated tagged": "915072/838121"
+    },
+    "weights 2:4/equal leaf tree/15": {
+     "plain/baseline": "361838751/362591744",
+     "plain/gated": "120612917/115168893",
+     "tagged/baseline": "353054625/362591744",
+     "tagged/gated": "16812125/16452699",
+     "tagged/gated tagged": "10087275/9630371"
+    },
+    "weights 2:4/equal leaf tree/25": {
+     "plain/baseline": "80680885/85823744",
+     "plain/gated": "80680885/78605949",
+     "tagged/baseline": "78641803/85823744",
+     "tagged/gated": "78641803/78605949",
+     "tagged/gated tagged": "78641803/76594499"
+    },
+    "weights 2:4/equal leaf tree/50": {
+     "plain/baseline": "50731861/59543616",
+     "plain/gated": "50731861/51183741",
+     "tagged/baseline": "49359499/59543616",
+     "tagged/gated": "7051357/7311963",
+     "tagged/gated tagged": "7051357/7110661"
+    },
+    "weights 2:4/no local tree/0": {
+     "plain/baseline": "133701/117322",
+     "plain/gated": "311969/285648",
+     "tagged/baseline": "457536/410627",
+     "tagged/gated": "19064/17853",
+     "tagged/gated tagged": "915072/838121"
+    },
+    "weights 2:4/no local tree/15": {
+     "plain/baseline": "4679535/5665496",
+     "plain/gated": "14261440/16452699",
+     "tagged/baseline": "571920/708187",
+     "tagged/gated": "97607680/115168893",
+     "tagged/gated tagged": "58564608/67412597"
+    },
+    "weights 2:4/no local tree/25": {
+     "plain/baseline": "935907/1340996",
+     "plain/gated": "19966016/26201983",
+     "tagged/baseline": "228768/335249",
+     "tagged/gated": "19521536/26201983",
+     "tagged/gated tagged": "58564608/76594499"
+    },
+    "weights 2:4/no local tree/50": {
+     "plain/baseline": "311969/620246",
+     "plain/gated": "1426144/2437321",
+     "tagged/baseline": "152512/310123",
+     "tagged/gated": "9760768/17061247",
+     "tagged/gated tagged": "29282304/49774627"
+    }
+   },
+   "raw": {
+    "asynctile_nrz": {
+     "2:4 and ReLU 90%": [
+      120410,
+      2320,
+      2624
+     ],
+     "ReLU 75%": [
+      494463,
+      7880,
+      11178
+     ],
+     "block 1x4 at 75%, ReLU 50%": [
+      202726,
+      2440,
+      4400
+     ],
+     "dense": [
+      1551745,
+      12000,
+      40802
+     ],
+     "weights 2:4": [
+      902305,
+      12000,
+      21602
+     ]
+    },
+    "asynctile_nrz_tag": {
+     "2:4 and ReLU 90%": [
+      104117,
+      2320,
+      2624
+     ],
+     "ReLU 75%": [
+      475108,
+      7880,
+      11178
+     ],
+     "block 1x4 at 75%, ReLU 50%": [
+      184031,
+      2440,
+      4400
+     ],
+     "dense": [
+      1535884,
+      12000,
+      40802
+     ],
+     "weights 2:4": [
+      881470,
+      12000,
+      21602
+     ]
+    },
+    "sync_tile_baseline": {
+     "2:4 and ReLU 90%": [
+      125941,
+      50736,
+      0
+     ],
+     "ReLU 75%": [
+      453115,
+      50736,
+      0
+     ],
+     "block 1x4 at 75%, ReLU 50%": [
+      202761,
+      50736,
+      0
+     ],
+     "dense": [
+      1354396,
+      50736,
+      0
+     ],
+     "weights 2:4": [
+      770518,
+      50736,
+      0
+     ]
+    },
+    "sync_tile_clockgated": {
+     "2:4 and ReLU 90%": [
+      104420,
+      4972,
+      1828
+     ],
+     "ReLU 75%": [
+      448487,
+      19308,
+      3844
+     ],
+     "block 1x4 at 75%, ReLU 50%": [
+      185438,
+      6862,
+      1936
+     ],
+     "dense": [
+      1422981,
+      53402,
+      4216
+     ],
+     "weights 2:4": [
+      814310,
+      34202,
+      4216
+     ]
+    },
+    "sync_tile_clockgated_tag": {
+     "2:4 and ReLU 90%": [
+      90201,
+      4972,
+      1828
+     ],
+     "ReLU 75%": [
+      431152,
+      19308,
+      3844
+     ],
+     "block 1x4 at 75%, ReLU 50%": [
+      168838,
+      6862,
+      1936
+     ],
+     "dense": [
+      1409119,
+      53402,
+      4216
+     ],
+     "weights 2:4": [
+      795487,
+      34202,
+      4216
+     ]
+    }
+   }
+  },
+  "latency": {
+   "asynctile_nrz": {
+    "live": 129,
+    "zero": 14
+   },
+   "asynctile_nrz_tag": {
+    "live": 122,
+    "zero": 7
+   }
+  },
+  "mutations": {
+   "asynctile_nrz": {
+    "alive": [],
+    "by": {
+     "accumulator_value": 312,
+     "activity_before_the_first_token": 286,
+     "closed_latch_changed": 136,
+     "deadlock": 146,
+     "flag": 441,
+     "lane_glitch": 9,
+     "lane_not_closed": 20,
+     "local_truth_table": 259,
+     "premature_ack": 46,
+     "sum": 11850,
+     "wrong_select": 13
+    },
+    "injected": 13518,
+    "killed": 13518,
+    "second_stage": 0
+   },
+   "asynctile_nrz_tag": {
+    "alive": [],
+    "by": {
+     "accumulator_value": 312,
+     "activity_before_the_first_token": 272,
+     "closed_latch_changed": 136,
+     "deadlock": 138,
+     "lane_glitch": 9,
+     "lane_not_closed": 20,
+     "local_truth_table": 259,
+     "premature_ack": 46,
+     "sum": 11850,
+     "wrong_select": 14
+    },
+    "injected": 13056,
+    "killed": 13056,
+    "second_stage": 0
+   }
+  }
+ },
+ "8": {
+  "bounds": {
+   "corner": {
+    "54": "accumulator_value",
+    "55": "accumulator_value",
+    "56": "accumulator_value",
+    "57": "accumulator_value",
+    "58": "accumulator_value",
+    "59": "accumulator_value",
+    "60": "accumulator_value",
+    "61": "accumulator_value",
+    "62": "accumulator_value",
+    "63": "accumulator_value",
+    "64": "accumulator_value",
+    "65": "accumulator_value",
+    "66": "accumulator_value",
+    "67": "accumulator_value",
+    "68": "accumulator_value",
+    "69": "setup_violation",
+    "70": "setup_violation",
+    "71": "clean",
+    "72": "clean"
+   },
+   "drift": {
+    "1000": [
+     "clean",
+     0,
+     0
+    ],
+    "1100": [
+     "clean",
+     0,
+     0
+    ],
+    "1200": [
+     "clean",
+     0,
+     0
+    ],
+    "1276": [
+     "fails",
+     0,
+     0
+    ],
+    "1277": [
+     "fails",
+     0,
+     0
+    ],
+    "1300": [
+     "fails",
+     0,
+     0
+    ],
+    "1500": [
+     "fails",
+     80,
+     70
+    ],
+    "2000": [
+     "fails",
+     100,
+     100
+    ],
+    "3000": [
+     "fails",
+     100,
+     100
+    ],
+    "10000": [
+     "fails",
+     100,
+     100
+    ],
+    "100000": [
+     "fails",
+     100,
+     100
+    ]
+   },
+   "one_slow_arc": {
+    "12000": [
+     0,
+     400
+    ],
+    "99000": [
+     362,
+     400
+    ]
+   },
+   "shorter_guards": {
+    "asynctile_nrz_k8 u_hold -1": "clean",
+    "asynctile_nrz_k8 u_nz -1": "timing_violation",
+    "asynctile_nrz_tag_k8 u_hold -1": "clean",
+    "asynctile_nrz_tag_k8 u_nz -1": "timing_violation",
+    "asynctile_nrz_tag_k8 u_zhold -1": "timing_violation",
+    "asynctile_nrz_tag_k8 u_zhold -2": "wrong_select"
+   },
+   "unit": {
+    "54": "accumulator_value",
+    "55": "accumulator_value",
+    "56": "setup_violation",
+    "57": "clean",
+    "58": "clean",
+    "59": "clean",
+    "60": "clean",
+    "61": "clean",
+    "62": "clean",
+    "63": "clean",
+    "64": "clean",
+    "65": "clean",
+    "66": "clean",
+    "67": "clean",
+    "68": "clean",
+    "69": "clean",
+    "70": "clean",
+    "71": "clean",
+    "72": "clean"
+   }
+  },
+  "campaign": {
+   "asynctile_nrz_k8": {
+    "events": 381198979,
+    "faults": 0,
+    "live": 4212,
+    "runs": 72,
+    "tokens": 7200,
+    "zero": 2988,
+    "zero_activity": 0
+   },
+   "asynctile_nrz_tag_k8": {
+    "events": 380937990,
+    "faults": 0,
+    "live": 4212,
+    "runs": 72,
+    "tokens": 7200,
+    "zero": 2988,
+    "zero_activity": 0
+   }
+  },
+  "crosscheck": {
+   "asynctile_nrz_k8": {
+    "expected": [
+     787168,
+     10760,
+     61630
+    ],
+    "settled": [
+     787168,
+     10760,
+     61630
+    ],
+    "with_glitches": [
+     2719338,
+     10760,
+     61630
+    ]
+   },
+   "asynctile_nrz_tag_k8": {
+    "expected": [
+     730896,
+     10760,
+     61630
+    ],
+    "settled": [
+     730896,
+     10760,
+     61630
+    ],
+    "with_glitches": [
+     2663066,
+     10760,
+     61630
+    ]
+   },
+   "sync_tile_baseline_k8": {
+    "expected": [
+     732567,
+     118992,
+     0
+    ],
+    "settled": [
+     732567,
+     118992,
+     0
+    ],
+    "with_glitches": [
+     2411987,
+     118992,
+     0
+    ]
+   },
+   "sync_tile_clockgated_k8": {
+    "expected": [
+     687232,
+     72746,
+     8024
+    ],
+    "settled": [
+     687232,
+     72746,
+     8024
+    ],
+    "with_glitches": [
+     2486926,
+     72746,
+     8024
+    ]
+   },
+   "sync_tile_clockgated_tag_k8": {
+    "expected": [
+     634465,
+     72746,
+     8024
+    ],
+    "settled": [
+     634465,
+     72746,
+     8024
+    ],
+    "with_glitches": [
+     2434159,
+     72746,
+     8024
+    ]
+   }
+  },
+  "faults": {
+   "asynctile_nrz_k8 arrival minus one tick": "accumulator_value",
+   "asynctile_nrz_k8 early return": "unsettled_at_ack",
+   "asynctile_nrz_k8 select race": "wrong_select",
+   "asynctile_nrz_k8 setup minus one tick": "timing_violation",
+   "asynctile_nrz_k8 u_ack from u_t1": "premature_ack",
+   "asynctile_nrz_k8 u_d0 from u_t0": "wrong_select",
+   "asynctile_nrz_k8 u_d1 from u_t1": "wrong_select",
+   "asynctile_nrz_k8 u_t1 from u_tz": "wrong_select",
+   "asynctile_nrz_k8 u_x from u_t1": "premature_ack",
+   "asynctile_nrz_tag_k8 arrival minus one tick": "accumulator_value",
+   "asynctile_nrz_tag_k8 early return": "unsettled_at_ack",
+   "asynctile_nrz_tag_k8 select race": "timing_violation",
+   "asynctile_nrz_tag_k8 setup minus one tick": "timing_violation",
+   "asynctile_nrz_tag_k8 u_ack from u_t1": "premature_ack",
+   "asynctile_nrz_tag_k8 u_d0 from u_t0": "wrong_select",
+   "asynctile_nrz_tag_k8 u_d1 from u_t1": "wrong_select",
+   "asynctile_nrz_tag_k8 u_t1 from u_tz": "wrong_select",
+   "asynctile_nrz_tag_k8 u_x from u_t1": "premature_ack",
+   "asynctile_nrz_tag_k8 zero return": "wrong_select",
+   "sync_tile_clockgated_k8 ICG hold": "timing_violation",
+   "sync_tile_clockgated_tag_k8 ICG hold": "timing_violation"
+  },
+  "glitch_energy": {
+   "ratio": {
+    "2:4 and ReLU 90%/equal leaf tree/0": {
+     "plain/baseline": "145876/184837",
+     "plain/gated": "72938/67881",
+     "tagged/baseline": "130214/184837",
+     "tagged/gated": "65107/67881",
+     "tagged/gated tagged": "130214/121421"
+    },
+    "2:4 and ReLU 90%/equal leaf tree/15": {
+     "plain/baseline": "13936661/39611360",
+     "plain/gated": "195113254/197643465",
+     "tagged/baseline": "12605723/39611360",
+     "tagged/gated": "176480122/197643465",
+     "tagged/gated tagged": "176480122/180013095"
+    },
+    "2:4 and ReLU 90%/equal leaf tree/25": {
+     "plain/baseline": "3089543/11232192",
+     "plain/gated": "43253602/45607363",
+     "tagged/baseline": "8438875/33696576",
+     "tagged/gated": "118144250/136822089",
+     "tagged/gated tagged": "118144250/125616487"
+    },
+    "2:4 and ReLU 90%/equal leaf tree/50": {
+     "plain/baseline": "1922535/9753496",
+     "plain/gated": "26915490/30402019",
+     "tagged/baseline": "5313739/29260488",
+     "tagged/gated": "74392346/91206057",
+     "tagged/gated tagged": "74392346/84819031"
+    },
+    "2:4 and ReLU 90%/no local tree/0": {
+     "plain/baseline": "145876/184837",
+     "plain/gated": "72938/67881",
+     "tagged/baseline": "130214/184837",
+     "tagged/gated": "65107/67881",
+     "tagged/gated tagged": "130214/121421"
+    },
+    "2:4 and ReLU 90%/no local tree/15": {
+     "plain/baseline": "72938/247571",
+     "plain/gated": "32676224/39528693",
+     "tagged/baseline": "65107/247571",
+     "tagged/gated": "29167936/39528693",
+     "tagged/gated tagged": "29167936/36002619"
+    },
+    "2:4 and ReLU 90%/no local tree/25": {
+     "plain/baseline": "36469/175503",
+     "plain/gated": "32676224/45607363",
+     "tagged/baseline": "65107/351006",
+     "tagged/gated": "29167936/45607363",
+     "tagged/gated tagged": "87503808/125616487"
+    },
+    "2:4 and ReLU 90%/no local tree/50": {
+     "plain/baseline": "145876/1219187",
+     "plain/gated": "16338112/30402019",
+     "tagged/baseline": "130214/1219187",
+     "tagged/gated": "14583968/30402019",
+     "tagged/gated tagged": "43751904/84819031"
+    },
+    "ReLU 75%/equal leaf tree/0": {
+     "plain/baseline": "727832/641317",
+     "plain/gated": "90979/81644",
+     "tagged/baseline": "709320/641317",
+     "tagged/gated": "88665/81644",
+     "tagged/gated tagged": "1418640/1271861"
+    },
+    "ReLU 75%/equal leaf tree/15": {
+     "plain/baseline": "27033805/30451904",
+     "plain/gated": "189236635/177705947",
+     "tagged/baseline": "3758949/4350272",
+     "tagged/gated": "184188501/177705947",
+     "tagged/gated tagged": "184188501/172768069"
+    },
+    "ReLU 75%/equal leaf tree/25": {
+     "plain/baseline": "29529259/37071744",
+     "plain/gated": "206704813/198639213",
+     "tagged/baseline": "28722245/37071744",
+     "tagged/gated": "201055715/198639213",
+     "tagged/gated tagged": "603167145/578943481"
+    },
+    "ReLU 75%/equal leaf tree/50": {
+     "plain/baseline": "17883947/26810672",
+     "plain/gated": "125187629/125486189",
+     "tagged/baseline": "130625/201584",
+     "tagged/gated": "121611875/125486189",
+     "tagged/gated tagged": "364835625/365270833"
+    },
+    "ReLU 75%/no local tree/0": {
+     "plain/baseline": "727832/641317",
+     "plain/gated": "90979/81644",
+     "tagged/baseline": "709320/641317",
+     "tagged/gated": "88665/81644",
+     "tagged/gated tagged": "1418640/1271861"
+    },
+    "ReLU 75%/no local tree/15": {
+     "plain/baseline": "51988/67973",
+     "plain/gated": "163034368/177705947",
+     "tagged/baseline": "354660/475811",
+     "tagged/gated": "158887680/177705947",
+     "tagged/gated tagged": "158887680/172768069"
+    },
+    "ReLU 75%/no local tree/25": {
+     "plain/baseline": "181958/289623",
+     "plain/gated": "163034368/198639213",
+     "tagged/baseline": "59110/96541",
+     "tagged/gated": "52962560/66213071",
+     "tagged/gated tagged": "476663040/578943481"
+    },
+    "ReLU 75%/no local tree/50": {
+     "plain/baseline": "103976/239381",
+     "plain/gated": "81517184/125486189",
+     "tagged/baseline": "709320/1675667",
+     "tagged/gated": "79443840/125486189",
+     "tagged/gated tagged": "238331520/365270833"
+    },
+    "block 1x4 at 75%, ReLU 50%/equal leaf tree/0": {
+     "plain/baseline": "635265/664738",
+     "plain/gated": "70585/66353",
+     "tagged/baseline": "298788/332369",
+     "tagged/gated": "28456/28437",
+     "tagged/gated tagged": "199192/187353"
+    },
+    "block 1x4 at 75%, ReLU 50%/equal leaf tree/15": {
+     "plain/baseline": "412590117/719794880",
+     "plain/gated": "137530039/135945224",
+     "tagged/baseline": "389528731/719794880",
+     "tagged/gated": "389528731/407835672",
+     "tagged/gated tagged": "389528731/385643816"
+    },
+    "block 1x4 at 75%, ReLU 50%/equal leaf tree/25": {
+     "plain/baseline": "90096919/190297856",
+     "plain/gated": "90096919/91356008",
+     "tagged/baseline": "255671707/570893568",
+     "tagged/gated": "255671707/274068024",
+     "tagged/gated tagged": "255671707/259742600"
+    },
+    "block 1x4 at 75%, ReLU 50%/equal leaf tree/50": {
+     "plain/baseline": "54522079/153072528",
+     "plain/gated": "54522079/57914096",
+     "tagged/baseline": "155278939/459217584",
+     "tagged/gated": "155278939/173742288",
+     "tagged/gated tagged": "155278939/165316688"
+    },
+    "block 1x4 at 75%, ReLU 50%/no local tree/0": {
+     "plain/baseline": "635265/664738",
+     "plain/gated": "70585/66353",
+     "tagged/baseline": "298788/332369",
+     "tagged/gated": "28456/28437",
+     "tagged/gated tagged": "199192/187353"
+    },
+    "block 1x4 at 75%, ReLU 50%/no local tree/15": {
+     "plain/baseline": "635265/1285348",
+     "plain/gated": "19950/22871",
+     "tagged/baseline": "149394/321337",
+     "tagged/gated": "13943440/16993153",
+     "tagged/gated tagged": "41830320/48205477"
+    },
+    "block 1x4 at 75%, ReLU 50%/no local tree/25": {
+     "plain/baseline": "635265/1699088",
+     "plain/gated": "8893710/11419501",
+     "tagged/baseline": "74697/212386",
+     "tagged/gated": "8366064/11419501",
+     "tagged/gated tagged": "25098192/32467825"
+    },
+    "block 1x4 at 75%, ReLU 50%/no local tree/50": {
+     "plain/baseline": "211755/911146",
+     "plain/gated": "4446855/7239262",
+     "tagged/baseline": "99596/455573",
+     "tagged/gated": "2091516/3619631",
+     "tagged/gated tagged": "6274548/10332293"
+    },
+    "dense/equal leaf tree/0": {
+     "plain/baseline": "4044599/3377687",
+     "plain/gated": "4044599/3519277",
+     "tagged/baseline": "4014446/3377687",
+     "tagged/gated": "4014446/3519277",
+     "tagged/gated tagged": "4014446/3491577"
+    },
+    "dense/equal leaf tree/15": {
+     "plain/baseline": "2610507223/2239046320",
+     "plain/gated": "2610507223/2342994299",
+     "tagged/baseline": "2581734089/2239046320",
+     "tagged/gated": "2581734089/2342994299",
+     "tagged/gated tagged": "2581734089/2314677397"
+    },
+    "dense/equal leaf tree/25": {
+     "plain/baseline": "189390783/164716048",
+     "plain/gated": "568172349/518225417",
+     "tagged/baseline": "1682498185/1482444432",
+     "tagged/gated": "1682498185/1554676251",
+     "tagged/gated tagged": "1682498185/1532564149"
+    },
+    "dense/equal leaf tree/50": {
+     "plain/baseline": "341674805/304997672",
+     "plain/gated": "68334961/64229181",
+     "tagged/baseline": "1008071257/914993016",
+     "tagged/gated": "1008071257/963437715",
+     "tagged/gated tagged": "1008071257/945979213"
+    },
+    "dense/no local tree/0": {
+     "plain/baseline": "4044599/3377687",
+     "plain/gated": "4044599/3519277",
+     "tagged/baseline": "4014446/3377687",
+     "tagged/gated": "4014446/3519277",
+     "tagged/gated tagged": "4014446/3491577"
+    },
+    "dense/no local tree/15": {
+     "plain/baseline": "4044599/3998297",
+     "plain/gated": "2264975440/2342994299",
+     "tagged/baseline": "4014446/3998297",
+     "tagged/gated": "2248089760/2342994299",
+     "tagged/gated tagged": "2248089760/2314677397"
+    },
+    "dense/no local tree/25": {
+     "plain/baseline": "4044599/4412037",
+     "plain/gated": "452995088/518225417",
+     "tagged/baseline": "4014446/4412037",
+     "tagged/gated": "449617952/518225417",
+     "tagged/gated tagged": "1348853856/1532564149"
+    },
+    "dense/no local tree/50": {
+     "plain/baseline": "4044599/5446387",
+     "plain/gated": "226497544/321145905",
+     "tagged/baseline": "4014446/5446387",
+     "tagged/gated": "224808976/321145905",
+     "tagged/gated tagged": "674426928/945979213"
+    },
+    "weights 2:4/equal leaf tree/0": {
+     "plain/baseline": "2515225/2113261",
+     "plain/gated": "2515225/2245354",
+     "tagged/baseline": "2474058/2113261",
+     "tagged/gated": "1237029/1122677",
+     "tagged/gated tagged": "824686/735573"
+    },
+    "weights 2:4/equal leaf tree/15": {
+     "plain/baseline": "32904167/31244240",
+     "plain/gated": "230329169/212549117",
+     "tagged/baseline": "226034287/218709680",
+     "tagged/gated": "226034287/212549117",
+     "tagged/gated tagged": "226034287/208325731"
+    },
+    "weights 2:4/equal leaf tree/25": {
+     "plain/baseline": "49947323/50361776",
+     "plain/gated": "49947323/46899263",
+     "tagged/baseline": "146864431/151085328",
+     "tagged/gated": "146864431/140697789",
+     "tagged/gated tagged": "146864431/137710723"
+    },
+    "weights 2:4/equal leaf tree/50": {
+     "plain/baseline": "1420263/1593128",
+     "plain/gated": "3313947/3215159",
+     "tagged/baseline": "87487039/100367064",
+     "tagged/gated": "87487039/86809293",
+     "tagged/gated tagged": "87487039/84749467"
+    },
+    "weights 2:4/no local tree/0": {
+     "plain/baseline": "2515225/2113261",
+     "plain/gated": "2515225/2245354",
+     "tagged/baseline": "2474058/2113261",
+     "tagged/gated": "1237029/1122677",
+     "tagged/gated tagged": "824686/735573"
+    },
+    "weights 2:4/no local tree/15": {
+     "plain/baseline": "2515225/2733871",
+     "plain/gated": "201218000/212549117",
+     "tagged/baseline": "2474058/2733871",
+     "tagged/gated": "197924640/212549117",
+     "tagged/gated tagged": "197924640/208325731"
+    },
+    "weights 2:4/no local tree/25": {
+     "plain/baseline": "2515225/3147611",
+     "plain/gated": "40243600/46899263",
+     "tagged/baseline": "2474058/3147611",
+     "tagged/gated": "39584928/46899263",
+     "tagged/gated tagged": "118754784/137710723"
+    },
+    "weights 2:4/no local tree/50": {
+     "plain/baseline": "2515225/4181961",
+     "plain/gated": "20121800/28936431",
+     "tagged/baseline": "824686/1393987",
+     "tagged/gated": "6597488/9645477",
+     "tagged/gated tagged": "59377392/84749467"
+    }
+   },
+   "raw": {
+    "asynctile_nrz_k8": {
+     "2:4 and ReLU 90%": [
+      283156,
+      3600,
+      4996
+     ],
+     "ReLU 75%": [
+      1420174,
+      10880,
+      24610
+     ],
+     "block 1x4 at 75%, ReLU 50%": [
+      619867,
+      4640,
+      10758
+     ],
+     "dense": [
+      3950997,
+      12000,
+      81602
+     ],
+     "weights 2:4": [
+      2460023,
+      12000,
+      43202
+     ]
+    },
+    "asynctile_nrz_tag_k8": {
+     "2:4 and ReLU 90%": [
+      251832,
+      3600,
+      4996
+     ],
+     "ReLU 75%": [
+      1383150,
+      10880,
+      24610
+     ],
+     "block 1x4 at 75%, ReLU 50%": [
+      582178,
+      4640,
+      10758
+     ],
+     "dense": [
+      3920844,
+      12000,
+      81602
+     ],
+     "weights 2:4": [
+      2418856,
+      12000,
+      43202
+     ]
+    },
+    "sync_tile_baseline_k8": {
+     "2:4 and ReLU 90%": [
+      280282,
+      89392,
+      0
+     ],
+     "ReLU 75%": [
+      1193242,
+      89392,
+      0
+     ],
+     "block 1x4 at 75%, ReLU 50%": [
+      575346,
+      89392,
+      0
+     ],
+     "dense": [
+      3288295,
+      89392,
+      0
+     ],
+     "weights 2:4": [
+      2023869,
+      89392,
+      0
+     ]
+    },
+    "sync_tile_clockgated_k8": {
+     "2:4 and ReLU 90%": [
+      255470,
+      8646,
+      3704
+     ],
+     "ReLU 75%": [
+      1257230,
+      35986,
+      6544
+     ],
+     "block 1x4 at 75%, ReLU 50%": [
+      572885,
+      15484,
+      4404
+     ],
+     "dense": [
+      3411827,
+      94202,
+      6624
+     ],
+     "weights 2:4": [
+      2176304,
+      55802,
+      6624
+     ]
+    },
+    "sync_tile_clockgated_tag_k8": {
+     "2:4 and ReLU 90%": [
+      226788,
+      8646,
+      3704
+     ],
+     "ReLU 75%": [
+      1222787,
+      35986,
+      6544
+     ],
+     "block 1x4 at 75%, ReLU 50%": [
+      537767,
+      15484,
+      4404
+     ],
+     "dense": [
+      3384127,
+      94202,
+      6624
+     ],
+     "weights 2:4": [
+      2137669,
+      55802,
+      6624
+     ]
+    }
+   }
+  },
+  "latency": {
+   "asynctile_nrz_k8": {
+    "live": 150,
+    "zero": 16
+   },
+   "asynctile_nrz_tag_k8": {
+    "live": 141,
+    "zero": 7
+   }
+  },
+  "mutations": {
+   "asynctile_nrz_k8": {
+    "alive": [],
+    "by": {
+     "accumulator_value": 584,
+     "activity_before_the_first_token": 328,
+     "closed_latch_changed": 272,
+     "deadlock": 167,
+     "flag": 887,
+     "lane_glitch": 17,
+     "lane_not_closed": 40,
+     "local_truth_table": 518,
+     "premature_ack": 46,
+     "sum": 23717,
+     "wrong_select": 13
+    },
+    "injected": 26589,
+    "killed": 26589,
+    "second_stage": 2
+   },
+   "asynctile_nrz_tag_k8": {
+    "alive": [],
+    "by": {
+     "accumulator_value": 584,
+     "activity_before_the_first_token": 310,
+     "closed_latch_changed": 272,
+     "deadlock": 157,
+     "lane_glitch": 17,
+     "lane_not_closed": 40,
+     "local_truth_table": 516,
+     "premature_ack": 46,
+     "sum": 23717,
+     "wrong_select": 14
+    },
+    "injected": 25673,
+    "killed": 25673,
+    "second_stage": 1
+   }
+  }
+ }
+}
