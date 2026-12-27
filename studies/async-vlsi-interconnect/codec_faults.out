@@ -1,0 +1,44 @@
+S2x8 CODEC -- FAULT INJECTION AND MUTATION TESTS
+[EXACT] B1 netlist is bound to the shipped RTL by SHA-256
+[EXACT] B2 decoder static: All 65,536 wire patterns from reset: valid iff both lanes are codewords; else silent wait or illegal.
+[EXACT] B2 decoder pairs: Every ordered pair of bytes as consecutive words, full handshake, both ack phases, then mid-word reset.
+[EXACT] B2 decoder flips: All single and double flips between completion and acceptance; then the flip heals and the word is taken.
+[EXACT] B2 decoder retract: One lane completes, any subset of its 8 wires then flips, and only then the other lane completes: valid iff both lanes are codewords.
+[EXACT] B2 decoder glitch: Short flips on each wire after acceptance: at 24 instants of the return-to-zero, and on the idle link while ready_i is still high.
+[EXACT] B2 decoder fast-ready: Fastest legal consumer (ready_i tied to valid_o), then the same with the `prev` latches 60x slower, one at a time and all together: each word taken exactly once.
+[EXACT] B2 decoder early-ready: ready_i already high and completion 60x slower than decoding: the word is still offered on valid_o before it is acked.
+[EXACT] B2 decoder stream: Sender that answers each ack at once, one lane 20 steps later than the other, one `prev` latch 60x slower: 3 words in order and no steady false alarm.
+[EXACT] B2 encoder words: Every ordered pair of bytes: wires move by exactly the two codewords, one word per ack, stall without ack, reset mid-word.
+[EXACT] B2 encoder fast-sender: Fastest legal sender (req_i = not src_ack_o): exactly one word leaves per ack.
+
+== 1. Wire flips after completion, before the consumer accepts
+[NEGCTL] F1 former decoder (raw completion as valid_o), one lane: undetected single flips and wrong bytes :: 32/128 undetected, 25/128 wrong data, witness 0x91 with wire 5 dropped
+[EXACT] F2 this decoder, same 128 flips :: 0/128 undetected, 0/128 wrong data
+[EXACT] F3 both lanes, all 256 bytes, every single flip :: 4096 cases: undetected 1024 -> 0, wrong data 800 -> 0
+[EXACT] F3 both lanes, all 256 bytes, every double flip :: 30720 cases: undetected 4736 -> 0, wrong data 4655 -> 0
+[EXACT] F4 every non-empty flip set of the 16 wires, all 256 bytes: valid_o low, illegal_o high, data_o unchanged :: 16776960 cases
+[EXACT] F5 single and double flips never cause an ack; when the wires recover, the same byte is offered and acked once
+[EXACT] F6 LIMIT, flips that arrive WITH the word: no single flip is a codeword, but some double flips are and no decoder can see them :: single 0/4096, double 3200/30720
+
+== 2. Timed pulses on the running link, random gate delays 1..5
+[NEGCTL] U1 former decoder: the attacked word is delivered wrong or twice :: runs=19872, delivered=14572, stopped=174, lost=0, next-word=992, WRONG=4134
+[EXACT] U2 this decoder, pulses of width 1, 3, 10, 30, 100 and for ever on each wire: the attacked word is never delivered wrong or twice :: runs=19872, delivered=16175, stopped=3446, lost=248, next-word=3, WRONG=0
+[EXACT] U3 LIMIT, a word is lost only when the pulse meets ready_i at the accept latch and leaves a runt on `tok` (metastability) :: lost=248 of 2598 runs with a runt
+      LIMIT: next-word=3 (0 without a runt) counts pulses that outlast acceptance and corrupt the arrival of the FOLLOWING word, the exposure in E3
+
+== 3. Mutation testing: change one gate, run the port-level tests above, count who notices
+[EXACT] M0 unmodified encoder passes every test
+[EXACT] M0 unmodified decoder passes every test
+      decoder  pin    killed 340 of 340
+      decoder  state  killed 82 of 82
+      decoder  stuck  killed 354 of 354
+      decoder  swap   killed 177 of 177
+      encoder  pin    killed 130 of 130
+      encoder  state  killed 34 of 34
+      encoder  stuck  killed 154 of 154
+      encoder  swap   killed 77 of 77
+      first killer: early-ready=1, fast-ready=3, fast-sender (oscillates)=1, flips=95, glitch=3, pairs=20, pairs (oscillates)=5, retract=16, static=772, static (oscillates)=32, stream=6, words=394
+[EXACT] M1 one gate swap per cell (AND/OR, XOR/XNOR, NOT/buffer, opposite clock or enable) :: 254/254 killed
+[EXACT] M2 every stuck-at, input-stuck, reset-less, inverted-data and always-open mutant :: 1348/1348 killed including M1
+
+ALL CHECKS PASSED: EXACT=23, NEGCTL=2

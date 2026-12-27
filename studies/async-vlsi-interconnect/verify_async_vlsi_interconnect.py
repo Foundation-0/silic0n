@@ -233,8 +233,37 @@ def sec_strobe():
     for K in (1, 2, 3, 4, 5, 8):
         s = F(3, 4) * K + 1
         print("      K=%d digits (%2d bits): 2-phase 1-of-4 alpha=%s, %d wires | 3-wire LWC+strobe alpha=%s, %d wires" % (K, 2*K, K, 4*K, s, 3*K+1))
-    check("EXACT", "S3 strobe amortisation: 1-of-4 wins energy iff K<4, ties at 8 bits, loses beyond",
+    check("EXACT", "S3 strobe amortisation of ONE code pair: replicated 1-of-4 beats 3-wire LWC + one strobe iff K<4, ties at 8 bits, loses beyond",
           all((K < F(3, 4) * K + 1) == (K < 4) and (K == F(3, 4) * K + 1) == (K == 4) for K in range(1, 200)))
+
+def sparse_words(n, m): return comb(n - m + 1, m)              # m-subsets of n wires, no two adjacent
+
+def lightest_mean(n, M):
+    """mean weight of the M lightest independent masks on n wires, from counts"""
+    left = M; w = 0
+    for m in range((n + 1) // 2 + 1):
+        k = min(left, sparse_words(n, m)); left -= k; w += k * m
+        if not left: return F(w, M)
+    return None
+
+def sec_shared():
+    head("5b. One strobe shared by a 16-bit word: DI vs the best strobed mask code on the same tracks, D<=1+2L")
+    check("EXACT", "S4 count formula = enumeration", all(lightest_mean(n, M) == mean(map(pc, lightest(indep(n), M))) for n, M in ((6, 16), (12, 256), (13, 200))))
+    M = 1 << 16
+    # tracks: n DI wires + boundary shield = (n-2) data wires + shield + strobe + boundary shield
+    for nm, al, cap, n in (("2ph 1-of-16 x4 shielded", 4, 16**4, 4 * 16 + 3), ("2ph 6-of-27 sparse", 6, sparse_words(27, 6), 27)):
+        sy = 1 + lightest_mean(n - 2, M)
+        check("EXACT", "S5 16 bits, W=%d: %s beats every state-independent strobed code even though the strobe is shared by two byte lanes" % (n + 1, nm), cap >= M and al < sy, "alpha %d < %s (about %d/100)" % (al, sy, round(100 * sy)))
+    rows = {}
+    for b in (8, 16, 24, 32, 64):
+        M = 1 << b; win = []; lose = []
+        for n in range(b, 8 * b + 1):
+            m = next((m for m in range(1, (n + 1) // 2 + 1) if sparse_words(n, m) >= M), None)
+            if m is None: continue
+            sy = lightest_mean(n - 2, M); (win if sy is None or m < sy + 1 else lose).append(n)
+        rows[b] = (len(win), lose)
+        print("      b=%d: constant-weight sparse DI wins at %d of %d wire counts up to n=%d; loses at n=%s" % (b, len(win), len(win) + len(lose), 8 * b, lose))
+    check("EXACT", "S6 so sharing a strobe does not by itself decide the winner: DI words as wide as the strobe domain still win at most wire counts", all(w > 10 * len(l) for w, l in rows.values()))
 
 # ================================================================ 6. crosstalk
 def width_poset(els):
@@ -308,7 +337,7 @@ def sec_xtalk():
           len(set(S8)) == 256 and antichain(S8) and mask_class(S8) == 2 and al < s8 and len(indep(11)) < 256, "X=%s" % (X,))
     base = s8 - 1
     L = next(L for L in range(1, 50) if base + F(1, L) < al)
-    check("EXACT", "X10 the X9 win dies when one strobe serves >= %d such 8-bit lanes" % L, L == 2, "%s + 1/L < %s" % (base, al))
+    check("EXACT", "X10 the X9 win of an 8-bit code REPLICATED per lane dies when one strobe serves >= %d such lanes (a wider DI word can win it back, S5)" % L, L == 2, "%s + 1/L < %s" % (base, al))
     bad = 0
     for n in range(2, 9):
         for m in range(1, 1 << n):
@@ -379,8 +408,12 @@ def sec_pulse():
         check("SYMPY", "B3 (d,k)=(%d,%d) RLL charpoly and Perron root in (%s,%s), largest real root" % (d, k, lo, hi), sp.expand(cp - want) == 0 and cnt == 1 and up == 0)
     check("EXACT", "B4 phase-order: n! > 2^n iff n>=4 (more bits than NRZ/wire), but n! > 4^n (less energy/bit) iff n>=9",
           all((factorial(n) > 2**n) == (n >= 4) and (factorial(n) > 4**n) == (n >= 9) for n in range(1, 60)))
-    n = 4; mis = sum(any(q != o for q in permutations(range(n))) for o in permutations(range(n)))
-    check("NEGCTL", "B5 phase-order is not DI: every symbol becomes another symbol under some wire skew", mis == 24)
+    n = 4
+    def arrive(o, late, by):                                     # wire o[r] is launched in slot r; wire `late` is delayed by `by` slots
+        return tuple(w for _, w in sorted((r + (by if w == late else 0), w) for r, w in enumerate(o)))
+    def misread(by): return sum(arrive(o, w, by) != o for o in permutations(range(n)) for w in range(n))
+    r = {str(by): misread(by) for by in (F(0), F(1, 2), F(3, 2))}
+    check("NEGCTL", "B5 phase-order is not DI: delaying one wire is harmless below one slot, and at 3/2 slots misreads all but the last-launched wire", r == {"0": 0, "1/2": 0, "3/2": 72}, "misread of 96: %s" % r)
 
 # ================================================================ 9. Pareto tables
 def pairs_energy(cb, n):
@@ -412,17 +445,71 @@ def det(S, wires):
     S = set(S)
     return 1 - F(sum((s ^ (1 << i)) in S for s in S for i in wires), len(S) * len(wires))
 
+def edge_class(cb, n, k):
+    """class of a state-dependent codebook once a strobe toggles next to its lowest or highest wire (worst strobe direction)"""
+    def end(pick):
+        best = k
+        for u in {pick(w) for w in cb}:
+            for v in {pick(w) for w in cb}:
+                d0, d1 = (v & 1) - (u & 1), (v >> 1) - (u >> 1)
+                if d0: best = max(best, 3, 2 + (1 if not d1 else 0 if d1 == d0 else 2))
+        return best
+    return min(end(lambda w: w & 3), end(lambda w: w >> (n - 1) & 1 | w >> (n - 3) & 2))
+
+def strobed_state_dep(n, pos, maxw, kmax, kap):
+    """Upper bound on the mean word energy of this one-strobe code: from every bus state u take the 256 next states
+    with the least cost(u,v) + h(v) - h(u), where h = kap*L*(number of neighbouring wires at different levels)/16.
+    The potential telescopes, so the mean energy is at most the worst per-state average. n wires including a strobe
+    at `pos`, which toggles every word; pos=None means the strobe is behind its own shield."""
+    full = (1 << n) - 1; sb = 0 if pos is None else 1 << pos; worst = dict.fromkeys(LAMS, 0)
+    walls = [pc((x ^ x >> 1) & full >> 1) for x in range(1 << n)]
+    masks = [m for m in range(1 << n) if m & sb == sb and pc(m & ~sb) <= maxw]
+    for u in range(1 << n):
+        if u & sb or pos is None and u >> n - 1: continue          # the other half follows by complementing every wire
+        h = {}
+        for m in masks:
+            P, N = m & ~u, m & u; same = P & P >> 1 | N & N >> 1; opp = P & N >> 1 | N & P >> 1
+            if kmax == 2 and (opp & ~(same << 1) | opp << 1 & ~same) & full: continue      # Miller factor above 1+2L
+            w = pc(m); key = w, 2 * w - 2 * pc(same) + 2 * pc(opp), walls[u ^ m] - walls[u]; h[key] = h.get(key, 0) + 1
+        for l in LAMS:
+            left = 256; t = 0
+            for c, k in sorted((16 * (a + l * b) + kap * l * d, k) for (a, b, d), k in h.items()):
+                k = min(k, left); t += k * c; left -= k
+            if left: raise RuntimeError("fewer than 256 next states")
+            worst[l] = max(worst[l], t)
+    return {l: F(worst[l], 4096) + (1 + 2 * l if pos is None else 0) for l in LAMS}
+
+def strobed_floor(n, l):
+    """Lower bound for EVERY one-strobe code with 256 next words per bus state on n wires (idle wires and shields included):
+    a transition of weight w in r runs costs at least w + 2*L*r, and one of the wires is the strobe."""
+    best = None
+    for pos in range(n):
+        st = {(0, 0): 1}
+        for i in range(n):
+            nx = {}
+            for (c, on), k in st.items():
+                for b in ((1,) if i == pos else (0, 1)):
+                    key = c + (1 + (0 if on else 2 * l) if b else 0), b; nx[key] = nx.get(key, 0) + k
+            st = nx
+        left = 256; t = 0
+        for (c, _), k in sorted(st.items()):
+            k = min(k, left); t += k * c; left -= k
+        best = min(best or F(t, 256), F(t, 256))
+    return best
+
 CODES = []
 def build():
     def mc(nm, ms, n, kind, T=1, sig=None):
         al = mean(map(pc, ms)); wires = [i for i in range(n) if any(m >> i & 1 for m in ms)]
-        CODES.append(dict(nm=nm, a=al, b=2 * al, k=mask_class(ms), W=n + 1, T=T, kind=kind, det=det(ms, wires)))
+        ka = min(mask_class([m << 1 | 1 for m in ms]), mask_class([m | 1 << n for m in ms]))       # strobe on either edge wire
+        CODES.append(dict(nm=nm, a=al, b=2 * al, k=mask_class(ms), ka=ka, W=n + 1, T=T, kind=kind, det=det(ms, wires)))
     oh4 = [1, 2, 4, 8]
     mc("NRZ-8", list(range(256)), 8, "free")
     mc("NRZ-8 shielded", prod_masks([0, 1], 1, 8, 1)[0], 15, "free")
     mc("Bus-Invert 8+1", [m for m in range(512) if pc(m) <= 4], 9, "free")
     mc("Bus-Invert 2x(4+1)", *prod_masks([m for m in range(32) if pc(m) <= 2], 5, 2, 0), "free")
     mc("LWC-10 (lightest 256)", lightest(range(1024), 256), 10, "free")
+    mc("LWC-13 (lightest 256)", lightest(range(8192), 256), 13, "free")
     mc("LWC 2x(0-or-1-of-15) shielded", *prod_masks([0] + [1 << i for i in range(15)], 15, 2, 1), "free")
     mc("LWC 4x(2b/3w)", *prod_masks([0, 1, 2, 4], 3, 4, 0), "free")
     mc("sparse LWC-12", lightest(indep(12), 256), 12, "free")
@@ -430,9 +517,9 @@ def build():
     if len(edge) < 256: raise RuntimeError("edge-constrained FPF too small: %d" % len(edge))
     for nm, cb, n in (("CAC FPF-11", fpf(11)[:256], 11), ("CAC FPF-12 edge-safe", edge[:256], 12), ("CAC FTF-12", ftf(12)[:256], 12)):
         a, b, k = pairs_energy(cb, n)
-        CODES.append(dict(nm=nm, a=a, b=b, k=k, W=n + 1, T=1, kind="free", det=det(cb, range(n))))
+        CODES.append(dict(nm=nm, a=a, b=b, k=k, ka=edge_class(cb, n, k), W=n + 1, T=1, kind="free", det=det(cb, range(n))))
     for nm, T, al, dt in (("serial NRZ/NRZI", 8, 4, F(0)),):
-        CODES.append(dict(nm=nm, a=F(al), b=F(2 * al), k=2, W=2, T=T, kind="free", det=dt))
+        CODES.append(dict(nm=nm, a=F(al), b=F(2 * al), k=2, ka=3, W=2, T=T, kind="free", det=dt))
     for nm, T, key, dt in (("serial Manchester", F(16), "Manchester", None), ("serial 4B5B+NRZI", F(10), "4B5B+NRZI", None), ("serial 8B10B", F(10), "8B10B", SER["8B10B_det"]), ("serial 64B66B", F(33, 4), "64B66B", None)):
         CODES.append(dict(nm=nm, a=8 * SER[key], b=16 * SER[key], k=2, W=2, T=T, kind="cdr", det=dt))
     CODES.append(dict(nm="phase-order 6 wires", a=F(6), b=F(12), k=2, W=7, T=6, kind="order", det=None))
@@ -459,22 +546,25 @@ def sec_pareto():
         print("      %-28s W=%-3d T=%-5s alpha=%-9s E_word=%s + %s*L  D=1+%dL  flip-detect=%s  [%s]" % (c["nm"], c["W"], c["T"], c["a"], c["a"], c["b"], c["k"], c["det"] if c["det"] is not None else "n/a", c["kind"]))
     ca = {l: caware_bi(l) for l in LAMS}
     print("      coupling-aware BI 8+1 (a,b,k) per L: " + "  ".join("L=%d:(%s,%s,%d)" % (l, *map(str, ca[l][:2]), ca[l][2]) for l in LAMS))
+    sd = (("strobed state-dep 10+1 wires", strobed_state_dep(11, 5, 10, 4, 8), 12, 4), ("strobed state-dep 12 wires", strobed_state_dep(12, None, 4, 2, 4), 15, 2))
+    for nm, e, W, k in sd: print("      %-28s W=%d (strobe included), D<=1+%dL, E_word at most: %s" % (nm, W, k, "  ".join("L=%d:%s" % (l, e[l]) for l in LAMS)))
     fronts = {}
     for acc in ("A free clock", "B strobe charged", "C strobe for sync, ack for DI"):
         for l in LAMS:
             pts = []
-            for c in CODES + [dict(nm="coupling-aware BI 8+1", a=ca[l][0], b=ca[l][1], k=ca[l][2], W=10, T=1, kind="free", det=F(0))]:
+            for c in CODES + [dict(nm="coupling-aware BI 8+1", a=ca[l][0], b=ca[l][1], k=ca[l][2], ka=4, W=10, T=1, kind="free", det=F(0))]:
                 a, b, W, k = c["a"], c["b"], c["W"], c["k"]
                 opts = [(a, b, W, k)]
                 if acc[0] != "A" and c["kind"] == "free":
                     t = c["T"]
                     opts = [(a + t, b + 2 * t, W + 2, k)]          # strobe isolated by a shield
-                    if k >= 3 and c["nm"] != "LWC 4x(2b/3w)": opts.append((a + t, b + 2 * t, W + 1, 4))   # adjacent strobe
+                    opts.append((a + t, b + 2 * t, W + 1, c["ka"]))   # strobe right next to an edge wire, exact class, no code left out
                 if acc[0] == "C" and c["kind"] == "DI":
                     t = c["T"]; opts = [(a + t, b + 2 * t, W + 2, k)]
                 for (a, b, W, k) in opts:
                     if c["kind"] == "order" and acc[0] == "C": continue
                     pts.append((c["nm"], c["kind"], ((a + b * l) / 8, 1 + k * l, -F(8) / (W * c["T"]))))
+            if acc[0] != "A": pts += [(nm, "free", (e[l] / 8, 1 + k * l, -F(8, W))) for nm, e, W, k in sd]
             fr = [p for p in pts if not any(dom(q[2], p[2]) for q in pts)]
             fronts[acc[0], l] = fr
             print("   -- %s, L=%d: (E/bit, D, bits/track/slot)" % (acc, l))
@@ -484,13 +574,31 @@ def sec_pareto():
     C_di = {l: sorted({p[0] for p in fronts["C", l] if p[1] == "DI"}) for l in LAMS}
     print("      DI codes on candidate frontier A:", A_di); print("      DI codes on candidate frontier B:", B_di); print("      DI codes on candidate frontier C:", C_di)
     check("EXACT", "F1 frontier A (free clock) contains no DI code at any L", not any(A_di.values()))
-    check("EXACT", "F2 frontier B (strobe charged) contains DI codes at every L", all(set(B_di[l]) == {"2ph 1-of-16 x2 shielded", "2ph 4-of-11", "2ph sparse-14"} for l in LAMS))
+    one, four = "2ph 1-of-16 x2 shielded", "2ph 4-of-11"
+    check("EXACT", "F2 frontier B (strobe charged): the only DI codes left are 1-of-16 x2 at every L and 4-of-11 at L=0", B_di == {l: [one] + [four] * (l == 0) for l in LAMS})
     check("EXACT", "F3 frontier C (DI also pays its ack) contains no DI code at any L", not any(C_di.values()))
     by = {c["nm"]: c for c in CODES}; sp14 = by["2ph sparse-14"]
     for nm in ("CAC FTF-12", "CAC FPF-12 edge-safe", "sparse LWC-12"):
         c = by[nm]
         check("EXACT", "F4 accounting B: sparse-14 strictly dominates strobed %s for every L>=0 (coefficientwise)" % nm,
               sp14["a"] < c["a"] + 1 and sp14["b"] < c["b"] + 2 and sp14["k"] <= c["k"] and sp14["W"] <= c["W"] + 2, "%s+%sL < %s+%sL, W %d<=%d" % (sp14["a"], sp14["b"], c["a"] + 1, c["b"] + 2, sp14["W"], c["W"] + 2))
+    for nm, e, W, k in sd:
+        di = by[four if W == 12 else "2ph sparse-14"]
+        check("EXACT", "F7 %s beats %s at L=1,2,4,5 on the same tracks with no worse D" % (nm, di["nm"]), di["W"] == W and k <= di["k"] and all(e[l] < di["a"] + di["b"] * l for l in LAMS if l),
+              "; ".join("L=%d: %s < %s" % (l, e[l], di["a"] + di["b"] * l) for l in LAMS if l))
+    l13 = by["LWC-13 (lightest 256)"]
+    check("EXACT", "F7a at L=0 (no coupling, every D is 1) sparse-14 also loses, to strobed LWC-13 on the same 15 tracks", l13["W"] + 1 == 15 and l13["a"] + 1 < sp14["a"], "%s < %s" % (l13["a"] + 1, sp14["a"]))
+    fl = strobed_floor(11, 0); check("EXACT", "F8 at L=0 no one-strobe code on 12 tracks reaches the energy of 4-of-11", fl > 4, "%s > 4" % fl)
+    fl = {l: strobed_floor(33, l) for l in (0, 1, 2, 3, 4, 5)}
+    check("EXACT", "F9 1-of-16 x2 (energy 2+4L, 34 tracks) beats EVERY one-strobe code on 34 tracks, state-dependent or not, for L=0,1,2,3,4; at L=5 the bound no longer decides",
+          all((fl[l] > 2 + 4 * l) == (l < 5) for l in fl), "; ".join("L=%d: floor %s vs %d" % (l, fl[l], 2 + 4 * l) for l in fl))
+    c, f = by["sparse LWC-12"], by["CAC FPF-11"]
+    check("EXACT", "F10 sparse LWC-12 with the strobe on its edge strictly dominates FPF-11 with a shielded strobe, for every L>=0", (c["ka"], f["k"]) == (3, 3) and c["W"] + 1 == f["W"] + 2 and c["a"] < f["a"] and c["b"] < f["b"],
+          "W=%d, D=1+3L, %s+%sL < %s+%sL" % (c["W"] + 1, c["a"] + 1, c["b"] + 2, f["a"] + 1, f["b"] + 2))
+    check("EXACT", "F10a so FPF-11 is on frontier B at no L, with the strobe shielded or on its edge (class 1+%dL)" % f["ka"], not any(p[0] == "CAC FPF-11" for l in LAMS for p in fronts["B", l]))
+    t14 = [m for m in range(1 << 14) if pc(m) == 3 and not m & m >> 1 & m >> 2]
+    check("EXACT", "F11 LIMIT of the list: 3-of-14 without three in a row is a DI byte code (alpha 3, 15 tracks, D<=1+3L) not in the table; at L=0 no one-strobe code on 15 tracks reaches it",
+          len(t14) >= 256 and mask_class(t14) == 3 and strobed_floor(14, 0) > 3, "%d words, floor %s" % (len(t14), strobed_floor(14, 0)))
     r2 = by["2ph S2x8 x2 shielded (RTL)"]; q4 = by["2ph 1-of-4 x4 shielded"]
     check("EXACT", "F5 S2x8 dominates shielded 1-of-4: same alpha, D, DI and detection, fewer tracks", (r2["a"], r2["k"], r2["det"]) == (q4["a"], q4["k"], q4["det"]) and r2["W"] < q4["W"], "%d < %d" % (r2["W"], q4["W"]))
     check("EXACT", "F6 but sparse-14 dominates S2x8 x2 on wires and energy; S2x8 is chosen for its 2-C-element completion logic", sp14["a"] < r2["a"] and sp14["W"] < r2["W"])
@@ -523,8 +631,26 @@ def sec_set():
     e = set_exposure(list(S2X8.values()), 8); print("      S2x8 false-token exposure = %s, single-flip detection after completion = %s" % (e, det(S2X8.values(), range(8))))
     check("EXACT", "E3 S2x8 exposure is below the full 2-of-n value 2/3", 0 < e < F(2, 3) and det(S2X8.values(), range(8)) == 1, e)
     T = [0b001011, 0b010101, 0b100110, 0b111000]
-    check("EXACT", "E4 distance-4 antichain (3-of-6, 4 words, 2 bits) has ZERO false-token exposure", all(pc(a ^ b) >= 4 for a, b in combinations(T, 2)) and set_exposure(T, 6) == 0)
-    check("NEGCTL", "E5 NRZ detects no flip; a 2-phase DI code whose IDLE wire is upset emits a legal token with probability 1 for one-hot words", det(range(16), range(4)) == 0 and all((1 << j) in {1, 2, 4, 8} for j in range(4)))
+    def constant_weight(S): return len(set(map(pc, S))) == 1
+    def distance(S): return min(pc(a ^ b) for a, b in combinations(S, 2))
+    check("EXACT", "E4 constant-weight distance-4 code (3-of-6, 4 words, 2 bits) has ZERO false-token exposure", constant_weight(T) and distance(T) == 4 and set_exposure(T, 6) == 0)
+    mixed = [0b0111, 0b1000]
+    check("NEGCTL", "E4a distance 4 alone is NOT enough: the antichain {0111, 1000} has mixed weight", antichain(mixed) and distance(mixed) == 4 and not constant_weight(mixed) and set_exposure(mixed, 4) == F(1, 5), "exposure %s" % set_exposure(mixed, 4))
+    n = bad = 0
+    for s, t in combinations(range(1, 64), 2):
+        if s & t in (s, t): continue
+        n += 1; bad += (set_exposure([s, t], 6) == 0) != (min(pc(s & ~t), pc(t & ~s)) >= 2)
+    check("EXACT", "E4b exact condition: exposure is 0 iff every ordered pair of words has |t minus s| >= 2 (all antichain pairs on 6 wires; exposure is decided pair by pair)", bad == 0, "%d pairs" % n)
+    n = bad = 0
+    for s, t in combinations(range(1 << 10), 2):
+        if pc(s) == pc(t): n += 1; bad += (pc(s ^ t) >= 4) != (min(pc(s & ~t), pc(t & ~s)) >= 2)
+    check("EXACT", "E4c with constant weight that condition IS distance >= 4 (all equal-weight pairs on 10 wires)", bad == 0, "%d pairs" % n)
+    two = [spec16(d) for d in range(256)]
+    check("EXACT", "E4d S2x8 x2 is constant-weight: all 256 words toggle exactly 2 wires in each lane, so all 65536 word-to-word transitions do", all(pc(w & 255) == pc(w >> 8) == 2 for w in two) and len(set(two)) == 256)
+    check("EXACT", "E4e S2x8 has distance 2, so it is outside E4; sparse-14 mixes weights, so distance says nothing by itself", distance(list(S2X8.values())) == 2 and sorted(set(map(pc, SPARSE8["S"]))) == [3, 4],
+          "exposures: S2x8 %s, sparse-14 %s" % (e, set_exposure(SPARSE8["S"], 14)))
+    def idle(S, n): return F(sum((1 << j) in set(S) for j in range(n)), n)
+    check("NEGCTL", "E5 NRZ detects no flip; an upset on an IDLE link is a legal token for every one-hot word and for no S2x8 word", det(range(16), range(4)) == 0 and (idle([1, 2, 4, 8], 4), idle(S2X8.values(), 8)) == (1, 0))
 
 # ================================================================ 11. clock tree
 def sec_clock(ca):
@@ -541,7 +667,15 @@ def sec_clock(ca):
         print("      L=%d: L*/(2 l_c/u - l_x) for RTL codec+ack (alpha 5): vs NRZ-8 %s | vs BI-8 %s | vs coupling-aware BI %s" % (l, F(1, c), 1 / (c * (5 - F(837, 256))), 1 / (5 * c - e)))
     check("EXACT", "K3 random NRZ data: DI (alpha 4 + ack 1) loses per unit length to free-clock NRZ-8 (alpha 4) and BI-8",
           {c["nm"]: c["a"] for c in CODES}["2ph S2x8 x2 shielded (RTL)"] + 1 > {c["nm"]: c["a"] for c in CODES}["NRZ-8"] > {c["nm"]: c["a"] for c in CODES}["Bus-Invert 8+1"])
-    check("EXACT", "K4 wire-only win over NRZ-8 needs data activity > 5/8 per bit", all((8 * F(p, 64) > 5) == (F(p, 64) > F(5, 8)) for p in range(65)))
+    tot = [[0, 0] for _ in range(9)]                             # NRZ-8 energy summed over all states, by mask weight
+    for m in range(256):
+        for v in range(256):
+            a, b = ab(m & ~v, m & v, 8); tot[pc(m)][0] += a; tot[pc(m)][1] += b
+    def nrz(p): return tuple(sum(p**w * (1 - p)**(8 - w) * tot[w][i] for w in range(9)) / 256 for i in (0, 1))
+    w = {pc(spec16(d)) + 1 for d in range(256)}                   # S2x8 x2 + ack: the same for every byte, because the weight is constant
+    al = w.pop(); th = F(al, 8); di = (al, 2 * al)
+    check("EXACT", "K4 wire-only: S2x8 x2 + ack ties NRZ-8 at data activity 5/8 per bit, wins above and loses below (NRZ-8 energy summed over all masks and states)",
+          not w and th == F(5, 8) and nrz(th) == di and all((nrz(F(p, 64))[i] > di[i]) == (p > 40) for p in range(65) for i in (0, 1)))
 
 # ================================================================ 12. simulator
 class Sim:
@@ -566,6 +700,8 @@ class Sim:
         elif t == "$_DLATCH_PN0_":
             if not v[p["R"]]: s.put(p["Q"], 0, d)
             elif v[p["E"]]: s.put(p["Q"], v[p["D"]], d)
+        elif t == "$_DLATCH_N_":
+            if not v[p["E"]]: s.put(p["Q"], v[p["D"]], d)
         elif t == "$_DLATCH_P_":
             if v[p["E"]]: s.put(p["Q"], v[p["D"]], d)
         else: raise RuntimeError("unknown cell " + t)
@@ -650,8 +786,8 @@ def sec_sim():
         val, ill = sim.v[D["valid_o"][0]], sim.v[D["illegal_o"][0]]; dat = sum(sim.v[n] << b for b, n in enumerate(D["data_o"]))
         if pat in code: bad += (val, ill, dat) != (1, 0, code[pat] | 9 << 4)
         elif pc(pat) < 2: bad += (val, ill) != (0, 0)
-        else: bad += ill != 1
-    check("EXACT", "R3 decoder netlist on all 256 received lane patterns: 16 words decode, 9 partials wait, 231 illegal flagged", bad == 0)
+        else: bad += (val, ill) != (0, 1)
+    check("EXACT", "R3 decoder netlist on all 256 received lane patterns: 16 words decode, 9 partials wait, 231 illegal are flagged AND refused (valid_o=0)", bad == 0)
     ords = list(permutations(range(4))); toks, od = [], []
     for i in range(256 * 24): toks.append((i * 167 + i // 256) % 256); od.append(ords[(i // 256 + toks[-1]) % 24])
     check("EXACT", "R4 stimulus covers every (byte, arrival order) pair", len(set(zip(toks, od))) == 6144)
@@ -684,9 +820,29 @@ def sec_sim():
                 tot += 1; before = o[:o.index(4)]
                 bad += (sum((new if i in before else old) & 1 << i for i in range(4))) != new
     check("NEGCTL", "N2 NRZ-4 + strobe under arbitrary skew samples wrong data", bad > 0, "exact failure rate %s" % F(bad, tot))
-    # OR-based (eager) completion
-    eager = sum(1 for d in range(16) for o in permutations([j for j in range(8) if S2X8[d] >> j & 1]) if code.get(1 << o[0]) != d)
-    check("NEGCTL", "N3 OR-gate completion instead of a C-element fires on a partial word every time", eager == 32, "32/32")
+    # OR-based (eager) completion, first in the decode equations, then in the gates
+    def raw(m):                                                  # data equations of s2x8_lane_rx on any received set
+        b = [m >> i & 1 for i in range(8)]
+        return (b[2] | b[3]) << 3 | (b[1] | b[3] | b[0] & b[2]) << 2 | (b[6] | b[7]) << 1 | (b[5] | b[7])
+    def first(d, o, fires):
+        got = 0
+        for j in o:
+            got |= 1 << j
+            if fires(got): return got
+    both = lambda m: bool(m & 15 and m >> 4 or m & 5 == 5); any1 = lambda m: m != 0
+    n = {}
+    for nm, rule in (("C", both), ("OR", any1)):
+        g = [(d, first(d, o, rule)) for d in range(16) for o in permutations([j for j in range(8) if S2X8[d] >> j & 1])]
+        n[nm] = (sum(m != S2X8[d] for d, m in g), sum(raw(m) != d for d, m in g))
+    check("NEGCTL", "N3 (early, wrong nibble) of 32 arrival orders: C-element completion vs OR completion with unchecked data", n == {"C": (0, 0), "OR": (32, 25)}, n)
+    eager = json.loads(json.dumps(nl)); nets = eager["decoder"]["nets"]
+    for k in (0, 1):
+        for y, a, b in (("c_ab", nets["g_lane[%d].u_rx.any_a" % k][0], nets["g_lane[%d].u_rx.any_b" % k][0]), ("c_x", "0", "0")):
+            y = nets["g_lane[%d].u_rx.%s" % (k, y)][0]
+            for c in eager["decoder"]["cells"]:
+                if c[1].get("Y") == y: c[0], c[1] = "$_OR_", {"A": a, "B": b, "Y": y}
+    got, ill, _ = link(eager, toks[:64], od[:64], 11)
+    check("NEGCTL", "N3a the same swap in the decoder gates: the legality check refuses the partial word, so the link stops at word 0 instead of lying", got == [] and link(nl, toks[:64], od[:64], 11)[0] == toks[:64])
     # two unacknowledged tokens on overlapping codewords
     clash = sum(1 for a in range(16) for b in range(16) if S2X8[a] & S2X8[b]); inter = 0
     for a in range(16):
@@ -709,7 +865,7 @@ def sec_sim():
 
 def main():
     print("ASYNC VLSI INTERCONNECT -- EXACT VERIFIER")
-    sec_physics(); sec_trace(); sec_impossible(); sec_di(); sec_strobe(); sec_xtalk(); sec_serial(); sec_pulse()
+    sec_physics(); sec_trace(); sec_impossible(); sec_di(); sec_strobe(); sec_shared(); sec_xtalk(); sec_serial(); sec_pulse()
     fronts, ca = sec_pareto(); sec_set(); sec_clock(ca); sec_sim()
     print("\nALL CHECKS PASSED: " + ", ".join("%s=%d" % (k, COUNT[k]) for k in sorted(COUNT)))
 

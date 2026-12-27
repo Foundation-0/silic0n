@@ -1,0 +1,21 @@
+ASYNC CODEC -- YOSYS SYNTHESIS AND PROOFS
+flow: proc; flatten; opt_clean; opt_expr; techmap; opt_expr; opt_merge; opt_clean
+[YOSYS] encoder synthesised, LANES=2 :: 77 cells {'$_AND_': 26, '$_DFF_PN0_': 17, '$_NOT_': 12, '$_OR_': 5, '$_XOR_': 17}
+[YOSYS] decoder synthesised, LANES=2 :: 177 cells {'$_AND_': 37, '$_DFF_NN0_': 1, '$_DLATCH_N_': 16, '$_DLATCH_PN0_': 16, '$_NOT_': 6, '$_OR_': 69, '$_XOR_': 32}
+[YOSYS] full synth also succeeds for LANES = 1 and 4
+[YOSYS] committed netlist = fresh synthesis, byte for byte :: 931426bcbe7ffdcbdbe707e53d1407b3a080246cbc34a1052557fc21f66bc760
+[YOSYS] RTL: 8 SAT proofs over all state and wire values
+[YOSYS] RTL: control, the false claim 'valid_o is never high' is refuted
+[YOSYS] gates: 8 SAT proofs over all state and wire values
+[YOSYS] gates: control, the false claim 'valid_o is never high' is refuted
+        p1  valid_o implies every lane holds a codeword, data_o is its byte, and the live wires equal it
+        p2  constant weight: valid_o implies exactly 2 toggled wires in each lane
+        p3  valid_o and illegal_o are never high together
+        p4  between completion and acceptance, any wire difference forces valid_o=0 and illegal_o=1
+        p5  data_o does not depend on the live wires once the word is captured
+        p6  a word can only be accepted while valid_o and ready_i are both high
+        p7  no over-rejection: valid_o = complete, unaccepted, intact and legal
+        p8  a complete unaccepted word is always either valid or flagged illegal
+[YOSYS] RTL and mapped gates are equivalent with the state cut
+
+ALL YOSYS CHECKS PASSED
