@@ -16,6 +16,8 @@ permissions:
 jobs:
   verify:
     runs-on: ubuntu-latest
+    env:
+      PROOFTILE_JOBS: "2"
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -28,6 +30,8 @@ jobs:
           python3 -m venv /tmp/yosys-venv
           /tmp/yosys-venv/bin/pip install --quiet yowasp-yosys==0.72.0.0.post1310
           echo "/tmp/yosys-venv/bin" >> "$GITHUB_PATH"
+      - name: Warm the Yosys cache (single process)
+        run: yowasp-yosys -V
       - name: Verify checksums
         working-directory: studies/clockless-prover-di-verifier
         run: sha256sum -c SHA256SUMS
