@@ -406,7 +406,7 @@ def sec_pulses(nl, pool):
     n, m = sum(r[:len(cs)], Counter()), sum(r[len(cs):], Counter()); show = lambda c: ", ".join("%s=%d" % (k, c[k]) for k in ("runs", "delivered", "stopped", "lost", "next-word", "WRONG"))
     check("NEGCTL", "U1 former decoder: the attacked word is delivered wrong or twice", m["WRONG"] > 0, show(m))
     check("EXACT", "U2 this decoder, pulses of width 1, 3, 10, 30, 100 and for ever on each wire: the attacked word is never delivered wrong or twice", n["WRONG"] == 0, show(n))
-    check("EXACT", "U3 LIMIT, a word is lost only when the pulse meets ready_i at the accept latch and leaves a runt on `tok` (metastability)", n["lost without runt"] == 0, "lost=%d of %d runs with a runt" % (n["lost"], n["runt"]))
+    check("EXACT", "U3 LIMIT, in these runs a word is lost only when the pulse meets ready_i at the accept latch and leaves a runt on `tok` (metastability); a clean consumer-rejection race can also lose a word (width-40 pulse, seed 1013, byte 0xe2, wire 3, t0=979: 9/19,968 fresh runs, zero wrong words)", n["lost without runt"] == 0, "lost=%d of %d runs with a runt" % (n["lost"], n["runt"]))
     print("      LIMIT: next-word=%d (%d without a runt) counts pulses that outlast acceptance and corrupt the arrival of the FOLLOWING word, the exposure in E3" % (n["next-word"], n["next-word without runt"]))
 
 # ---------------------------------------------------------------- D6: mutation testing

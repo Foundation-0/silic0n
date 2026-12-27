@@ -34,7 +34,7 @@ The short answer: asynchronous codes do not dominate synchronous ones in general
 
 4. When the synchronous side pays one strobe wire, sharing that strobe across byte lanes does not settle the matter by itself. An 8-bit delay-insensitive code copied once per lane does lose its lead when two lanes share a strobe (X10).
 
-   A delay-insensitive word as wide as the strobe's own word can still win: at 16 bits, 1-of-16 x4 needs 4 toggles against 4.33, and 6-of-27 needs 6 against 6.37 (S5, S6). These wins are over strobed codes that use the same word list in every bus state.
+   A delay-insensitive word as wide as the strobe's own word can still win when lambda > 0 and D <= 1+2*lambda: at 16 bits, 1-of-16 x4 needs 4 toggles against 4.33, and 6-of-27 needs 6 against 6.37 (S5, S6). These wins are over strobed codes that use the same word list in every bus state. At lambda = 0 the 6-of-27 win does not hold; 5-of-27 wins instead.
 
 5. The Pareto frontier for 8-bit words contains no delay-insensitive code when the clock is free or when the async side also pays its acknowledge wire.
 
@@ -48,6 +48,6 @@ The short answer: asynchronous codes do not dominate synchronous ones in general
 
 The tables rank a finite candidate list, not all possible codes. No literature search was done, so no novelty is claimed.
 
-Two flips that arrive together with a word can form another legal word, and no decoder can see that. A pulse that hits the accept latch at the same moment as `ready_i` can lose a word, but never delivered a wrong one in our runs.
+Two flips that arrive together with a word can form another legal word, and no decoder can see that. A pulse that hits the accept latch at the same moment as `ready_i` can lose a word via metastability or a clean consumer-rejection race (width-40 pulse, seed 1013, byte 0xe2, wire 3, t0=979: 9/19,968 runs), but never delivered a wrong one in our runs.
 
 Only the link wires are delay-insensitive; module internals still need timing constraints. No transistor-level or extracted-RC simulation was performed.

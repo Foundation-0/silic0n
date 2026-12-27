@@ -71,12 +71,14 @@ Example: LEDR/dual-rail (α=1) strictly dominates NRZ+strobe (α=3/2) on the sam
 
 **S3 (one code pair).** K digits of 1-of-4 cost α=K. The 3-wire LWC with one strobe costs 3K/4+1. DI wins iff K<4, ties at exactly 8 bits, and loses beyond. LWC uses fewer wires for K>=2. This is a fact about 1-of-4 copied K times, not about every DI code.
 
-**S5, S6 (one strobe shared by a wide word).** With 16 bits on one strobe and D <= 1+2λ, two DI codes still beat every state-independent strobed code on the same tracks:
+**S5, S6 (one strobe shared by a wide word).** With 16 bits on one strobe, lambda > 0 and D <= 1+2λ, two DI codes still beat every state-independent strobed code on the same tracks:
 
 | DI code | tracks | α | best strobed α |
 |---|---|---|---|
 | 1-of-16 x4, shielded | 68 | 4 | 141869/32768 (4.33) |
 | 6-of-27, no two adjacent | 28 | 6 | 417225/65536 (6.37) |
+
+At lambda = 0 the 6-of-27 row does not win: the 65,536 lightest 26-wire-plus-strobe masks give alpha = 185991/32768 (~5.68 < 6), where 1-of-16 x4 still wins (4 < 4.23) and 5-of-27 wins.
 
 Over all feasible wire counts n up to 8b, constant-weight DI codes of this kind win at 49 of 51 (b=8), 102 of 103 (16), 151 of 155 (24), 202 of 207 (32) and 402 of 416 (64). So sharing a strobe does not decide the winner. What loses is a small DI code copied once per lane.
 
@@ -242,7 +244,7 @@ Yosys also proves p1-p8 by SAT, on the RTL and on the gates, for every value of 
 
 - Flips that arrive with the word are a property of the code. No single flip gives a codeword, but 3200 of 30,720 double flips do, and no decoder can see them [faults F6].
 
-- Timed pulses on the running link, 19,872 runs with random gate delays: the attacked word was never delivered wrong or twice (4,134 times with the first decoder) [U2]. In 248 runs the word was lost. Each time the pulse met `ready_i` at the accept latch and left a runt pulse there, which is metastability [U3]. In 3 runs the pulse outlived acceptance and damaged the arrival of the next word.
+- Timed pulses on the running link, 19,872 runs with random gate delays: the attacked word was never delivered wrong or twice (4,134 times with the first decoder) [U2]. In 248 runs the word was lost. Each time the pulse met `ready_i` at the accept latch and left a runt pulse there, which is metastability [U3]. A clean consumer-rejection race can also lose a word without a runt (width-40 pulse, seed 1013, byte 0xe2, wire 3, t0=979: 9/19,968 fresh runs, zero wrong words). In 3 runs the pulse outlived acceptance and damaged the arrival of the next word.
 
 - The last few gate delays before `cap` closes count as "before completion".
 

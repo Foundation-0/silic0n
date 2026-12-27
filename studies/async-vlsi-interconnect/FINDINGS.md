@@ -10,7 +10,7 @@
 
 4. **Strobe charged, against sync codes with one word list for all bus states** (b<=5, n<=10): 30 DI wins, 1 loss at (b,n)=(4,6) (47/16 vs 41/16), 4 infeasible. This refuted our first guess of zero losses.
 
-5. **A shared strobe beats copied DI lanes, not all DI codes:** 1-of-4 ties the 3-wire LWC at exactly 8 bits per strobe and loses beyond, and sparse-14 loses its lead over sparse LWC-12 when 2 byte lanes share a strobe. But at 16 bits 1-of-16 x4 (4 vs 4.33) and 6-of-27 (6 vs 6.37) still win on equal tracks (S5), and wide DI words win at most wire counts from 8 to 64 bits (S6).
+5. **A shared strobe beats copied DI lanes, not all DI codes:** 1-of-4 ties the 3-wire LWC at exactly 8 bits per strobe and loses beyond, and sparse-14 loses its lead over sparse LWC-12 when 2 byte lanes share a strobe. But at 16 bits with lambda > 0 and D <= 1+2*lambda, 1-of-16 x4 (4 vs 4.33) and 6-of-27 (6 vs 6.37) still win on equal tracks (S5), and wide DI words win at most wire counts from 8 to 64 bits (S6). At lambda = 0 the 6-of-27 win does not hold; 5-of-27 wins instead.
 
 6. **Crosstalk-free DI (D<=1+2L):** max_m C(n-m+1,m) words, rate -> log2(phi), same exponent as sync Fibonacci CAC. 4 bits need 8 wires, 8 bits need 14.
 
@@ -36,6 +36,6 @@
 
 **Run:** `python3 -I -B verify_async_vlsi_interconnect.py` (requires SymPy). 89 EXACT, 13 SYMPY, 11 NEGCTL pass; about 10 s. `python3 -I -B verify_codec_faults.py`: 23 EXACT, 2 NEGCTL; about 30 s on 8 cores. `python3 -I -B yosys_check.py --yosys PATH` needs Yosys 0.72.
 
-**R4 stdout SHA-256 (all 3 modes):** main verifier `49b4596d21181a4cd4d8c55da7a3b05b1f3adf9a314001a33ce93b97536b169a`, fault tests `e41cecea56f9b5c2c3bdaae9cc01dde29234debb2ef2a44490cce0749792560d`
+**R4 stdout SHA-256 (all 3 modes):** main verifier `49b4596d21181a4cd4d8c55da7a3b05b1f3adf9a314001a33ce93b97536b169a`, fault tests `7d89bc478e1249b0350d2eca1367b383e9dbfd572c57961850830b44c914ae73`
 
 **Files:** `verify_async_vlsi_interconnect.py`, `async_codec_ref.sv`, `async_codec_netlist.json` (extra: Yosys gates, hash-bound to the RTL), `ASYNC_VLSI_INTERCONNECT_THEOREMS.md`, `FINDINGS.md`, `r4_{normal,optimized,warnings}.out`, `verify_codec_faults.py`, `codec_faults.out`, `yosys_check.py`, `yosys_check.out`, `README.md`, `SHA256SUMS`

@@ -23,7 +23,7 @@ S2x8 CODEC -- FAULT INJECTION AND MUTATION TESTS
 == 2. Timed pulses on the running link, random gate delays 1..5
 [NEGCTL] U1 former decoder: the attacked word is delivered wrong or twice :: runs=19872, delivered=14572, stopped=174, lost=0, next-word=992, WRONG=4134
 [EXACT] U2 this decoder, pulses of width 1, 3, 10, 30, 100 and for ever on each wire: the attacked word is never delivered wrong or twice :: runs=19872, delivered=16175, stopped=3446, lost=248, next-word=3, WRONG=0
-[EXACT] U3 LIMIT, a word is lost only when the pulse meets ready_i at the accept latch and leaves a runt on `tok` (metastability) :: lost=248 of 2598 runs with a runt
+[EXACT] U3 LIMIT, in these runs a word is lost only when the pulse meets ready_i at the accept latch and leaves a runt on `tok` (metastability); a clean consumer-rejection race can also lose a word (width-40 pulse, seed 1013, byte 0xe2, wire 3, t0=979: 9/19,968 fresh runs, zero wrong words) :: lost=248 of 2598 runs with a runt
       LIMIT: next-word=3 (0 without a runt) counts pulses that outlast acceptance and corrupt the arrival of the FOLLOWING word, the exposure in E3
 
 == 3. Mutation testing: change one gate, run the port-level tests above, count who notices
