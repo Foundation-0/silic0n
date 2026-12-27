@@ -1,0 +1,106 @@
+{
+  "N": 256,
+  "S": 1024,
+  "decoy_trials": {
+    "decoy_shuffled_recovered": 0,
+    "decoy_wrong_diag_recovered": 0,
+    "n_trials": 200,
+    "real_exact_recovered": 200
+  },
+  "frame_inventory": {
+    "actual_7gauge_rows": 21,
+    "actual_total_frames": 70,
+    "actual_witness_rows": 49,
+    "expected_7gauge_rows": 21,
+    "expected_total_frames": 70,
+    "expected_witness_rows": 49
+  },
+  "gauges_boundary": [
+    0,
+    -17
+  ],
+  "gauges_lossless": [
+    -16,
+    -15,
+    -8,
+    -2,
+    -1
+  ],
+  "matrix": "H_256 x bent4",
+  "minimax_exact_certificates": {
+    "box_min_lower": 95,
+    "box_min_upper": 125,
+    "m1_exact": "1",
+    "m3_exact": "2",
+    "m5_exact": "4",
+    "m5_min_affine_3flats": 15,
+    "m7_bool_exact": "8",
+    "m7_cont_lower": "2704/327",
+    "m7_cont_upper_strict": "513/47",
+    "m9_cont_lower": "58/3",
+    "m9_two_valued_counts": {
+      "neg70": 220,
+      "pos58": 292
+    },
+    "unrestricted_min_endpoint_sq": 2103301
+  },
+  "raw_uint16_signed_zero_stats": {
+    "-1": {
+      "amx_neg_zero": 0,
+      "amx_raw_vs_rne": 0,
+      "ane_neg_zero": 0,
+      "ane_raw_vs_2stage": 0,
+      "gpu_neg_zero": 0,
+      "gpu_raw_vs_rne": 0
+    },
+    "-15": {
+      "amx_neg_zero": 0,
+      "amx_raw_vs_rne": 0,
+      "ane_neg_zero": 0,
+      "ane_raw_vs_2stage": 0,
+      "gpu_neg_zero": 0,
+      "gpu_raw_vs_rne": 0
+    },
+    "-16": {
+      "amx_neg_zero": 0,
+      "amx_raw_vs_rne": 0,
+      "ane_neg_zero": 0,
+      "ane_raw_vs_2stage": 0,
+      "gpu_neg_zero": 0,
+      "gpu_raw_vs_rne": 0
+    },
+    "-17": {
+      "amx_neg_zero": 0,
+      "amx_raw_vs_rne": 0,
+      "ane_neg_zero": 0,
+      "ane_raw_vs_2stage": 0,
+      "gpu_neg_zero": 0,
+      "gpu_raw_vs_rne": 0
+    },
+    "-2": {
+      "amx_neg_zero": 0,
+      "amx_raw_vs_rne": 0,
+      "ane_neg_zero": 0,
+      "ane_raw_vs_2stage": 0,
+      "gpu_neg_zero": 0,
+      "gpu_raw_vs_rne": 0
+    },
+    "-8": {
+      "amx_neg_zero": 0,
+      "amx_raw_vs_rne": 0,
+      "ane_neg_zero": 0,
+      "ane_raw_vs_2stage": 0,
+      "gpu_neg_zero": 0,
+      "gpu_raw_vs_rne": 0
+    },
+    "0": {
+      "amx_neg_zero": 0,
+      "amx_raw_vs_rne": 0,
+      "ane_neg_zero": 0,
+      "ane_raw_vs_2stage": 0,
+      "gpu_neg_zero": 0,
+      "gpu_raw_vs_rne": 0
+    }
+  },
+  "schema": "s1b_counterfactual_eval.v1"
+}

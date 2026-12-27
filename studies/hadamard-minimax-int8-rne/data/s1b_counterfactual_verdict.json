@@ -1,0 +1,64 @@
+{
+  "eps": "1/20",
+  "gates": {
+    "decoy_collapse": {
+      "chance": "0",
+      "decoy_score": "0",
+      "max_decoy_ratio": "1/100",
+      "real_score": "1"
+    },
+    "equivariance": {
+      "base_score": "1",
+      "max_drop": "0",
+      "perturbed_scores": {
+        "char_mod": "1",
+        "even_shift": "1",
+        "gauge_shift": "1",
+        "negation": "1",
+        "xor_shift": "1"
+      },
+      "required": [
+        "negation",
+        "char_mod",
+        "xor_shift",
+        "even_shift",
+        "gauge_shift"
+      ]
+    },
+    "frame_parity": {
+      "actual_count": 70,
+      "expected_count": 70
+    },
+    "positive_control": {
+      "control_score": "1",
+      "min_control": "1"
+    }
+  },
+  "schema": "counterfactual_harness.verdict.v1",
+  "slices": [
+    {
+      "id": "lossless_ane_bit_exact",
+      "nop_floor": "0",
+      "physical_ceiling": "1",
+      "raw": "1"
+    },
+    {
+      "id": "lossless_int8_and_b125_recovery",
+      "nop_floor": "0",
+      "physical_ceiling": "1",
+      "raw": "1"
+    },
+    {
+      "id": "gpu_amx_rne_exact",
+      "nop_floor": "0",
+      "physical_ceiling": "1",
+      "raw": "1"
+    },
+    {
+      "id": "h13_two_stage_circuit_exact",
+      "nop_floor": "0",
+      "physical_ceiling": "1",
+      "raw": "1"
+    }
+  ]
+}
