@@ -1,0 +1,110 @@
+{
+  "claimed_arms": [
+    "W1-E2: Ordered-MAC layer-barrier column obstruction, exact 7-layer periodic exception (d=L=2), non-monotonic K=1..8 period table (1,7,5,4,6,7,3,1), and C=d(d-1)+K periodicity",
+    "W1-E1: Exact 3-tier asymmetric weight-bypass spill Pareto hull, strict hybrid window N(L-1)/L < w/(2a) < N, and 4th partial-pass regime (14,1)"
+  ],
+  "claims_sha256": "0971c8a62b761ce09a8feb237f77b787f29211af3410ecd54ab4abb0e46bbdfb",
+  "dependencies": {
+    "audit_log_sha256": "aeb05a294146ad416122b55ecf9eb33199a56a823e51a4b74814900c671205a6",
+    "expected_total_frames": 89,
+    "helper_ast_sha256": "6fa86dee851754f39feaf6eb0582c466faa50f58a0931540ff161bf10dd603f6",
+    "lean_files_sha256": {
+      "data/w1_lean_axioms_receipt.txt": "2eaeb80cf1c7d62c84e1e26fcb27bccaeacf851be1d772c06a665b5fbcc630d0",
+      "lean/CheckSignatures.lean": "071162dd138d01dcc6ac20c2ceb946f918f9902601c897c1c7910498fa05b6dd",
+      "lean/VerifyAxioms.lean": "2b762f882fe4f01ed87d9278efce41548bbc7719f23376d4de600e558c68c571",
+      "lean/WeightBypassPebbling.lean": "c57af892603294b4a2d7efaaf02f100b739ebcd54c6b26823fb1f2279a394438",
+      "lean/WeightBypassPebbling/BarrierObstruction.lean": "5e9db70ce143bca767cb3f5ef7817ac22458d6bce2ef335cf5b6130583177ad8",
+      "lean/WeightBypassPebbling/BarrierObstructionAux1.lean": "3229fd4faf5743d558afa87d4aa54d325e2dfd9a8957fcd154d4126a89448e24",
+      "lean/WeightBypassPebbling/ForkCorollary.lean": "4f828c76daef7c5a8cffaa7f93f0e63aeb8885615cca056852d46106bff9f257",
+      "lean/WeightBypassPebbling/ForkCorollaryAux1.lean": "11bf8612eb07418ba990aac235afbd9151e59c53c8c102e8d712249cb8a3b60d",
+      "lean/WeightBypassPebbling/ForkCorollaryAux2.lean": "ec37ed69909713c7b3e88fd31e4bcede23c18ba8f92eae198c025b873865d95d",
+      "lean/WeightBypassPebbling/ForkModel.lean": "6db56b36a609da846c322f2bea9c3a12f7d049c9a2a0d26a1d73ad37a7cd9119",
+      "lean/WeightBypassPebbling/FusionSchedule.lean": "29c34719fdabba2f49e3bbd8dd238d2588512aa30021814878418045b1ddf26d",
+      "lean/WeightBypassPebbling/FusionScheduleAux1.lean": "0ba3439895b14eda7caab8daa0fe54d747fb4d2e7db429024a2c089ea39786ef",
+      "lean/WeightBypassPebbling/FusionScheduleAux2.lean": "ab87bc8ce8141df9217dd6fb6e3d095d71e77bdb1d0fed28ec1c497516f039be",
+      "lean/WeightBypassPebbling/FusionScheduleAux3.lean": "79ed1759e0dcdf59b269c37c82ed9203359bfad95d5f357c4bd0075da0410a98",
+      "lean/WeightBypassPebbling/Model.lean": "2b15f55d93982f8b4b361fd6c0c52e443da99e37232f9f1753f90c9eb37da29a",
+      "lean/WeightBypassPebbling/PeriodicGeneral.lean": "e2168fe56d94d6ed6617a67b3c486df61056f042dc0a8ffa7913059d22c91a62",
+      "lean/WeightBypassPebbling/PeriodicLayer.lean": "99d951b869a36c03d7885d7b7f5bedc616f079952816ad82d31685635fe7747f",
+      "lean/WeightBypassPebbling/PeriodicMinPlus.lean": "64187e55349e836e58731cdabf3d899ae7b56c8a6d5f43aad0af6e46b46ffc5e",
+      "lean/WeightBypassPebbling/PeriodicProfiles.lean": "902c76f468967b1d70504c528b82e6ffc85c9d524ee2b20abdc90d2cde90dc72",
+      "lean/WeightBypassPebbling/PeriodicSearch.lean": "98a5f5d78de134bbd527f307a999f7232fc0c4cb433b7e8417aeef66f5564b20",
+      "lean/WeightBypassPebbling/ProfileCorrect.lean": "3b5c99809914d8617061cf9a53a405d525e544ea4b6f847c8fc6e1513a3fa11f",
+      "lean/WeightBypassPebbling/ProfileRow1.lean": "ecb48dcbfbd7913f3166419046506ca89bb8c1dc4b615b51d936d3c579bb8412",
+      "lean/WeightBypassPebbling/ProfileRow2.lean": "86a4d815173c5700903384d7ea5b7b8445f8df3f9babbe9adf0ff721e54f9a3a",
+      "lean/WeightBypassPebbling/ProfileRow3.lean": "fafd5d296226ace5f7102151813bbf91a3fd1cbc4420b32725a23fe301cd79b0",
+      "lean/WeightBypassPebbling/ProfileRow4.lean": "92ebafe928edbe79bb8f06e5a82d8765c8c3bb330ef4687db187e38ae71540b9",
+      "lean/WeightBypassPebbling/ProfileRow5.lean": "9adda9e7ab167a53b6501b23f3d4ab9b2b235cb0af1f78b29c4ac858fef48a14",
+      "lean/WeightBypassPebbling/ProfileRow6.lean": "5f0737c3150504e338db1624ad815b42a0aff7d7d7af4552602dc01ae69c2c22",
+      "lean/WeightBypassPebbling/ProfileRow7.lean": "4f9152ba7b63f492b1c74d51004e8e87df7458e2336c502ef23ab52edf3bb558",
+      "lean/WeightBypassPebbling/ProfileRow8.lean": "786f227c94db9b9678da0a4bdd7cfc4960ed9c242bea833987215cdcb4a126d7",
+      "lean/WeightBypassPebbling/ProfileTable.lean": "00a9dd684ffa919e967ff180f75dab8cc480fd18a14d226bac6d6b03187c3790",
+      "lean/WeightBypassPebbling/ProfileTrie.lean": "ae3fab96d8bfb3581a5774ae6edc399c620aba20a06de632e37847525e125770",
+      "lean/WeightBypassPebbling/Progress.lean": "f8e5a76d3c069e490ce7e7150e1dbd35e46e5e330ac15821f71bb2347254e163",
+      "lean/WeightBypassPebbling/ProjectLift.lean": "9e943b90e0ac6a02718d3dbd367dfdce71fc12efae786068828548cee2397d80",
+      "lean/WeightBypassPebbling/ProjectLiftAux1.lean": "518be22470243ba502bb86153bda02dc06428588b73ce4baf19a836ea00cf0d7",
+      "lean/WeightBypassPebbling/ProjectLiftAux2.lean": "035c8920d1650e937e200bcfbdb7d20e16d7333d837c7e53fbb0c792bf61567f",
+      "lean/WeightBypassPebbling/ProjectLiftAux3.lean": "7a6660e7e96498828c67fbcdd4506db0eac02ac8412b909447e346a7c7dcb7c3",
+      "lean/WeightBypassPebbling/SpillFrontier.lean": "764fa1fb1596f2f32341caa61ca6a62498fc6940e19b178eff6156e266fb5eea",
+      "lean/WeightBypassPebbling/SpillLower.lean": "f6a08bebf7fefbfa6c979025101a23a69dc2326b74563390072a84b1455a9fa7",
+      "lean/WeightBypassPebbling/SpillLowerAux1.lean": "db0a52e619ea5f34012fa86202684a0388ce0ca211f79798f15cd1fef37d5b0e",
+      "lean/WeightBypassPebbling/SpillLowerAux2.lean": "5b6c703f8dea4a2387fd94334d25bd25a11aad5a8be993d904cd2f1f3cde8572",
+      "lean/WeightBypassPebbling/SpillLowerAux3.lean": "017132e53f64ee33e73c10db1bcce2f101701e588d32e8f47bd34814a65e9c19",
+      "lean/WeightBypassPebbling/SpillModel.lean": "ffebc2ef9913c099f0d82e9456d9b2b6fe47dbf764c80e341a4ba86010c99a22",
+      "lean/WeightBypassPebbling/SpillUpper.lean": "3c5ad33c23f6a655d7dc21e173c726d9f4459df641305124c1f02da1ba1ebb42",
+      "lean/WeightBypassPebbling/SpillUpperAux1.lean": "0cd8323620c81d1edd86f7de05122a90d25b247f1eeeb389981a6f12ffeaec6a",
+      "lean/WeightBypassPebbling/Util.lean": "89f96891034715782dd8345134bf81c9fdcec9820ac36721dce33aea3a8db8ed",
+      "lean/checks/check_w1.py": "6ed0c7f98d723887862f56f8a0b5398cc250fef882a41b44a234f44679cb548d",
+      "lean/lake-manifest.json": "ed4a73e2eae3f4d8f413222904837fc5ff84b66b2adf3134a8d3ace80b366dc4",
+      "lean/lakefile.toml": "e1b0f5479a76be4a32f3ddf229b13cf478e04ffd524db914169483770e09d690",
+      "lean/lean-toolchain": "582a63f8f9c5128067b688778c1051cf1464c3ca9d57b9325025c051c29b774a"
+    },
+    "raw_witnesses_sha256": "5619c3a6005ee64921bba74f7630adec372d54b79990f5885c59851a8fff9daf",
+    "task_spec_sha256": "229b34812b32f0bcf60e21a891a7d25035d8932d8b3ff4fa79d1ed9f769ffd65",
+    "vendor_harness_sha256": {
+      "vendor/counterfactual_harness/LICENSE": "08170992e0525ef66b8f9135cc81427ca0b667ef0ebb0f5ed34f40c31a36baf8",
+      "vendor/counterfactual_harness/__init__.py": "2595cdbd941fa1d191ee408e3d1a85e3c1916f6dc08dd6f894b22b9a0621dbb1",
+      "vendor/counterfactual_harness/__main__.py": "02b98e10eb345412a62def3e9b692e7f9a5f7079005effec5a3db986ec359e80",
+      "vendor/counterfactual_harness/atif.py": "1ed7386066b97f5e9137e5a5c0bb073a75501dd6a8e3e35ef787303735bf64b0",
+      "vendor/counterfactual_harness/cli.py": "7facbedfaaf050adfc26129c6268b046e8e275eca8d79ec8a1de047b70eaed5d",
+      "vendor/counterfactual_harness/core.py": "4180e2d0267758d22a83051a373b785301ee77bf2fc3257d3facc8a05e45cb8a",
+      "vendor/counterfactual_harness/gates.py": "d80f751180467fa43bb89ee1080bf32c1f3198518365894905f0d67e28bf011d",
+      "vendor/counterfactual_harness/perturb.py": "ea345c7cc5b16719ea3a7470338837628a5e7f47f495127bb8523c63ec1d3604",
+      "vendor/counterfactual_harness/prereq_dag.py": "af7e21443e2cc61d67271412d86a58e415d3f4695e84e37a929a6b27444b5bcd",
+      "vendor/counterfactual_harness/py.typed": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "vendor/counterfactual_harness/sandbox.py": "20872ac1261791eaa412466b9e80b46da4608bf46b1d1c4f946d568a43f1fbfb",
+      "vendor/counterfactual_harness/selftest.py": "b8ed24f13f413e733971c776adba28dffe84902250488cf65973af8bf7f5b18a"
+    },
+    "verdict_final_score": "1.000000000000"
+  },
+  "dependency_sha256": "3579ef316144f711d27e1f280be78adbbe6fa59c3108a67ff3f967ede11c5441",
+  "public_claims": [
+    {
+      "claim_id": "W1-E2-BARRIER-FUSION-SEPARATION",
+      "statement": "Under ordered scalar MACs, cold SRAM M_1=3+b (K=b+1 weights), activation-only SLC p>=3dS (weights forbidden), and arbitrary recomputation, Q*=2dS+H*. At b=0, bypass costs 2dS+Td^2 vs 2dS+Ld^2 with weight caching when p>=Ld^2+3dS. At K=2, layer barriers force H_barrier=Td^2-m(L,R) (first/last-column collision, saving 2/(2L-1) per layer) whereas cross-layer fusion achieves H_fused=Td^2-ceil((T-L)/(L-1)) for (d,L)!=(2,2) (saving 1/(L-1) per layer, linear-in-R separation).",
+      "tier": "N2_CANDIDATE"
+    },
+    {
+      "claim_id": "W1-E2-PERIODIC-PROFILES",
+      "statement": "At d=L=2 and K=2, exact 34-state translation v_9=v_2+22 proves Q*=4S+6R+2+floor((2R-2)/7) for all R>=1. Across K=1..8, exact periods are non-monotonic (1,7,5,4,6,7,3,1). For every fixed (d,L,K), trimming at min+d(d-1)+K proves eventual affine periodicity without irreducibility.",
+      "tier": "N2_CANDIDATE"
+    },
+    {
+      "claim_id": "W1-E1-THREE-TIER-SPILL-TRANSITION",
+      "statement": "For c=1, k>=1, N=k+p, free exchange, and weight-bypassing SLC, B>=max(0, S(T-1)-N(Lr-1)-delta, (L-1)(SR-Nr)-delta). For S=GN (k>=1), equality holds for all H>=T, and for G>=2, R>=2 a strict 3-regime hybrid window N(L-1)/L < w/(2a) < N separates streaming, hybrid, and pinned optima. For non-divisible (3,3,3,1,1,1) at w/a=3/4, a 4th partial-pass regime (14,1) uniquely wins over the 5-point frontier at 50 < 52 < 54 < 89 < 91.",
+      "tier": "N2_CANDIDATE"
+    },
+    {
+      "claim_id": "W1-E3-PREFIX-FORK-COROLLARY",
+      "statement": "Under disjoint unique-weight prefix P and B0 shared suffix branches (distinct from staged Spec8), H*=min_{ceil(B0/N)<=q<=B0} (Tq + P max(1, B0-q(N-1))).",
+      "tier": "N1_COROLLARY"
+    },
+    {
+      "claim_id": "W1-N0-ATTRIBUTIONS",
+      "statement": "Iori et al. (DAM 2024), Tang & Denardo (1988), Crama et al. (1994), Calmels (2018), Locatelli-Cote-Coelho (2609.03219), Hong & Kung (1981), Savage (1995), Elango et al. (POPL 2015), Bilardi & De Stefani (2210.01897), Papp-A. Sobczyk-A.-J. N. Yzelman (SPAA 2025), Blelloch et al. (ESA 2016 1511.01038, ESA 2018 1806.10370), Charron-Bost-Fuegger-Nowak (1209.3342), FlexGen (2303.06865 App. A.2 subordinating raw Opus Thm 1), and Maclaurin et al. (ICML 2015 killing Angle A) are explicitly attributed as N0 prior art.",
+      "tier": "N0_ATTRIBUTION"
+    }
+  ],
+  "schema": "aletheia.claims_lock.v1",
+  "study": "w1_asymmetric_weight_bypass_pebbling_and_barrier_obstructions"
+}

@@ -1,0 +1,10 @@
+name = "weight_bypass_pebbling"
+version = "0.1.0"
+defaultTargets = ["WeightBypassPebbling"]
+
+[leanOptions]
+autoImplicit = false
+warningAsError = true
+
+[[lean_lib]]
+name = "WeightBypassPebbling"
