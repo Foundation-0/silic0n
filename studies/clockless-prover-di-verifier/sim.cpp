@@ -371,7 +371,7 @@ void clocked(ll period) {
         want = (want + bt.gold[i]) & 0xFFFFF; wrong += rd(Y) != want;
     }
     counting = false;
-    cout << (pops > cap_) << " " << wrong << " -1 -1 0 0 0 " << viol << " " << bt.n * (bt.T + 2) * period << " 0 0 0 0 " << pops << " 0\n";
+    cout << (pops > cap_) << " " << wrong << " -1 -1 0 0 0 " << viol << " " << (ll)bt.n * (bt.T + 2) * period << " 0 0 0 0 " << pops << " 0\n";
 }
 
 // One-of-four reference. Drive each token only from done and the observed
