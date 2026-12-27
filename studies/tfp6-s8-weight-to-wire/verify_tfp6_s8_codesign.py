@@ -183,19 +183,45 @@ def optimize_embedding(
     words: Sequence[int], hist64: Sequence[int], width: int, lam_opt: int = 4, *, boundary: bool = False,
 ) -> Tuple[List[int], List[int], int]:
     """Same greedy start and bounded pair-swap search for either bus width."""
+    if type(width) is not int:
+        raise TypeError(f"width must be an int, got {type(width).__name__}")
+    if width < 1 or width > 64:
+        raise ValueError(f"width {width} out of range [1, 64]")
+    if type(lam_opt) is not int:
+        raise TypeError(f"lam_opt must be an int (bool/float/NaN/inf rejected), got {type(lam_opt).__name__}")
+    if lam_opt < 0:
+        raise ValueError(f"lam_opt must be >= 0, got {lam_opt}")
+    if type(boundary) is not bool:
+        raise TypeError(f"boundary must be a bool, got {type(boundary).__name__}")
+    if isinstance(hist64, dict):
+        raise TypeError("hist64 must be a sequence of 64 ints, not a dict")
     size = len(words)
-    require(size in (64, 68) and len(set(words)) == size and len(hist64) == 64, "codebook size")
-    # Validate every code word fits the bus width and every histogram count is
-    # a non-negative integer with a positive total.
+    if size not in (64, 68):
+        raise ValueError(f"codebook size must be 64 or 68, got {size}")
+    if len(set(words)) != size:
+        raise ValueError("duplicate code words")
+    if len(hist64) != 64:
+        raise ValueError(f"hist64 must have exactly 64 entries, got {len(hist64)}")
     word_limit = 1 << width
     for w in words:
-        require(type(w) is int and 0 <= w < word_limit, f"code word {w} out of range for width {width}")
-    if size == 68:
+        if type(w) is not int:
+            raise TypeError(f"code word {w!r} is not an int")
+        if not (0 <= w < word_limit):
+            raise ValueError(f"code word {w} out of range for width {width}")
+    if width == 8:
         valid_s8 = set(build_s8_codebook())
         for w in words:
-            require(w in valid_s8, f"illegal S8 codeword 0x{w:02x}")
-    require(all(type(h) is int and h >= 0 for h in hist64), "negative or non-int histogram count")
-    require(sum(hist64) > 0, "all-zero histogram")
+            if w not in valid_s8:
+                raise ValueError(f"illegal S8 codeword 0x{w:02x} at width 8")
+    if size == 68 and width != 8:
+        raise ValueError(f"S8 codebook (68 words) requires width 8, got {width}")
+    for h in hist64:
+        if type(h) is not int:
+            raise TypeError(f"histogram count {h!r} is not an int (bool/float/NaN/inf rejected)")
+        if h < 0:
+            raise ValueError(f"negative histogram count {h}")
+    if sum(hist64) == 0:
+        raise ValueError("all-zero histogram")
     e_mat = [[0] * size for _ in range(size)]
     for a, u in enumerate(words):
         for b, v in enumerate(words):
@@ -276,7 +302,8 @@ def optimize_embedding(
 
 def optimize_s8_embedding(s8, hist64, lam_opt=4):
     """Original entry point for the isolated eight-wire fit."""
-    require(len(s8) == 68, "expected the S8 codebook")
+    if len(s8) != 68:
+        raise ValueError(f"expected the S8 codebook (68 words), got {len(s8)}")
     return optimize_embedding(s8, hist64, 8, lam_opt)
 
 
@@ -462,38 +489,75 @@ def verify_part_a1_weight_to_wire() -> Dict[str, Any]:
         else:
             raise RuntimeError(f"fp8_e4m3_for_odd64 accepted {bad_val!r}")
 
-    # 3. optimize_embedding rejects illegal S8 codewords (e.g. 0x05), out-of-range
-    #    words, negative histogram counts, and all-zero histograms.
+    # 3. optimize_embedding input validation: explicit TypeError/ValueError guards.
+    #    All 13 malformed cases from the ARM64 peer review plus the 68-word
+    #    negative control must raise cleanly (zero bare asserts).
     good_hist = list(DORY_L3_DOWN_HIST64)
-    bad_s8_with_0x05 = list(s8)
-    bad_s8_with_0x05[0] = 0x05  # 0x05 has '11' in spatial XOR, not a legal S8 word
-    try:
-        optimize_embedding(bad_s8_with_0x05, good_hist, 8)
-    except RuntimeError:
-        pass
-    else:
-        raise RuntimeError("optimize_embedding accepted illegal S8 codeword 0x05")
-    try:
-        optimize_embedding(list(range(64)) + [256], good_hist, 8)
-    except RuntimeError:
-        pass
-    else:
-        raise RuntimeError("optimize_embedding accepted width-8 code 256")
+    good_s8 = list(s8)
+
+    def expect_raise(fn, exc_types, label):
+        try:
+            fn()
+        except exc_types:
+            return
+        raise RuntimeError(f"optimize_embedding accepted {label}")
+
+    # --- lam_opt validation (6 cases) ---
+    expect_raise(lambda: optimize_embedding(good_s8, good_hist, 8, float("nan")),
+                 (TypeError, ValueError), "lam_opt=NaN")
+    expect_raise(lambda: optimize_embedding(good_s8, good_hist, 8, float("inf")),
+                 (TypeError, ValueError), "lam_opt=+inf")
+    expect_raise(lambda: optimize_embedding(good_s8, good_hist, 8, float("-inf")),
+                 (TypeError, ValueError), "lam_opt=-inf")
+    expect_raise(lambda: optimize_embedding(good_s8, good_hist, 8, -1),
+                 (TypeError, ValueError), "lam_opt=-1 (negative)")
+    expect_raise(lambda: optimize_embedding(good_s8, good_hist, 8, 4.0),
+                 (TypeError, ValueError), "lam_opt=4.0 (float)")
+    expect_raise(lambda: optimize_embedding(good_s8, good_hist, 8, True),
+                 (TypeError, ValueError), "lam_opt=True (bool)")
+
+    # --- word count / width / S8 membership (3 cases) ---
+    bad_64_with_0x05 = list(good_s8[:64])
+    bad_64_with_0x05[0] = 0x05  # 0x05 is not a legal S8 word
+    expect_raise(lambda: optimize_embedding(bad_64_with_0x05, good_hist, 8),
+                 (TypeError, ValueError), "64 words at width 8 incl. 0x05 (non-S8)")
+    expect_raise(lambda: optimize_embedding(good_s8, good_hist, 9),
+                 (TypeError, ValueError), "68 S8 words at width 9")
+    expect_raise(lambda: optimize_embedding(good_s8, good_hist, 64),
+                 (TypeError, ValueError), "68 S8 words at width 64")
+
+    # --- histogram validation (3 cases) ---
+    expect_raise(lambda: optimize_embedding(good_s8, {i: good_hist[i] for i in range(64)}, 8),
+                 (TypeError, ValueError), "dict histogram")
+    nan_hist = list(good_hist)
+    nan_hist[0] = float("nan")
+    expect_raise(lambda: optimize_embedding(good_s8, nan_hist, 8),
+                 (TypeError, ValueError), "histogram with NaN")
+    bool_hist = list(good_hist)
+    bool_hist[0] = True
+    expect_raise(lambda: optimize_embedding(good_s8, bool_hist, 8),
+                 (TypeError, ValueError), "histogram with bool")
+
+    # --- boundary validation (1 case) ---
+    expect_raise(lambda: optimize_embedding(good_s8, good_hist, 8, boundary="no"),
+                 (TypeError, ValueError), 'boundary="no"')
+
+    # --- pre-existing negative controls (updated to TypeError/ValueError) ---
+    bad_s8_with_0x05 = list(good_s8)
+    bad_s8_with_0x05[0] = 0x05
+    expect_raise(lambda: optimize_embedding(bad_s8_with_0x05, good_hist, 8),
+                 (TypeError, ValueError), "illegal S8 codeword 0x05 in 68-word codebook")
+    # Negative control: 68 words with one out-of-range (was 65 words, now 68).
+    bad_68_oob = list(range(67)) + [256]
+    expect_raise(lambda: optimize_embedding(bad_68_oob, good_hist, 8),
+                 (TypeError, ValueError), "68 words with out-of-range 256 at width 8")
     neg_hist = list(good_hist)
     neg_hist[0] = -1
-    try:
-        optimize_embedding(s8, neg_hist, 8)
-    except RuntimeError:
-        pass
-    else:
-        raise RuntimeError("optimize_embedding accepted negative histogram count")
+    expect_raise(lambda: optimize_embedding(good_s8, neg_hist, 8),
+                 (TypeError, ValueError), "negative histogram count")
     zero_hist = [0] * 64
-    try:
-        optimize_embedding(s8, zero_hist, 8)
-    except RuntimeError:
-        pass
-    else:
-        raise RuntimeError("optimize_embedding accepted all-zero histogram")
+    expect_raise(lambda: optimize_embedding(good_s8, zero_hist, 8),
+                 (TypeError, ValueError), "all-zero histogram")
 
     # Precompute 68x68 S_8 self & coupling matrices and verify max Miller coefficient == 2 everywhere!
     es68 = [[0] * 68 for _ in range(68)]

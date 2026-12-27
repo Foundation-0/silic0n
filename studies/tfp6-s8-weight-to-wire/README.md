@@ -53,4 +53,4 @@ At s = 64, base 0 is one-way and base 64 is two-way. A 4 KiB aligned base or app
 
 ## CPU replay
 
-Run `./check.sh` here with standard Python 3. It compares stdout under `-I -B`, `-I -O -B` and `-I -B -W error`, then checks `SHA256SUMS`. Part B includes the companion rational profile checks with a single rounding allowance.
+Run `./check.sh` here with Python 3.10+ (for `int.bit_count`). It compares stdout under `-I -B`, `-I -O -B` and `-I -B -W error`, then checks `SHA256SUMS`. Part B includes the companion rational profile checks with a single rounding allowance.
