@@ -1,0 +1,105 @@
+AsyncCore-DI formal verification (Yosys 0.72)
+gate library: abc -g AND,OR,XOR,NAND,NOR,XNOR,MUX (plus inverter); C-elements are cells mapped to the same library
+
+[1] synthesis census (cells with C-elements kept | gates with C-elements expanded)
+  di_cca8: cells=541 depth=26
+  di_cca8          C-elements  232  simple gates  309  flip-flops  0 | flat gates  1237  BUF=176 NAND=716 NOR=31 NOT=1 OR=313
+  [PASS] di_cca8 has no flip-flop, latch or clock port
+  di_cca16: cells=1125 depth=47
+  di_cca16         C-elements  484  simple gates  641  flip-flops  0 | flat gates  2577  BUF=368 NAND=1492 NOR=63 NOT=1 OR=653
+  [PASS] di_cca16 has no flip-flop, latch or clock port
+  di_cca32: cells=2293 depth=88
+  di_cca32         C-elements  988  simple gates 1305  flip-flops  0 | flat gates  5257  BUF=752 NAND=3044 NOR=127 NOT=1 OR=1333
+  [PASS] di_cca32 has no flip-flop, latch or clock port
+  di_cca64: cells=4629 depth=169
+  di_cca64         C-elements 1996  simple gates 2633  flip-flops  0 | flat gates 10617  BUF=1520 NAND=6148 NOR=255 NOT=1 OR=2693
+  [PASS] di_cca64 has no flip-flop, latch or clock port
+  di_mac8: cells=5100 depth=94
+  di_mac8          C-elements 2275  simple gates 2825  flip-flops  0 | flat gates 11925  AND=31 BUF=1712 NAND=6968 NOR=210 NOT=34 OR=2970
+  [PASS] di_mac8 has no flip-flop, latch or clock port
+  di_mac8_stage: cells=1892 depth=None
+  di_mac8_stage    C-elements 1031  simple gates  861  flip-flops  0 | flat gates  5115  AND=375 NAND=2877 NOR=250 NOT=12 OR=1601
+  [PASS] di_mac8_stage has no flip-flop, latch or clock port
+  sync_mac8: cells=438 depth=33
+  sync_mac8        C-elements    0  simple gates  406  flip-flops 32 | flat gates   406  AND=86 DFF_PN0=32 MUX=1 NAND=164 OR=18 XNOR=25 XOR=112
+  sync_mac8_zskip: cells=455 depth=33
+  sync_mac8_zskip  C-elements    0  simple gates  422  flip-flops 33 | flat gates   422  AND=102 DFFE_PN0P=32 DFF_PN0=1 NAND=135 NOR=11 NOT=1 OR=33 XNOR=49 XOR=91
+
+[2] C-element cells: synthesized gates equal the majority next-state function
+  [PASS] cell c2: SAT, next state for all inputs and states
+  [PASS] cell c2r: SAT, next state for all inputs and states
+  [PASS] cell c2s: SAT, next state for all inputs and states
+
+[3] clockless cores: SAT proofs on the gate netlist, all operands, all gate interleavings
+  di_cca8: 541 gates, 32 input rails
+  [PASS] structure: every gate monotone from NULL, lemma order acyclic
+  [PASS] function: settled outputs == word-level reference on 2^16 operand pairs (1 SAT proof)
+  [PASS] set.step: SET invariant inductive, no hazard: excited gates persist, only rise (12 SAT proofs)
+  [PASS] set.bound: no gate ever leaves the settled codeword (1 SAT proof)
+  [PASS] reset.base: settled DATA state satisfies the RESET invariant (12 SAT proofs)
+  [PASS] reset.step: RESET invariant inductive, no hazard: excited gates persist, only fall (12 SAT proofs)
+  [PASS] indication.codeword: every internal digit and carry is a valid 1-of-n codeword (11 SAT proofs)
+  [PASS] indication.acknowledge: each routed transition acknowledged up to done (24 SAT proofs)
+  [PASS] set.indication: direct: done=1 implies all inputs arrived, every gate settled (1 SAT proof)
+  [PASS] reset.indication: direct: done=0 implies all inputs and every gate NULL (1 SAT proof)
+  [PASS] non-vacuity: all 59 local hypotheses are satisfiable
+  di_cca16: 1125 gates, 64 input rails
+  [PASS] structure: every gate monotone from NULL, lemma order acyclic
+  [PASS] function: settled outputs == word-level reference on 2^32 operand pairs (1 SAT proof)
+  [PASS] set.step: SET invariant inductive, no hazard: excited gates persist, only rise (24 SAT proofs)
+  [PASS] set.bound: no gate ever leaves the settled codeword (1 SAT proof)
+  [PASS] reset.base: settled DATA state satisfies the RESET invariant (24 SAT proofs)
+  [PASS] reset.step: RESET invariant inductive, no hazard: excited gates persist, only fall (24 SAT proofs)
+  [PASS] indication.codeword: every internal digit and carry is a valid 1-of-n codeword (23 SAT proofs)
+  [PASS] indication.acknowledge: each routed transition acknowledged up to done (50 SAT proofs)
+  [PASS] set.indication: direct: done=1 implies all inputs arrived, every gate settled (1 SAT proof)
+  [PASS] reset.indication: direct: done=0 implies all inputs and every gate NULL (1 SAT proof)
+  [PASS] non-vacuity: all 121 local hypotheses are satisfiable
+  di_mac8: 5100 gates, 64 input rails
+  [PASS] structure: every gate monotone from NULL, lemma order acyclic
+  [PASS] function: settled outputs == word-level reference on 2^16 operand pairs x 2^16 accumulators, wrap-around included (256 SAT proofs)
+  [PASS] set.step: SET invariant inductive, no hazard: excited gates persist, only rise (107 SAT proofs)
+  [PASS] set.bound: no gate ever leaves the settled codeword (1 SAT proof)
+  [PASS] reset.base: settled DATA state satisfies the RESET invariant (107 SAT proofs)
+  [PASS] reset.step: RESET invariant inductive, no hazard: excited gates persist, only fall (107 SAT proofs)
+  [PASS] indication.codeword: every internal digit and carry is a valid 1-of-n codeword (142 SAT proofs)
+  [PASS] indication.acknowledge: each routed transition acknowledged up to done (216 SAT proofs)
+  [PASS] non-vacuity: all 572 local hypotheses are satisfiable
+
+[4] synchronous baselines: next accumulator state == acc + a*b
+  [PASS] sync_mac8: 256 SAT proofs covering 2^16 pairs x 2^16 accumulators
+  [PASS] sync_mac8_zskip: 256 SAT proofs covering 2^16 pairs x 2^16 accumulators
+
+[5] broken hardware mutants (RTL edits, same synthesis flow): refuted obligations
+  [PASS] refuted cca_missing_c_element: one sum rail of digit 1 uses AND instead of a C-element -> indication.acknowledge, reset.indication
+  [PASS] refuted cca_done_omits_msb: completion tree does not watch the most significant digit -> indication.acknowledge, reset.indication, set.indication
+  [PASS] refuted cca_done_restructured: validity boundary removed, so logic optimization bypasses the output rails -> indication.acknowledge, reset.indication, set.indication
+  [PASS] refuted cca_null_gate_removed: completion joins with AND, so done falls at the first NULL digit -> indication.acknowledge, reset.indication
+  [PASS] refuted cca_done_first_wins: completion root is OR, so done rises before all digits are valid -> indication.acknowledge, set.indication
+  [PASS] refuted cca_speculative_carry: propagating digit asserts carry-one without waiting for carry-in -> function, indication.codeword, set.indication
+  [PASS] refuted cca_wrong_generate: x+y==6 kills the carry instead of generating it (valid code, wrong sum) -> function
+  [PASS] refuted cca_lost_kill: x+y==2 never resolves the carry (deadlock) -> function, indication.codeword, reset.indication
+  [PASS] refuted mac_done_omits_msb: output completion skips the most significant digit -> indication.acknowledge
+  [PASS] refuted mac_multiples_unacknowledged: 2a and 3a digits are not covered by completion -> indication.acknowledge
+  [PASS] refuted mac_missing_c_element: one accumulator gating rail uses AND instead of a C-element -> indication.acknowledge
+  [PASS] refuted mac_early_nonzero: nonzero flag rises on the first nonzero digit without indication -> indication.acknowledge, indication.codeword
+  [PASS] refuted mac_triple_carry_wrong: 3a chain sends carry 2 instead of 1 for digit 2 with carry-in 0 -> function
+  [PASS] refuted mac_saved_carry_dropped: row 3 ignores the saved carry entering digit 5 -> function
+  [PASS] refuted mac_zero_detect_hole: operand digit value 2 is not recognized as nonzero (deadlock) -> function, indication.acknowledge, indication.codeword
+  [PASS] refuted cca_stuck_valid: carry-one stuck high -> function, indication.acknowledge, indication.codeword, reset.indication
+  [PASS] refuted cca_swap_rails: output carry polarity reversed -> function
+  [PASS] refuted mac_wrong_product: partial product uses the wrong low bit -> function
+  named mutants refuted by SAT: 18 / 18
+
+[6] systematic sweep: specified substitutions in the local di_cca8 netlist
+  NAND  -> NOR   refuted  20 /  20
+  NOR   -> NAND  refuted  31 /  31
+  NOT   -> BUF   refuted   1 /   1
+  OR    -> AND   refuted  45 /  45
+  c2    -> AND   refuted  92 /  92
+  c2    -> OR    refuted  92 /  92
+  [PASS] every single-cell fault refuted: 281 / 281
+satisfiable hypothesis witnesses: 752
+
+summary: 1675 design proofs, named mutants 18/18, sweep 281/281, failures 0
+VERDICT: ALL CHECKS PASS
