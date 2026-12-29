@@ -1,0 +1,11 @@
+name = "interconnect_double_phase"
+version = "0.1.0"
+leanOptions = { autoImplicit = false }
+defaultTargets = ["InterconnectDoublePhase", "check_s2_certs"]
+
+[[lean_lib]]
+name = "InterconnectDoublePhase"
+
+[[lean_exe]]
+name = "check_s2_certs"
+root = "InterconnectDoublePhase.CertRunner"

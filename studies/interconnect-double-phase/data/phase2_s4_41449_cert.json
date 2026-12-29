@@ -1,0 +1,20 @@
+{
+  "schema": "s2.phase2_upper_cert_csv.v1",
+  "tier": "S_le_4",
+  "n": 33,
+  "s": 16,
+  "M": 256,
+  "max_k": 4,
+  "num_states": 41449,
+  "B": 65536,
+  "w_num": 1,
+  "w_den": 50,
+  "min_q0_deg": 466,
+  "max_u_inf": 61227557,
+  "min_u_inf": 61188203,
+  "max_u_w": 209839099,
+  "min_u_w": 207867839,
+  "Vi_span": 226576,
+  "Vw_span": 1190300,
+  "potentials_csv": "phase2_s4_41449_potentials.csv"
+}

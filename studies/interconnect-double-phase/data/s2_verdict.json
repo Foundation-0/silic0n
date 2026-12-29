@@ -1,0 +1,62 @@
+{
+  "schema": "counterfactual_harness.verdict.v1",
+  "eps": "1/20",
+  "slices": [
+    {
+      "id": "phase1_k5_lam8_margin",
+      "raw": "36332557/1048576",
+      "nop_floor": "34",
+      "physical_ceiling": "35"
+    },
+    {
+      "id": "phase2_s4_vs_universal_di",
+      "raw": "1555931/16777216",
+      "nop_floor": "0",
+      "physical_ceiling": "1/10"
+    },
+    {
+      "id": "stateful_di_vs_static_503",
+      "raw": "323757/8388608",
+      "nop_floor": "0",
+      "physical_ceiling": "1/20"
+    },
+    {
+      "id": "universal_antichain_exact",
+      "raw": "1",
+      "nop_floor": "0",
+      "physical_ceiling": "1"
+    }
+  ],
+  "gates": {
+    "decoy_collapse": {
+      "real_score": "1/1",
+      "decoy_score": "0/1",
+      "max_decoy_ratio": "1/10",
+      "chance": "0"
+    },
+    "equivariance": {
+      "base_score": "1",
+      "perturbed_scores": {
+        "wire_reverse": "1/1",
+        "bus_complement": "1/1",
+        "msg_relabel": "1/1",
+        "energy_scale": "1/1"
+      },
+      "max_drop": "0",
+      "required": [
+        "wire_reverse",
+        "bus_complement",
+        "msg_relabel",
+        "energy_scale"
+      ]
+    },
+    "positive_control": {
+      "control_score": "1/1",
+      "min_control": "9/10"
+    },
+    "frame_parity": {
+      "expected_count": 65213,
+      "actual_count": 65213
+    }
+  }
+}

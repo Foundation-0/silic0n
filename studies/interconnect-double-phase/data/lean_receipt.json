@@ -1,0 +1,177 @@
+{
+  "ant_router_route": "ROUTE_GREEN",
+  "ant_router_task_sha256": "6261b0dd78b963804a2960781690fa37c5f2fad791819219062bbf834ed93938",
+  "audited_theorem_count": 41,
+  "author_model": "claude-opus-5-6",
+  "cert_runner_exit": 0,
+  "cert_runner_stdout_sha256": "4f674169bf22170fa9d13b37f384acf908ffc724cab65eb06da1705abae60305",
+  "check_axioms_stdout_sha256": "251164be656df77bc93279f1329f3ae1cdf42eec15d73773f5b00516682c3527",
+  "float_count": 0,
+  "lake_build_exit": 0,
+  "lean_module_count": 18,
+  "lean_toolchain": "leanprover/lean4:v4.36.0",
+  "leanchecker_fresh_exit": 0,
+  "leanchecker_target": "InterconnectDoublePhase.Check",
+  "native_decide_count": 0,
+  "schema": "s2.lean_receipt.v1",
+  "sorry_count": 0,
+  "theorem_axioms": {
+    "InterconnectDoublePhase.antichain_at_most_n_one_run": [
+      "propext",
+      "Quot.sound"
+    ],
+    "InterconnectDoublePhase.bellman_lower_telescopes": [
+      "propext",
+      "Quot.sound"
+    ],
+    "InterconnectDoublePhase.bellman_lower_telescopes_history": [
+      "propext",
+      "Quot.sound"
+    ],
+    "InterconnectDoublePhase.bellman_upper_telescopes": [
+      "propext",
+      "Quot.sound"
+    ],
+    "InterconnectDoublePhase.bellman_upper_weighted": [
+      "propext",
+      "Quot.sound"
+    ],
+    "InterconnectDoublePhase.chooseF_eq_choose": [
+      "propext",
+      "Quot.sound"
+    ],
+    "InterconnectDoublePhase.crossover_exists": [
+      "propext",
+      "Quot.sound"
+    ],
+    "InterconnectDoublePhase.diNext_step": [
+      "propext",
+      "Quot.sound"
+    ],
+    "InterconnectDoublePhase.di_total_le": [
+      "propext",
+      "Quot.sound"
+    ],
+    "InterconnectDoublePhase.di_weight_exact": [
+      "propext",
+      "Quot.sound"
+    ],
+    "InterconnectDoublePhase.distinct_masks_distinct_walls": [
+      "propext",
+      "Quot.sound"
+    ],
+    "InterconnectDoublePhase.double_phase_crossover_exact": [
+      "propext",
+      "Quot.sound"
+    ],
+    "InterconnectDoublePhase.double_phase_crossover_weighted": [
+      "propext",
+      "Quot.sound"
+    ],
+    "InterconnectDoublePhase.energy_ab_runs": [
+      "propext",
+      "Quot.sound"
+    ],
+    "InterconnectDoublePhase.energy_runs_opposite_exact": [
+      "propext",
+      "Quot.sound"
+    ],
+    "InterconnectDoublePhase.extDP_faithful": [
+      "propext",
+      "Quot.sound"
+    ],
+    "InterconnectDoublePhase.ext_dp_eq_binomial_upto_32": [
+      "propext",
+      "Quot.sound"
+    ],
+    "InterconnectDoublePhase.interval_antichain_left_injective": [
+      "propext",
+      "Quot.sound"
+    ],
+    "InterconnectDoublePhase.miller_delay_factor_le": [
+      "propext",
+      "Quot.sound"
+    ],
+    "InterconnectDoublePhase.miller_delay_le_two_of_q_zero": [
+      "propext",
+      "Quot.sound"
+    ],
+    "InterconnectDoublePhase.noAdj_iff_q_zero": [
+      "propext",
+      "Quot.sound"
+    ],
+    "InterconnectDoublePhase.one_run_is_interval": [
+      "propext",
+      "Quot.sound"
+    ],
+    "InterconnectDoublePhase.pairTab_words": [],
+    "InterconnectDoublePhase.phase1_certified_lower_bound": [
+      "propext",
+      "Quot.sound"
+    ],
+    "InterconnectDoublePhase.phase2_certified_crossover": [
+      "propext",
+      "Quot.sound"
+    ],
+    "InterconnectDoublePhase.phase2_certified_upper_bound": [
+      "propext",
+      "Quot.sound"
+    ],
+    "InterconnectDoublePhase.relative_window_transition": [],
+    "InterconnectDoublePhase.stateful_code_facts": [
+      "propext",
+      "Quot.sound"
+    ],
+    "InterconnectDoublePhase.stateful_di_10state_beats_503": [
+      "propext",
+      "Quot.sound"
+    ],
+    "InterconnectDoublePhase.static_di_q0_energy_floor": [
+      "propext",
+      "Quot.sound"
+    ],
+    "InterconnectDoublePhase.static_di_q0_lower": [
+      "propext",
+      "Quot.sound"
+    ],
+    "InterconnectDoublePhase.static_di_q0_optimum_503": [
+      "propext",
+      "Quot.sound"
+    ],
+    "InterconnectDoublePhase.ten_state_bellman": [
+      "propext"
+    ],
+    "InterconnectDoublePhase.threshold_dual_le_subset_sum": [
+      "propext",
+      "Quot.sound"
+    ],
+    "InterconnectDoublePhase.threshold_dual_le_subset_sum_hist": [
+      "propext",
+      "Quot.sound"
+    ],
+    "InterconnectDoublePhase.unique_mask_of_walls_and_strobe": [
+      "propext",
+      "Quot.sound"
+    ],
+    "InterconnectDoublePhase.universal_di_energy_floor": [
+      "propext",
+      "Quot.sound"
+    ],
+    "InterconnectDoublePhase.universal_di_energy_floor_33_256": [
+      "propext",
+      "Quot.sound"
+    ],
+    "InterconnectDoublePhase.universal_di_energy_floor_ab": [
+      "propext",
+      "Quot.sound"
+    ],
+    "InterconnectDoublePhase.verifyPhase1Window_sound": [
+      "propext",
+      "Quot.sound"
+    ],
+    "InterconnectDoublePhase.verifyPhase2Policy_sound": [
+      "propext",
+      "Quot.sound"
+    ]
+  }
+}

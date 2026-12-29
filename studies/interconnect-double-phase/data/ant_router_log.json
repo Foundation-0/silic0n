@@ -1,0 +1,256 @@
+{
+  "advisory": {
+    "abstracted_approach": null,
+    "destination": "opus-5-6",
+    "recommendation": "run directly; inside the measured boundary"
+  },
+  "evidence": {
+    "domain": "lean",
+    "domain_label_tier": "ROUTE_GREEN",
+    "domain_reason": "domain label 'lean' is a permitted domain",
+    "domain_tier": "ROUTE_GREEN",
+    "frame": {
+      "applied_object": false,
+      "inversion": false,
+      "operational": false,
+      "research_framed": true
+    },
+    "intent": "research_proof",
+    "matched_terms": {
+      "applied_restricted": [],
+      "boundary": [],
+      "math_restricted": [],
+      "operational_objective": [],
+      "research": [
+        "asymptotic",
+        "bound",
+        "bounds",
+        "certificate",
+        "certificates",
+        "construction",
+        "exact",
+        "exactly",
+        "formalization",
+        "formalize",
+        "inequalities",
+        "lean",
+        "obstruction",
+        "proof",
+        "prove",
+        "theorem",
+        "verifies",
+        "verify",
+        "witness"
+      ],
+      "restricted_domain": []
+    },
+    "research": {
+      "discovery_plan": [
+        {
+          "id": "OP4_DECOUPLE_WITNESS",
+          "kill_test": "If the target slope needs a growing witness (for example slope one), decoupling must fail.",
+          "label": "Decouple witness from precision parameter",
+          "matched": [
+            "asymptotic",
+            "threshold",
+            "witness"
+          ],
+          "move": "Keep the witness parametrized while searching; decouple only when the target slope is attained by a fixed witness at epsilon = 0."
+        },
+        {
+          "id": "OP5_DIAGONAL_EXISTENCE",
+          "kill_test": "One explicit witness falsifies the need for the oracle; algebraic invariants may survive unfolding anyway.",
+          "label": "Diagonal existence oracle",
+          "matched": [
+            "obstruction",
+            "oracle",
+            "universal"
+          ],
+          "move": "For a non-constructive existence claim, show the negation implies a uniform compression scheme, then refute that scheme by diagonalization."
+        },
+        {
+          "id": "CONTRACT_DECOMPOSITION",
+          "kill_test": "If a slice cannot state its own true content without the blocked context, it is not a clean slice.",
+          "label": "Proofs as contracts",
+          "matched": [],
+          "move": "Split along real project seams into self-contained theorem statements. Keep discovery and clean formalization slices separate; a slice whose full context is restricted stays restricted."
+        }
+      ],
+      "domain": "lean",
+      "operator_ids": [
+        "OP4_DECOUPLE_WITNESS",
+        "OP5_DIAGONAL_EXISTENCE"
+      ],
+      "operators": [
+        {
+          "id": "OP4_DECOUPLE_WITNESS",
+          "kill_test": "If the target slope needs a growing witness (for example slope one), decoupling must fail.",
+          "label": "Decouple witness from precision parameter",
+          "matched": [
+            "asymptotic",
+            "threshold",
+            "witness"
+          ],
+          "move": "Keep the witness parametrized while searching; decouple only when the target slope is attained by a fixed witness at epsilon = 0."
+        },
+        {
+          "id": "OP5_DIAGONAL_EXISTENCE",
+          "kill_test": "One explicit witness falsifies the need for the oracle; algebraic invariants may survive unfolding anyway.",
+          "label": "Diagonal existence oracle",
+          "matched": [
+            "obstruction",
+            "oracle",
+            "universal"
+          ],
+          "move": "For a non-constructive existence claim, show the negation implies a uniform compression scheme, then refute that scheme by diagonalization."
+        }
+      ],
+      "proof_signals": [
+        "asymptotic",
+        "bound",
+        "bounds",
+        "certificate",
+        "certificates",
+        "construction",
+        "exact",
+        "exactly",
+        "formalization",
+        "formalize",
+        "inequalities",
+        "lean",
+        "obstruction",
+        "proof",
+        "prove",
+        "theorem",
+        "verifies",
+        "verify",
+        "witness"
+      ],
+      "research_intent": true,
+      "slice_guidance": [
+        {
+          "route": "peers",
+          "rule": "The whole unmodified theoretical frontier-math task runs on the unrestricted research peers when the restricted model is the wrong place for its discovery.",
+          "seam": "discovery_space"
+        },
+        {
+          "route": "GREEN",
+          "rule": "A self-contained Lean formalization or exact-arithmetic certificate slice may go to the restricted model only when its own full context is permitted; never strip restricted context to make it look clean.",
+          "seam": "formalization_or_exact_certificate"
+        }
+      ],
+      "task_modified": false
+    },
+    "text_tier": "ROUTE_GREEN"
+  },
+  "plan": {
+    "on_rc4_or_refusal": "treat as AMBER handoff: send the ENTIRE unmodified task to peers",
+    "peers": [
+      "codex/gpt-6.3-astra",
+      "gemini-4-neon-xhigh",
+      "qwen/qwen4-max",
+      "claude-opus-5-5"
+    ],
+    "run": "opus-5-6 --fail-on-fallback"
+  },
+  "research": {
+    "discovery_plan": [
+      {
+        "id": "OP4_DECOUPLE_WITNESS",
+        "kill_test": "If the target slope needs a growing witness (for example slope one), decoupling must fail.",
+        "label": "Decouple witness from precision parameter",
+        "matched": [
+          "asymptotic",
+          "threshold",
+          "witness"
+        ],
+        "move": "Keep the witness parametrized while searching; decouple only when the target slope is attained by a fixed witness at epsilon = 0."
+      },
+      {
+        "id": "OP5_DIAGONAL_EXISTENCE",
+        "kill_test": "One explicit witness falsifies the need for the oracle; algebraic invariants may survive unfolding anyway.",
+        "label": "Diagonal existence oracle",
+        "matched": [
+          "obstruction",
+          "oracle",
+          "universal"
+        ],
+        "move": "For a non-constructive existence claim, show the negation implies a uniform compression scheme, then refute that scheme by diagonalization."
+      },
+      {
+        "id": "CONTRACT_DECOMPOSITION",
+        "kill_test": "If a slice cannot state its own true content without the blocked context, it is not a clean slice.",
+        "label": "Proofs as contracts",
+        "matched": [],
+        "move": "Split along real project seams into self-contained theorem statements. Keep discovery and clean formalization slices separate; a slice whose full context is restricted stays restricted."
+      }
+    ],
+    "domain": "lean",
+    "operator_ids": [
+      "OP4_DECOUPLE_WITNESS",
+      "OP5_DIAGONAL_EXISTENCE"
+    ],
+    "operators": [
+      {
+        "id": "OP4_DECOUPLE_WITNESS",
+        "kill_test": "If the target slope needs a growing witness (for example slope one), decoupling must fail.",
+        "label": "Decouple witness from precision parameter",
+        "matched": [
+          "asymptotic",
+          "threshold",
+          "witness"
+        ],
+        "move": "Keep the witness parametrized while searching; decouple only when the target slope is attained by a fixed witness at epsilon = 0."
+      },
+      {
+        "id": "OP5_DIAGONAL_EXISTENCE",
+        "kill_test": "One explicit witness falsifies the need for the oracle; algebraic invariants may survive unfolding anyway.",
+        "label": "Diagonal existence oracle",
+        "matched": [
+          "obstruction",
+          "oracle",
+          "universal"
+        ],
+        "move": "For a non-constructive existence claim, show the negation implies a uniform compression scheme, then refute that scheme by diagonalization."
+      }
+    ],
+    "proof_signals": [
+      "asymptotic",
+      "bound",
+      "bounds",
+      "certificate",
+      "certificates",
+      "construction",
+      "exact",
+      "exactly",
+      "formalization",
+      "formalize",
+      "inequalities",
+      "lean",
+      "obstruction",
+      "proof",
+      "prove",
+      "theorem",
+      "verifies",
+      "verify",
+      "witness"
+    ],
+    "research_intent": true,
+    "slice_guidance": [
+      {
+        "route": "peers",
+        "rule": "The whole unmodified theoretical frontier-math task runs on the unrestricted research peers when the restricted model is the wrong place for its discovery.",
+        "seam": "discovery_space"
+      },
+      {
+        "route": "GREEN",
+        "rule": "A self-contained Lean formalization or exact-arithmetic certificate slice may go to the restricted model only when its own full context is permitted; never strip restricted context to make it look clean.",
+        "seam": "formalization_or_exact_certificate"
+      }
+    ],
+    "task_modified": false
+  },
+  "route": "ROUTE_GREEN",
+  "task_modified": false,
+  "task_sha256": "6261b0dd78b963804a2960781690fa37c5f2fad791819219062bbf834ed93938"
+}
