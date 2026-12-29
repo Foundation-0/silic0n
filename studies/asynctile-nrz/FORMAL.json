@@ -1,0 +1,921 @@
+{
+ "contract": {
+  "asynctile_nrz": [
+   {
+    "constraint": "request after flags (G1)",
+    "early_arcs": 7,
+    "late_arcs": 9,
+    "least_late_arcs": 9,
+    "line": "NZ"
+   },
+   {
+    "constraint": "pulse fully open (G3)",
+    "early_arcs": 3,
+    "late_arcs": 62,
+    "least_late_arcs": 4,
+    "line": "N"
+   },
+   {
+    "constraint": "ack after pulse closes (G4)",
+    "early_arcs": 3,
+    "late_arcs": 55,
+    "least_late_arcs": 4,
+    "line": "H"
+   },
+   {
+    "constraint": "select setup (G1)",
+    "early_arcs": 9,
+    "late_arcs": 11,
+    "least_late_arcs": 11,
+    "line": "NZ"
+   },
+   {
+    "constraint": "lane flags before enable (G1)",
+    "early_arcs": 5,
+    "late_arcs": 13,
+    "least_late_arcs": 7,
+    "line": "NZ"
+   },
+   {
+    "constraint": "hold after live ack (G2)",
+    "early_arcs": 4,
+    "late_arcs": 57,
+    "least_late_arcs": 5,
+    "line": "H"
+   },
+   {
+    "constraint": "select return after zero ack (G2)",
+    "early_arcs": 3,
+    "late_arcs": 4,
+    "least_late_arcs": 4,
+    "line": "HZ"
+   },
+   {
+    "constraint": "feedback quiet before ack",
+    "early_arcs": 45,
+    "late_arcs": 56,
+    "least_late_arcs": 55,
+    "line": "H"
+   },
+   {
+    "constraint": "capture setup (G3)",
+    "early_arcs": 52,
+    "late_arcs": 64,
+    "least_late_arcs": 64,
+    "line": "N"
+   },
+   {
+    "constraint": "accumulator hold",
+    "early_arcs": 2,
+    "late_arcs": 4,
+    "least_late_arcs": 3,
+    "line": null
+   },
+   {
+    "constraint": "accumulator loop setup",
+    "early_arcs": 46,
+    "late_arcs": 131,
+    "least_late_arcs": 57,
+    "line": null
+   }
+  ],
+  "asynctile_nrz_k8": [
+   {
+    "constraint": "request after flags (G1)",
+    "early_arcs": 8,
+    "late_arcs": 11,
+    "least_late_arcs": 10,
+    "line": "NZ"
+   },
+   {
+    "constraint": "pulse fully open (G3)",
+    "early_arcs": 3,
+    "late_arcs": 72,
+    "least_late_arcs": 4,
+    "line": "N"
+   },
+   {
+    "constraint": "ack after pulse closes (G4)",
+    "early_arcs": 3,
+    "late_arcs": 64,
+    "least_late_arcs": 4,
+    "line": "H"
+   },
+   {
+    "constraint": "select setup (G1)",
+    "early_arcs": 10,
+    "late_arcs": 13,
+    "least_late_arcs": 13,
+    "line": "NZ"
+   },
+   {
+    "constraint": "lane flags before enable (G1)",
+    "early_arcs": 5,
+    "late_arcs": 15,
+    "least_late_arcs": 7,
+    "line": "NZ"
+   },
+   {
+    "constraint": "hold after live ack (G2)",
+    "early_arcs": 4,
+    "late_arcs": 66,
+    "least_late_arcs": 5,
+    "line": "H"
+   },
+   {
+    "constraint": "select return after zero ack (G2)",
+    "early_arcs": 3,
+    "late_arcs": 4,
+    "least_late_arcs": 4,
+    "line": "HZ"
+   },
+   {
+    "constraint": "feedback quiet before ack",
+    "early_arcs": 53,
+    "late_arcs": 65,
+    "least_late_arcs": 65,
+    "line": "H"
+   },
+   {
+    "constraint": "capture setup (G3)",
+    "early_arcs": 60,
+    "late_arcs": 74,
+    "least_late_arcs": 74,
+    "line": "N"
+   },
+   {
+    "constraint": "accumulator hold",
+    "early_arcs": 2,
+    "late_arcs": 7,
+    "least_late_arcs": 3,
+    "line": null
+   },
+   {
+    "constraint": "accumulator loop setup",
+    "early_arcs": 54,
+    "late_arcs": 152,
+    "least_late_arcs": 66,
+    "line": null
+   }
+  ],
+  "asynctile_nrz_tag": [
+   {
+    "constraint": "request after flags (G1)",
+    "early_arcs": 1,
+    "late_arcs": 2,
+    "least_late_arcs": 2,
+    "line": "NZ"
+   },
+   {
+    "constraint": "pulse fully open (G3)",
+    "early_arcs": 3,
+    "late_arcs": 62,
+    "least_late_arcs": 4,
+    "line": "N"
+   },
+   {
+    "constraint": "ack after pulse closes (G4)",
+    "early_arcs": 3,
+    "late_arcs": 55,
+    "least_late_arcs": 4,
+    "line": "H"
+   },
+   {
+    "constraint": "select setup (G1)",
+    "early_arcs": 3,
+    "late_arcs": 4,
+    "least_late_arcs": 4,
+    "line": "NZ"
+   },
+   {
+    "constraint": "lane flags before enable (G1)",
+    "early_arcs": 1,
+    "late_arcs": 6,
+    "least_late_arcs": 2,
+    "line": "NZ"
+   },
+   {
+    "constraint": "hold after live ack (G2)",
+    "early_arcs": 4,
+    "late_arcs": 57,
+    "least_late_arcs": 5,
+    "line": "H"
+   },
+   {
+    "constraint": "select return after zero ack (G2)",
+    "early_arcs": 3,
+    "late_arcs": 4,
+    "least_late_arcs": 4,
+    "line": "HZ"
+   },
+   {
+    "constraint": "feedback quiet before ack",
+    "early_arcs": 45,
+    "late_arcs": 56,
+    "least_late_arcs": 55,
+    "line": "H"
+   },
+   {
+    "constraint": "capture setup (G3)",
+    "early_arcs": 52,
+    "late_arcs": 64,
+    "least_late_arcs": 64,
+    "line": "N"
+   },
+   {
+    "constraint": "accumulator hold",
+    "early_arcs": 2,
+    "late_arcs": 4,
+    "least_late_arcs": 3,
+    "line": null
+   },
+   {
+    "constraint": "accumulator loop setup",
+    "early_arcs": 46,
+    "late_arcs": 124,
+    "least_late_arcs": 57,
+    "line": null
+   }
+  ],
+  "asynctile_nrz_tag_k8": [
+   {
+    "constraint": "request after flags (G1)",
+    "early_arcs": 1,
+    "late_arcs": 2,
+    "least_late_arcs": 2,
+    "line": "NZ"
+   },
+   {
+    "constraint": "pulse fully open (G3)",
+    "early_arcs": 3,
+    "late_arcs": 72,
+    "least_late_arcs": 4,
+    "line": "N"
+   },
+   {
+    "constraint": "ack after pulse closes (G4)",
+    "early_arcs": 3,
+    "late_arcs": 64,
+    "least_late_arcs": 4,
+    "line": "H"
+   },
+   {
+    "constraint": "select setup (G1)",
+    "early_arcs": 3,
+    "late_arcs": 4,
+    "least_late_arcs": 4,
+    "line": "NZ"
+   },
+   {
+    "constraint": "lane flags before enable (G1)",
+    "early_arcs": 1,
+    "late_arcs": 6,
+    "least_late_arcs": 2,
+    "line": "NZ"
+   },
+   {
+    "constraint": "hold after live ack (G2)",
+    "early_arcs": 4,
+    "late_arcs": 66,
+    "least_late_arcs": 5,
+    "line": "H"
+   },
+   {
+    "constraint": "select return after zero ack (G2)",
+    "early_arcs": 3,
+    "late_arcs": 4,
+    "least_late_arcs": 4,
+    "line": "HZ"
+   },
+   {
+    "constraint": "feedback quiet before ack",
+    "early_arcs": 53,
+    "late_arcs": 65,
+    "least_late_arcs": 65,
+    "line": "H"
+   },
+   {
+    "constraint": "capture setup (G3)",
+    "early_arcs": 60,
+    "late_arcs": 74,
+    "least_late_arcs": 74,
+    "line": "N"
+   },
+   {
+    "constraint": "accumulator hold",
+    "early_arcs": 2,
+    "late_arcs": 7,
+    "least_late_arcs": 3,
+    "line": null
+   },
+   {
+    "constraint": "accumulator loop setup",
+    "early_arcs": 54,
+    "late_arcs": 143,
+    "least_late_arcs": 66,
+    "line": null
+   }
+  ],
+  "sync_tile_baseline": [
+   {
+    "constraint": "clocked sum setup",
+    "early_arcs": 49,
+    "late_arcs": 81,
+    "least_late_arcs": 60,
+    "line": null
+   },
+   {
+    "constraint": "clocked sum hold",
+    "early_arcs": 2,
+    "late_arcs": 4,
+    "least_late_arcs": 3,
+    "line": null
+   },
+   {
+    "constraint": "external input hold",
+    "early_arcs": 2,
+    "late_arcs": 9,
+    "least_late_arcs": 3,
+    "line": null
+   },
+   {
+    "constraint": "external input setup",
+    "early_arcs": 18,
+    "late_arcs": 81,
+    "least_late_arcs": 22,
+    "line": null
+   }
+  ],
+  "sync_tile_baseline_k8": [
+   {
+    "constraint": "clocked sum setup",
+    "early_arcs": 57,
+    "late_arcs": 81,
+    "least_late_arcs": 70,
+    "line": null
+   },
+   {
+    "constraint": "clocked sum hold",
+    "early_arcs": 2,
+    "late_arcs": 4,
+    "least_late_arcs": 3,
+    "line": null
+   },
+   {
+    "constraint": "external input hold",
+    "early_arcs": 2,
+    "late_arcs": 9,
+    "least_late_arcs": 3,
+    "line": null
+   },
+   {
+    "constraint": "external input setup",
+    "early_arcs": 18,
+    "late_arcs": 81,
+    "least_late_arcs": 22,
+    "line": null
+   }
+  ],
+  "sync_tile_clockgated": [
+   {
+    "constraint": "clocked sum setup",
+    "early_arcs": 52,
+    "late_arcs": 83,
+    "least_late_arcs": 64,
+    "line": null
+   },
+   {
+    "constraint": "clocked sum hold",
+    "early_arcs": 4,
+    "late_arcs": 6,
+    "least_late_arcs": 5,
+    "line": null
+   },
+   {
+    "constraint": "external input hold",
+    "early_arcs": 4,
+    "late_arcs": 9,
+    "least_late_arcs": 5,
+    "line": null
+   },
+   {
+    "constraint": "external input setup",
+    "early_arcs": 18,
+    "late_arcs": 81,
+    "least_late_arcs": 22,
+    "line": null
+   },
+   {
+    "constraint": "leaf ICG hold",
+    "early_arcs": 2,
+    "late_arcs": 3,
+    "least_late_arcs": 3,
+    "line": null
+   },
+   {
+    "constraint": "root ICG hold",
+    "early_arcs": 2,
+    "late_arcs": 4,
+    "least_late_arcs": 3,
+    "line": null
+   },
+   {
+    "constraint": "ICG enable setup",
+    "early_arcs": 5,
+    "late_arcs": 81,
+    "least_late_arcs": 7,
+    "line": null
+   }
+  ],
+  "sync_tile_clockgated_k8": [
+   {
+    "constraint": "clocked sum setup",
+    "early_arcs": 60,
+    "late_arcs": 83,
+    "least_late_arcs": 74,
+    "line": null
+   },
+   {
+    "constraint": "clocked sum hold",
+    "early_arcs": 4,
+    "late_arcs": 6,
+    "least_late_arcs": 5,
+    "line": null
+   },
+   {
+    "constraint": "external input hold",
+    "early_arcs": 4,
+    "late_arcs": 9,
+    "least_late_arcs": 5,
+    "line": null
+   },
+   {
+    "constraint": "external input setup",
+    "early_arcs": 18,
+    "late_arcs": 81,
+    "least_late_arcs": 22,
+    "line": null
+   },
+   {
+    "constraint": "leaf ICG hold",
+    "early_arcs": 2,
+    "late_arcs": 3,
+    "least_late_arcs": 3,
+    "line": null
+   },
+   {
+    "constraint": "root ICG hold",
+    "early_arcs": 2,
+    "late_arcs": 4,
+    "least_late_arcs": 3,
+    "line": null
+   },
+   {
+    "constraint": "ICG enable setup",
+    "early_arcs": 5,
+    "late_arcs": 81,
+    "least_late_arcs": 7,
+    "line": null
+   }
+  ],
+  "sync_tile_clockgated_tag": [
+   {
+    "constraint": "clocked sum setup",
+    "early_arcs": 52,
+    "late_arcs": 83,
+    "least_late_arcs": 64,
+    "line": null
+   },
+   {
+    "constraint": "clocked sum hold",
+    "early_arcs": 4,
+    "late_arcs": 6,
+    "least_late_arcs": 5,
+    "line": null
+   },
+   {
+    "constraint": "external input hold",
+    "early_arcs": 4,
+    "late_arcs": 9,
+    "least_late_arcs": 5,
+    "line": null
+   },
+   {
+    "constraint": "external input setup",
+    "early_arcs": 18,
+    "late_arcs": 81,
+    "least_late_arcs": 22,
+    "line": null
+   },
+   {
+    "constraint": "leaf ICG hold",
+    "early_arcs": 2,
+    "late_arcs": 3,
+    "least_late_arcs": 3,
+    "line": null
+   },
+   {
+    "constraint": "root ICG hold",
+    "early_arcs": 2,
+    "late_arcs": 4,
+    "least_late_arcs": 3,
+    "line": null
+   },
+   {
+    "constraint": "ICG enable setup",
+    "early_arcs": 5,
+    "late_arcs": 81,
+    "least_late_arcs": 7,
+    "line": null
+   }
+  ],
+  "sync_tile_clockgated_tag_k8": [
+   {
+    "constraint": "clocked sum setup",
+    "early_arcs": 60,
+    "late_arcs": 83,
+    "least_late_arcs": 74,
+    "line": null
+   },
+   {
+    "constraint": "clocked sum hold",
+    "early_arcs": 4,
+    "late_arcs": 6,
+    "least_late_arcs": 5,
+    "line": null
+   },
+   {
+    "constraint": "external input hold",
+    "early_arcs": 4,
+    "late_arcs": 9,
+    "least_late_arcs": 5,
+    "line": null
+   },
+   {
+    "constraint": "external input setup",
+    "early_arcs": 18,
+    "late_arcs": 81,
+    "least_late_arcs": 22,
+    "line": null
+   },
+   {
+    "constraint": "leaf ICG hold",
+    "early_arcs": 2,
+    "late_arcs": 3,
+    "least_late_arcs": 3,
+    "line": null
+   },
+   {
+    "constraint": "root ICG hold",
+    "early_arcs": 2,
+    "late_arcs": 4,
+    "least_late_arcs": 3,
+    "line": null
+   },
+   {
+    "constraint": "ICG enable setup",
+    "early_arcs": 5,
+    "late_arcs": 81,
+    "least_late_arcs": 7,
+    "line": null
+   }
+  ]
+ },
+ "critical": {
+  "asynctile_nrz": {
+   "bit": 19,
+   "exact_arrival": 49,
+   "last_unsettled": 48,
+   "sat": 2,
+   "topological": 50,
+   "unsat": 2,
+   "witness": {
+    "acc": 986572,
+    "ar0": 270568474,
+    "ar1": 2735960871,
+    "br0": 805699845,
+    "br1": 3461453543,
+    "v0": 15,
+    "v1": 15
+   }
+  },
+  "asynctile_nrz_k8": {
+   "bit": 19,
+   "exact_arrival": 57,
+   "last_unsettled": 56,
+   "sat": 2,
+   "topological": 58,
+   "unsat": 1,
+   "witness": {
+    "acc": 794736,
+    "ar0": 1155178253867098124,
+    "ar1": 14840391208017519399,
+    "br0": 1153502185796143106,
+    "br1": 16712295196888119959,
+    "v0": 255,
+    "v1": 255
+   }
+  },
+  "asynctile_nrz_tag": {
+   "bit": 19,
+   "exact_arrival": 49,
+   "last_unsettled": 48,
+   "sat": 2,
+   "topological": 50,
+   "unsat": 2,
+   "witness": {
+    "acc": 986572,
+    "ar0": 270568474,
+    "ar1": 2735960871,
+    "br0": 805699845,
+    "br1": 3461453543,
+    "v0": 15,
+    "v1": 15
+   }
+  },
+  "asynctile_nrz_tag_k8": {
+   "bit": 19,
+   "exact_arrival": 57,
+   "last_unsettled": 56,
+   "sat": 2,
+   "topological": 58,
+   "unsat": 1,
+   "witness": {
+    "acc": 794736,
+    "ar0": 1155178253867098124,
+    "ar1": 14840391208017519399,
+    "br0": 1153502185796143106,
+    "br1": 16712295196888119959,
+    "v0": 255,
+    "v1": 255
+   }
+  }
+ },
+ "distinct_multipliers": 1,
+ "names": [
+  "asynctile_nrz sum",
+  "asynctile_nrz sum, idle",
+  "asynctile_nrz sum, partial",
+  "asynctile_nrz zero detect",
+  "asynctile_nrz zero detect, orthogonal",
+  "asynctile_nrz_tag sum",
+  "asynctile_nrz_tag sum, idle",
+  "asynctile_nrz_tag sum, partial",
+  "sync_tile_baseline sum",
+  "sync_tile_baseline sum, idle",
+  "sync_tile_clockgated sum",
+  "sync_tile_clockgated sum, idle",
+  "sync_tile_clockgated sum, partial",
+  "sync_tile_clockgated zero detect",
+  "sync_tile_clockgated zero detect, orthogonal",
+  "sync_tile_clockgated_tag sum",
+  "sync_tile_clockgated_tag sum, idle",
+  "sync_tile_clockgated_tag sum, partial",
+  "asynctile_nrz_k8 sum",
+  "asynctile_nrz_k8 sum, idle",
+  "asynctile_nrz_k8 sum, partial",
+  "asynctile_nrz_k8 zero detect",
+  "asynctile_nrz_k8 zero detect, orthogonal",
+  "asynctile_nrz_tag_k8 sum",
+  "asynctile_nrz_tag_k8 sum, idle",
+  "asynctile_nrz_tag_k8 sum, partial",
+  "sync_tile_baseline_k8 sum",
+  "sync_tile_baseline_k8 sum, idle",
+  "sync_tile_clockgated_k8 sum",
+  "sync_tile_clockgated_k8 sum, idle",
+  "sync_tile_clockgated_k8 sum, partial",
+  "sync_tile_clockgated_k8 zero detect",
+  "sync_tile_clockgated_k8 zero detect, orthogonal",
+  "sync_tile_clockgated_tag_k8 sum",
+  "sync_tile_clockgated_tag_k8 sum, idle",
+  "sync_tile_clockgated_tag_k8 sum, partial",
+  "sync_tile_baseline step",
+  "sync_tile_clockgated step",
+  "sync_tile_clockgated step, held",
+  "sync_tile_clockgated_tag step",
+  "sync_tile_clockgated_tag step, held",
+  "sync_tile_baseline_k8 step",
+  "sync_tile_clockgated_k8 step",
+  "sync_tile_clockgated_k8 step, held",
+  "sync_tile_clockgated_tag_k8 step",
+  "sync_tile_clockgated_tag_k8 step, held",
+  "asynctile_nrz token step",
+  "asynctile_nrz token step, held",
+  "asynctile_nrz_tag token step",
+  "asynctile_nrz_tag token step, held",
+  "asynctile_nrz_k8 token step",
+  "asynctile_nrz_k8 token step, held",
+  "asynctile_nrz_tag_k8 token step",
+  "asynctile_nrz_tag_k8 token step, held",
+  "zero lanes add nothing",
+  "asynctile_nrz control induction",
+  "asynctile_nrz reset state",
+  "asynctile_nrz zero completion",
+  "asynctile_nrz run",
+  "asynctile_nrz no_g1",
+  "asynctile_nrz no_g2",
+  "asynctile_nrz no_g3",
+  "asynctile_nrz_tag control induction",
+  "asynctile_nrz_tag reset state",
+  "asynctile_nrz_tag zero completion",
+  "asynctile_nrz_tag run",
+  "asynctile_nrz_tag no_g1",
+  "asynctile_nrz_tag no_g2",
+  "asynctile_nrz_tag no_g3",
+  "asynctile_nrz_k8 control induction",
+  "asynctile_nrz_k8 reset state",
+  "asynctile_nrz_k8 zero completion",
+  "asynctile_nrz_k8 run",
+  "asynctile_nrz_k8 no_g1",
+  "asynctile_nrz_k8 no_g2",
+  "asynctile_nrz_k8 no_g3",
+  "asynctile_nrz_tag_k8 control induction",
+  "asynctile_nrz_tag_k8 reset state",
+  "asynctile_nrz_tag_k8 zero completion",
+  "asynctile_nrz_tag_k8 run",
+  "asynctile_nrz_tag_k8 no_g1",
+  "asynctile_nrz_tag_k8 no_g2",
+  "asynctile_nrz_tag_k8 no_g3",
+  "product used by 60 lanes, b[7:4]=0",
+  "product used by 60 lanes, b[7:4]=1",
+  "product used by 60 lanes, b[7:4]=2",
+  "product used by 60 lanes, b[7:4]=3",
+  "product used by 60 lanes, b[7:4]=4",
+  "product used by 60 lanes, b[7:4]=5",
+  "product used by 60 lanes, b[7:4]=6",
+  "product used by 60 lanes, b[7:4]=7",
+  "product used by 60 lanes, b[7:4]=8",
+  "product used by 60 lanes, b[7:4]=9",
+  "product used by 60 lanes, b[7:4]=10",
+  "product used by 60 lanes, b[7:4]=11",
+  "product used by 60 lanes, b[7:4]=12",
+  "product used by 60 lanes, b[7:4]=13",
+  "product used by 60 lanes, b[7:4]=14",
+  "product used by 60 lanes, b[7:4]=15",
+  "asynctile_nrz request after flags (G1)",
+  "asynctile_nrz request after flags (G1), one arc short",
+  "asynctile_nrz pulse fully open (G3)",
+  "asynctile_nrz pulse fully open (G3), one arc short",
+  "asynctile_nrz ack after pulse closes (G4)",
+  "asynctile_nrz ack after pulse closes (G4), one arc short",
+  "asynctile_nrz select setup (G1)",
+  "asynctile_nrz select setup (G1), one arc short",
+  "asynctile_nrz lane flags before enable (G1)",
+  "asynctile_nrz lane flags before enable (G1), one arc short",
+  "asynctile_nrz hold after live ack (G2)",
+  "asynctile_nrz hold after live ack (G2), one arc short",
+  "asynctile_nrz select return after zero ack (G2)",
+  "asynctile_nrz select return after zero ack (G2), one arc short",
+  "asynctile_nrz feedback quiet before ack",
+  "asynctile_nrz feedback quiet before ack, one arc short",
+  "asynctile_nrz capture setup (G3)",
+  "asynctile_nrz capture setup (G3), one arc short",
+  "asynctile_nrz accumulator hold",
+  "asynctile_nrz accumulator hold, one arc short",
+  "asynctile_nrz accumulator loop setup",
+  "asynctile_nrz accumulator loop setup, one arc short",
+  "asynctile_nrz_tag request after flags (G1)",
+  "asynctile_nrz_tag request after flags (G1), one arc short",
+  "asynctile_nrz_tag pulse fully open (G3)",
+  "asynctile_nrz_tag pulse fully open (G3), one arc short",
+  "asynctile_nrz_tag ack after pulse closes (G4)",
+  "asynctile_nrz_tag ack after pulse closes (G4), one arc short",
+  "asynctile_nrz_tag select setup (G1)",
+  "asynctile_nrz_tag select setup (G1), one arc short",
+  "asynctile_nrz_tag lane flags before enable (G1)",
+  "asynctile_nrz_tag lane flags before enable (G1), one arc short",
+  "asynctile_nrz_tag hold after live ack (G2)",
+  "asynctile_nrz_tag hold after live ack (G2), one arc short",
+  "asynctile_nrz_tag select return after zero ack (G2)",
+  "asynctile_nrz_tag select return after zero ack (G2), one arc short",
+  "asynctile_nrz_tag feedback quiet before ack",
+  "asynctile_nrz_tag feedback quiet before ack, one arc short",
+  "asynctile_nrz_tag capture setup (G3)",
+  "asynctile_nrz_tag capture setup (G3), one arc short",
+  "asynctile_nrz_tag accumulator hold",
+  "asynctile_nrz_tag accumulator hold, one arc short",
+  "asynctile_nrz_tag accumulator loop setup",
+  "asynctile_nrz_tag accumulator loop setup, one arc short",
+  "sync_tile_baseline clocked sum setup",
+  "sync_tile_baseline clocked sum setup, one arc short",
+  "sync_tile_baseline clocked sum hold",
+  "sync_tile_baseline clocked sum hold, one arc short",
+  "sync_tile_baseline external input hold",
+  "sync_tile_baseline external input hold, one arc short",
+  "sync_tile_baseline external input setup",
+  "sync_tile_baseline external input setup, one arc short",
+  "sync_tile_clockgated clocked sum setup",
+  "sync_tile_clockgated clocked sum setup, one arc short",
+  "sync_tile_clockgated clocked sum hold",
+  "sync_tile_clockgated clocked sum hold, one arc short",
+  "sync_tile_clockgated external input hold",
+  "sync_tile_clockgated external input hold, one arc short",
+  "sync_tile_clockgated external input setup",
+  "sync_tile_clockgated external input setup, one arc short",
+  "sync_tile_clockgated leaf ICG hold",
+  "sync_tile_clockgated leaf ICG hold, one arc short",
+  "sync_tile_clockgated root ICG hold",
+  "sync_tile_clockgated root ICG hold, one arc short",
+  "sync_tile_clockgated ICG enable setup",
+  "sync_tile_clockgated ICG enable setup, one arc short",
+  "sync_tile_clockgated_tag clocked sum setup",
+  "sync_tile_clockgated_tag clocked sum setup, one arc short",
+  "sync_tile_clockgated_tag clocked sum hold",
+  "sync_tile_clockgated_tag clocked sum hold, one arc short",
+  "sync_tile_clockgated_tag external input hold",
+  "sync_tile_clockgated_tag external input hold, one arc short",
+  "sync_tile_clockgated_tag external input setup",
+  "sync_tile_clockgated_tag external input setup, one arc short",
+  "sync_tile_clockgated_tag leaf ICG hold",
+  "sync_tile_clockgated_tag leaf ICG hold, one arc short",
+  "sync_tile_clockgated_tag root ICG hold",
+  "sync_tile_clockgated_tag root ICG hold, one arc short",
+  "sync_tile_clockgated_tag ICG enable setup",
+  "sync_tile_clockgated_tag ICG enable setup, one arc short",
+  "asynctile_nrz_k8 request after flags (G1)",
+  "asynctile_nrz_k8 request after flags (G1), one arc short",
+  "asynctile_nrz_k8 pulse fully open (G3)",
+  "asynctile_nrz_k8 pulse fully open (G3), one arc short",
+  "asynctile_nrz_k8 ack after pulse closes (G4)",
+  "asynctile_nrz_k8 ack after pulse closes (G4), one arc short",
+  "asynctile_nrz_k8 select setup (G1)",
+  "asynctile_nrz_k8 select setup (G1), one arc short",
+  "asynctile_nrz_k8 lane flags before enable (G1)",
+  "asynctile_nrz_k8 lane flags before enable (G1), one arc short",
+  "asynctile_nrz_k8 hold after live ack (G2)",
+  "asynctile_nrz_k8 hold after live ack (G2), one arc short",
+  "asynctile_nrz_k8 select return after zero ack (G2)",
+  "asynctile_nrz_k8 select return after zero ack (G2), one arc short",
+  "asynctile_nrz_k8 feedback quiet before ack",
+  "asynctile_nrz_k8 feedback quiet before ack, one arc short",
+  "asynctile_nrz_k8 capture setup (G3)",
+  "asynctile_nrz_k8 capture setup (G3), one arc short",
+  "asynctile_nrz_k8 accumulator hold",
+  "asynctile_nrz_k8 accumulator hold, one arc short",
+  "asynctile_nrz_k8 accumulator loop setup",
+  "asynctile_nrz_k8 accumulator loop setup, one arc short",
+  "asynctile_nrz_tag_k8 request after flags (G1)",
+  "asynctile_nrz_tag_k8 request after flags (G1), one arc short",
+  "asynctile_nrz_tag_k8 pulse fully open (G3)",
+  "asynctile_nrz_tag_k8 pulse fully open (G3), one arc short",
+  "asynctile_nrz_tag_k8 ack after pulse closes (G4)",
+  "asynctile_nrz_tag_k8 ack after pulse closes (G4), one arc short",
+  "asynctile_nrz_tag_k8 select setup (G1)",
+  "asynctile_nrz_tag_k8 select setup (G1), one arc short",
+  "asynctile_nrz_tag_k8 lane flags before enable (G1)",
+  "asynctile_nrz_tag_k8 lane flags before enable (G1), one arc short",
+  "asynctile_nrz_tag_k8 hold after live ack (G2)",
+  "asynctile_nrz_tag_k8 hold after live ack (G2), one arc short",
+  "asynctile_nrz_tag_k8 select return after zero ack (G2)",
+  "asynctile_nrz_tag_k8 select return after zero ack (G2), one arc short",
+  "asynctile_nrz_tag_k8 feedback quiet before ack",
+  "asynctile_nrz_tag_k8 feedback quiet before ack, one arc short",
+  "asynctile_nrz_tag_k8 capture setup (G3)",
+  "asynctile_nrz_tag_k8 capture setup (G3), one arc short",
+  "asynctile_nrz_tag_k8 accumulator hold",
+  "asynctile_nrz_tag_k8 accumulator hold, one arc short",
+  "asynctile_nrz_tag_k8 accumulator loop setup",
+  "asynctile_nrz_tag_k8 accumulator loop setup, one arc short",
+  "sync_tile_baseline_k8 clocked sum setup",
+  "sync_tile_baseline_k8 clocked sum setup, one arc short",
+  "sync_tile_baseline_k8 clocked sum hold",
+  "sync_tile_baseline_k8 clocked sum hold, one arc short",
+  "sync_tile_baseline_k8 external input hold",
+  "sync_tile_baseline_k8 external input hold, one arc short",
+  "sync_tile_baseline_k8 external input setup",
+  "sync_tile_baseline_k8 external input setup, one arc short",
+  "sync_tile_clockgated_k8 clocked sum setup",
+  "sync_tile_clockgated_k8 clocked sum setup, one arc short",
+  "sync_tile_clockgated_k8 clocked sum hold",
+  "sync_tile_clockgated_k8 clocked sum hold, one arc short",
+  "sync_tile_clockgated_k8 external input hold",
+  "sync_tile_clockgated_k8 external input hold, one arc short",
+  "sync_tile_clockgated_k8 external input setup",
+  "sync_tile_clockgated_k8 external input setup, one arc short",
+  "sync_tile_clockgated_k8 leaf ICG hold",
+  "sync_tile_clockgated_k8 leaf ICG hold, one arc short",
+  "sync_tile_clockgated_k8 root ICG hold",
+  "sync_tile_clockgated_k8 root ICG hold, one arc short",
+  "sync_tile_clockgated_k8 ICG enable setup",
+  "sync_tile_clockgated_k8 ICG enable setup, one arc short",
+  "sync_tile_clockgated_tag_k8 clocked sum setup",
+  "sync_tile_clockgated_tag_k8 clocked sum setup, one arc short",
+  "sync_tile_clockgated_tag_k8 clocked sum hold",
+  "sync_tile_clockgated_tag_k8 clocked sum hold, one arc short",
+  "sync_tile_clockgated_tag_k8 external input hold",
+  "sync_tile_clockgated_tag_k8 external input hold, one arc short",
+  "sync_tile_clockgated_tag_k8 external input setup",
+  "sync_tile_clockgated_tag_k8 external input setup, one arc short",
+  "sync_tile_clockgated_tag_k8 leaf ICG hold",
+  "sync_tile_clockgated_tag_k8 leaf ICG hold, one arc short",
+  "sync_tile_clockgated_tag_k8 root ICG hold",
+  "sync_tile_clockgated_tag_k8 root ICG hold, one arc short",
+  "sync_tile_clockgated_tag_k8 ICG enable setup",
+  "sync_tile_clockgated_tag_k8 ICG enable setup, one arc short"
+ ],
+ "obligations": {
+  "proved": 125,
+  "witnessed": 259
+ },
+ "total_sat_queries": 398
+}
