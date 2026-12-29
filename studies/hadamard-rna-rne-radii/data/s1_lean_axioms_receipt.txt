@@ -1,0 +1,317 @@
+'S1Hadamard.bitLength' does not depend on any axioms
+'S1Hadamard.stepN' does not depend on any axioms
+'S1Hadamard.rnaN' does not depend on any axioms
+'S1Hadamard.rneN' does not depend on any axioms
+'S1Hadamard.oddExt' does not depend on any axioms
+'S1Hadamard.roundRNA' does not depend on any axioms
+'S1Hadamard.roundRNE' does not depend on any axioms
+'S1Hadamard.loRNAN' does not depend on any axioms
+'S1Hadamard.hiRNAN' does not depend on any axioms
+'S1Hadamard.loRNEN' does not depend on any axioms
+'S1Hadamard.hiRNEN' does not depend on any axioms
+'S1Hadamard.loRNA' does not depend on any axioms
+'S1Hadamard.hiRNA' does not depend on any axioms
+'S1Hadamard.loRNE' does not depend on any axioms
+'S1Hadamard.hiRNE' does not depend on any axioms
+'S1Hadamard.wRNA' does not depend on any axioms
+'S1Hadamard.loPar' does not depend on any axioms
+'S1Hadamard.hiPar' does not depend on any axioms
+'S1Hadamard.wRNAPar' does not depend on any axioms
+'S1Hadamard.wRNAOdd' does not depend on any axioms
+'S1Hadamard.wRNAEven' does not depend on any axioms
+'S1Hadamard.bitLength_eq' depends on axioms: [propext, Quot.sound]
+'S1Hadamard.bitLength_le' depends on axioms: [propext, Quot.sound]
+'S1Hadamard.stepN_one' depends on axioms: [propext, Quot.sound]
+'S1Hadamard.two_pow_pred' depends on axioms: [propext, Quot.sound]
+'S1Hadamard.stepN_pow' depends on axioms: [propext, Quot.sound]
+'S1Hadamard.binade_cases' depends on axioms: [propext, Quot.sound]
+'S1Hadamard.Rep' does not depend on any axioms
+'S1Hadamard.pow_half' depends on axioms: [propext, Quot.sound]
+'S1Hadamard.step_of_rep' depends on axioms: [propext, Quot.sound]
+'S1Hadamard.boundary_iff' depends on axioms: [propext, Quot.sound]
+'S1Hadamard.cellRNA_explicit' depends on axioms: [propext, Quot.sound]
+'S1Hadamard.cellRNE_explicit' depends on axioms: [propext, Quot.sound]
+'S1Hadamard.rnaN_small' depends on axioms: [propext, Quot.sound]
+'S1Hadamard.rneN_small' depends on axioms: [propext, Quot.sound]
+'S1Hadamard.rnaN_binade' depends on axioms: [propext, Quot.sound]
+'S1Hadamard.rneN_binade' depends on axioms: [propext, Quot.sound]
+'S1Hadamard.rnaN_form' depends on axioms: [propext, Quot.sound]
+'S1Hadamard.rneN_form' depends on axioms: [propext, Quot.sound]
+'S1Hadamard.two_pow_eq_boundary' depends on axioms: [propext, Quot.sound]
+'S1Hadamard.pred_lt_pow' depends on axioms: [propext, Quot.sound]
+'S1Hadamard.rep_of_quot' depends on axioms: [propext, Quot.sound]
+'S1Hadamard.rnaN_rep' depends on axioms: [propext, Quot.sound]
+'S1Hadamard.rneN_rep' depends on axioms: [propext, Quot.sound]
+'S1Hadamard.cell_small' depends on axioms: [propext, Quot.sound]
+'S1Hadamard.rnaN_mem' depends on axioms: [propext, Quot.sound]
+'S1Hadamard.rneN_mem' depends on axioms: [propext, Quot.sound]
+'S1Hadamard.rnaN_of_mem' depends on axioms: [propext, Quot.sound]
+'S1Hadamard.rneN_of_mem' depends on axioms: [propext, Quot.sound]
+'S1Hadamard.rnaN_idem' depends on axioms: [propext, Quot.sound]
+'S1Hadamard.rneN_idem' depends on axioms: [propext, Quot.sound]
+'S1Hadamard.bitLength_mul_pow' depends on axioms: [propext, Quot.sound]
+'S1Hadamard.rnaN_exact' depends on axioms: [propext, Quot.sound]
+'S1Hadamard.rneN_exact' depends on axioms: [propext]
+'S1Hadamard.scale_split' depends on axioms: [propext, Quot.sound]
+'S1Hadamard.rnaN_scale' depends on axioms: [propext, Quot.sound]
+'S1Hadamard.rneN_scale' depends on axioms: [propext, Quot.sound]
+'S1Hadamard.int_cases' depends on axioms: [propext, Quot.sound]
+'S1Hadamard.oddExt_nat' depends on axioms: [propext, Quot.sound]
+'S1Hadamard.oddExt_neg_nat' depends on axioms: [propext, Quot.sound]
+'S1Hadamard.rnaN_zero' depends on axioms: [propext, Quot.sound]
+'S1Hadamard.rneN_zero' depends on axioms: [propext, Quot.sound]
+'S1Hadamard.roundRNA_nat' depends on axioms: [propext, Quot.sound]
+'S1Hadamard.roundRNE_nat' depends on axioms: [propext, Quot.sound]
+'S1Hadamard.roundRNA_neg_nat' depends on axioms: [propext, Quot.sound]
+'S1Hadamard.roundRNE_neg_nat' depends on axioms: [propext, Quot.sound]
+'S1Hadamard.roundRNA_odd_symm' depends on axioms: [propext, Quot.sound]
+'S1Hadamard.roundRNE_odd_symm' depends on axioms: [propext, Quot.sound]
+'S1Hadamard.natCast_two_pow' depends on axioms: [propext]
+'S1Hadamard.roundRNA_scale_pow2' depends on axioms: [propext, Quot.sound]
+'S1Hadamard.roundRNE_scale_pow2' depends on axioms: [propext, Quot.sound]
+'S1Hadamard.roundRNA_exact_small' depends on axioms: [propext, Quot.sound]
+'S1Hadamard.roundRNA_idem' depends on axioms: [propext, Quot.sound]
+'S1Hadamard.roundRNE_idem' depends on axioms: [propext, Quot.sound]
+'S1Hadamard.endpoints_nat' depends on axioms: [propext, Quot.sound]
+'S1Hadamard.endpoints_neg' depends on axioms: [propext, Quot.sound]
+'S1Hadamard.roundRNA_mem_cell' depends on axioms: [propext, Quot.sound]
+'S1Hadamard.roundRNE_mem_cell' depends on axioms: [propext, Quot.sound]
+'S1Hadamard.roundRNA_eq_iff' depends on axioms: [propext, Quot.sound]
+'S1Hadamard.roundRNE_eq_iff' depends on axioms: [propext, Quot.sound]
+'S1Hadamard.ShapeRNA' does not depend on any axioms
+'S1Hadamard.ShapeRNE' does not depend on any axioms
+'S1Hadamard.shapeRNA_of_rep' depends on axioms: [propext, Quot.sound]
+'S1Hadamard.shapeRNE_of_rep' depends on axioms: [propext, Quot.sound]
+'S1Hadamard.sq_nonneg' depends on axioms: [propext, Quot.sound]
+'S1Hadamard.sq_mono' depends on axioms: [propext, Quot.sound]
+'S1Hadamard.sq_ge_eight' depends on axioms: [propext, Quot.sound]
+'S1Hadamard.sq_bound' depends on axioms: [propext, Quot.sound]
+'S1Hadamard.prod_ge' depends on axioms: [propext, Quot.sound]
+'S1Hadamard.shapeRNA_even_bound' depends on axioms: [propext, Quot.sound]
+'S1Hadamard.shapeRNA_parity' depends on axioms: [propext, Quot.sound]
+'S1Hadamard.shapeRNA_max' depends on axioms: [propext, Quot.sound]
+'S1Hadamard.shapeRNE_odd' depends on axioms: [propext, Quot.sound]
+'S1Hadamard.shapeRNE_pair' depends on axioms: [propext, Quot.sound]
+'S1Hadamard.two_pow_ge_eight' depends on axioms: [propext, Quot.sound]
+'S1Hadamard.two_pow_even' depends on axioms: [propext, Quot.sound]
+'S1Hadamard.sq_eq' depends on axioms: [propext]
+'S1Hadamard.rna_data' depends on axioms: [propext, Quot.sound]
+'S1Hadamard.rne_data' depends on axioms: [propext, Quot.sound]
+'S1Hadamard.rna_even_cell_bound' depends on axioms: [propext, Quot.sound]
+'S1Hadamard.rna_even_cell_bound_strict' depends on axioms: [propext, Quot.sound]
+'S1Hadamard.loPar_neg' depends on axioms: [propext, Quot.sound]
+'S1Hadamard.hiPar_neg' depends on axioms: [propext, Quot.sound]
+'S1Hadamard.parity_midpoint_error' depends on axioms: [propext, Quot.sound]
+'S1Hadamard.midpoint_error' depends on axioms: [propext, Quot.sound]
+'S1Hadamard.shapeRNA_mid' depends on axioms: [propext, Quot.sound]
+'S1Hadamard.rna_parity_mid_bound' depends on axioms: [propext, Quot.sound]
+'S1Hadamard.repRNAPar' does not depend on any axioms
+'S1Hadamard.shapeRNA_bias' depends on axioms: [propext, Quot.sound]
+'S1Hadamard.two_pow_succ_int' depends on axioms: [propext]
+'S1Hadamard.rna_parity_bias_bound' depends on axioms: [propext, Quot.sound]
+'S1Hadamard.rna_pair_bound' depends on axioms: [propext, Quot.sound]
+'S1Hadamard.rna_pair_max' depends on axioms: [propext, Quot.sound]
+'S1Hadamard.rne_pair_bound' depends on axioms: [propext, Quot.sound]
+'S1Hadamard.rne_odd_bound' depends on axioms: [propext, Quot.sound]
+'S1Hadamard.critical_nat' depends on axioms: [propext, Quot.sound]
+'S1Hadamard.critical_values' depends on axioms: [propext, Quot.sound]
+'S1Hadamard.rna_even_cell_bound_tight' depends on axioms: [propext, Quot.sound]
+'S1Hadamard.rna_odd_single_point_bound_fails' depends on axioms: [propext, Quot.sound]
+'S1Hadamard.rna_even_cell_bound_fails_t2' does not depend on any axioms
+'S1Hadamard.Vec' does not depend on any axioms
+'S1Hadamard.Vec.get' does not depend on any axioms
+'S1Hadamard.Vec.ofFn' does not depend on any axioms
+'S1Hadamard.Vec.get_ofFn' depends on axioms: [propext, Quot.sound]
+'S1Hadamard.Vec.ext_get' depends on axioms: [propext, Quot.sound]
+'S1Hadamard.Vec.map' does not depend on any axioms
+'S1Hadamard.Vec.zip' depends on axioms: [propext]
+'S1Hadamard.Vec.sum' does not depend on any axioms
+'S1Hadamard.Vec.const' does not depend on any axioms
+'S1Hadamard.Vec.All' does not depend on any axioms
+'S1Hadamard.Vec.All2' depends on axioms: [propext]
+'S1Hadamard.Vec.add' depends on axioms: [propext]
+'S1Hadamard.Vec.sub' depends on axioms: [propext]
+'S1Hadamard.Vec.mul' depends on axioms: [propext]
+'S1Hadamard.Vec.smul' does not depend on any axioms
+'S1Hadamard.Vec.dot' depends on axioms: [propext]
+'S1Hadamard.Vec.normSq' does not depend on any axioms
+'S1Hadamard.Vec.l1' does not depend on any axioms
+'S1Hadamard.Vec.parity' does not depend on any axioms
+'S1Hadamard.Vec.all_iff_get' depends on axioms: [propext, Quot.sound]
+'S1Hadamard.Vec.get_map' does not depend on any axioms
+'S1Hadamard.Vec.get_zip' depends on axioms: [propext]
+'S1Hadamard.Vec.All.imp' does not depend on any axioms
+'S1Hadamard.Vec.All.of_forall' does not depend on any axioms
+'S1Hadamard.Vec.map_congr' does not depend on any axioms
+'S1Hadamard.Vec.map_id'' does not depend on any axioms
+'S1Hadamard.Vec.map_map' depends on axioms: [propext]
+'S1Hadamard.Vec.map_zip' depends on axioms: [propext]
+'S1Hadamard.Vec.zip_map_map' depends on axioms: [propext]
+'S1Hadamard.Vec.zip_congr' depends on axioms: [propext]
+'S1Hadamard.Vec.sum_const' depends on axioms: [propext, Quot.sound]
+'S1Hadamard.Vec.sum_zip_add' depends on axioms: [propext, Quot.sound]
+'S1Hadamard.Vec.sum_zip_smul' depends on axioms: [propext]
+'S1Hadamard.Vec.sum_zip_left' depends on axioms: [propext]
+'S1Hadamard.Vec.sum_zip_right' depends on axioms: [propext]
+'S1Hadamard.Vec.sum_zip_const' depends on axioms: [propext, Quot.sound]
+'S1Hadamard.Vec.sum_map_smul' depends on axioms: [propext]
+'S1Hadamard.Vec.sum_map_add_const' depends on axioms: [propext, Quot.sound]
+'S1Hadamard.Vec.sum_map_le' depends on axioms: [propext]
+'S1Hadamard.Vec.sum_zip_le' depends on axioms: [propext]
+'S1Hadamard.Vec.all2_of' depends on axioms: [propext]
+'S1Hadamard.Vec.normSq_nonneg' depends on axioms: [propext, Quot.sound]
+'S1Hadamard.Vec.l1_add_le' depends on axioms: [propext, Quot.sound]
+'S1Hadamard.Vec.l1_sub_le' depends on axioms: [propext, Quot.sound]
+'S1Hadamard.Vec.parity_add' depends on axioms: [propext, Quot.sound]
+'S1Hadamard.Vec.sum_add' depends on axioms: [propext, Quot.sound]
+'S1Hadamard.Vec.sum_sub' depends on axioms: [propext, Quot.sound]
+'S1Hadamard.fwht' depends on axioms: [propext]
+'S1Hadamard.IsSign' does not depend on any axioms
+'S1Hadamard.signedHad' depends on axioms: [propext]
+'S1Hadamard.adjoint' depends on axioms: [propext]
+'S1Hadamard.sylvesterRow' does not depend on any axioms
+'S1Hadamard.sylvesterRow_sign' does not depend on any axioms
+'S1Hadamard.dot_add_right' depends on axioms: [propext, Quot.sound]
+'S1Hadamard.dot_sub_right' depends on axioms: [propext, Quot.sound]
+'S1Hadamard.dot_smul_left' depends on axioms: [propext]
+'S1Hadamard.dot_comm' depends on axioms: [propext, Quot.sound]
+'S1Hadamard.fwht_eq_sylvester' depends on axioms: [propext, Quot.sound]
+'S1Hadamard.fwht_add' depends on axioms: [propext, Quot.sound]
+'S1Hadamard.fwht_smul' depends on axioms: [propext, Quot.sound]
+'S1Hadamard.sub_eq_add_smul' depends on axioms: [propext, Quot.sound]
+'S1Hadamard.fwht_sub' depends on axioms: [propext, Quot.sound]
+'S1Hadamard.hadamard_involution_vec' depends on axioms: [propext, Quot.sound]
+'S1Hadamard.hadamard_involution' depends on axioms: [propext, Quot.sound]
+'S1Hadamard.sign_mul_self' depends on axioms: [propext, Quot.sound]
+'S1Hadamard.signedHad_adjoint_vec' depends on axioms: [propext, Quot.sound]
+'S1Hadamard.signedHad_adjoint' depends on axioms: [propext, Quot.sound]
+'S1Hadamard.dot_add_left' depends on axioms: [propext, Quot.sound]
+'S1Hadamard.dot_sub_left' depends on axioms: [propext, Quot.sound]
+'S1Hadamard.fwht_symm' depends on axioms: [propext, Quot.sound]
+'S1Hadamard.signedHad_dot_adjoint' depends on axioms: [propext, Quot.sound]
+'S1Hadamard.normSq_eq_dot' depends on axioms: [propext, Quot.sound]
+'S1Hadamard.hadamard_parseval' depends on axioms: [propext, Quot.sound]
+'S1Hadamard.fwht_common_parity' depends on axioms: [propext, Quot.sound]
+'S1Hadamard.parity_sign' depends on axioms: [propext, Quot.sound]
+'S1Hadamard.hadamard_common_parity_all' depends on axioms: [propext, Quot.sound]
+'S1Hadamard.hadamard_common_parity' depends on axioms: [propext, Quot.sound]
+'S1Hadamard.fwht_abs_le_l1' depends on axioms: [propext, Quot.sound]
+'S1Hadamard.adjoint_abs_le_l1' depends on axioms: [propext, Quot.sound]
+'S1Hadamard.adjoint_sub' depends on axioms: [propext, Quot.sound]
+'S1Hadamard.adjoint_smul' depends on axioms: [propext, Quot.sound]
+'S1Hadamard.signedHad_sub' depends on axioms: [propext, Quot.sound]
+'S1Hadamard.bent4Bit' does not depend on any axioms
+'S1Hadamard.d_bent4' does not depend on any axioms
+'S1Hadamard.bent4Bit_eq_bitwise' depends on axioms: [propext]
+'S1Hadamard.ofFn_all' does not depend on any axioms
+'S1Hadamard.d_bent4_isSign' does not depend on any axioms
+'S1Hadamard.d_bent4_sign' depends on axioms: [propext, Quot.sound]
+'S1Hadamard.bent4_flat_spectrum' depends on axioms: [propext]
+'S1Hadamard.natAbs_sq' depends on axioms: [propext, Quot.sound]
+'S1Hadamard.natAbs_lt_twelve' depends on axioms: [propext, Quot.sound]
+'S1Hadamard.critical_sphere_empty_N1' depends on axioms: [propext, Quot.sound]
+'S1Hadamard.critical_sphere_empty_N2' depends on axioms: [propext, Quot.sound]
+'S1Hadamard.critical_sphere_nonempty_N4' does not depend on any axioms
+'S1Hadamard.roundRNA_vec' does not depend on any axioms
+'S1Hadamard.roundRNE_vec' does not depend on any axioms
+'S1Hadamard.nearestInt' does not depend on any axioms
+'S1Hadamard.nearestInt_correct' depends on axioms: [propext, Quot.sound]
+'S1Hadamard.lt_of_weighted' depends on axioms: [propext, Quot.sound]
+'S1Hadamard.two_pow_pos_int' depends on axioms: [propext, Quot.sound]
+'S1Hadamard.parity_cases' depends on axioms: [propext, Quot.sound]
+'S1Hadamard.checked' depends on axioms: [propext]
+'S1Hadamard.candFull' depends on axioms: [propext]
+'S1Hadamard.candParityMid' depends on axioms: [propext]
+'S1Hadamard.candParity' depends on axioms: [propext]
+'S1Hadamard.decodeRNA_zeroBits' depends on axioms: [propext]
+'S1Hadamard.decodeRNA_withParity' depends on axioms: [propext]
+'S1Hadamard.decodeRNA_withParityMidpoint' depends on axioms: [propext]
+'S1Hadamard.checked_ok' depends on axioms: [propext]
+'S1Hadamard.decode_core' depends on axioms: [propext, Quot.sound]
+'S1Hadamard.sum_sq_signedHad' depends on axioms: [propext, Quot.sound]
+'S1Hadamard.even_width_budget' depends on axioms: [propext, Quot.sound]
+'S1Hadamard.parity_width_budget' depends on axioms: [propext, Quot.sound]
+'S1Hadamard.parity_bias_budget' depends on axioms: [propext, Quot.sound]
+'S1Hadamard.decodeRNA_zeroBits_sound' depends on axioms: [propext, Quot.sound]
+'S1Hadamard.sharp_radius_eq' depends on axioms: [propext]
+'S1Hadamard.decodeRNA_withParity_sound' depends on axioms: [propext, Quot.sound]
+'S1Hadamard.decodeRNA_withParityMidpoint_sound' depends on axioms: [propext, Quot.sound]
+'S1Hadamard.rna_injective' depends on axioms: [propext, Quot.sound]
+'S1Hadamard.rna_injective_parity' depends on axioms: [propext, Quot.sound]
+'S1Hadamard.eq_of_l1_lt' depends on axioms: [propext, Quot.sound]
+'S1Hadamard.sum_pair_sq' depends on axioms: [propext, Quot.sound]
+'S1Hadamard.l1_sub_eq' depends on axioms: [propext]
+'S1Hadamard.rne_radius_eq' depends on axioms: [propext, Quot.sound]
+'S1Hadamard.rne_cross_parity' depends on axioms: [propext, Quot.sound]
+'S1Hadamard.rne_injective' depends on axioms: [propext, Quot.sound]
+'S1Hadamard.rne_injective_parity' depends on axioms: [propext, Quot.sound]
+'S1Hadamard.single' does not depend on any axioms
+'S1Hadamard.first4' does not depend on any axioms
+'S1Hadamard.tile4' does not depend on any axioms
+'S1Hadamard.get_const' does not depend on any axioms
+'S1Hadamard.add_zero_vec' depends on axioms: [propext, Quot.sound]
+'S1Hadamard.sub_zero_vec' depends on axioms: [propext, Quot.sound]
+'S1Hadamard.fwht_single' depends on axioms: [propext, Quot.sound]
+'S1Hadamard.fwht_first4' depends on axioms: [propext, Quot.sound]
+'S1Hadamard.map_const' does not depend on any axioms
+'S1Hadamard.map_tile4' does not depend on any axioms
+'S1Hadamard.tile4_inj' does not depend on any axioms
+'S1Hadamard.first4_inj' does not depend on any axioms
+'S1Hadamard.sum_zero_vec' depends on axioms: [propext, Quot.sound]
+'S1Hadamard.normSq_zero_vec' depends on axioms: [propext, Quot.sound]
+'S1Hadamard.single_facts' depends on axioms: [propext, Quot.sound]
+'S1Hadamard.first4_facts' depends on axioms: [propext, Quot.sound]
+'S1Hadamard.normSq_sign' depends on axioms: [propext, Quot.sound]
+'S1Hadamard.signedHad_mul' depends on axioms: [propext, Quot.sound]
+'S1Hadamard.mul_sign_inj' depends on axioms: [propext, Quot.sound]
+'S1Hadamard.rna_sharp' depends on axioms: [propext, Quot.sound]
+'S1Hadamard.rna_parity_sharp' depends on axioms: [propext, Quot.sound]
+'S1Hadamard.rne_sharp_rna_separates' depends on axioms: [propext, Quot.sound]
+'S1Hadamard.sq_le_normSq' depends on axioms: [propext, Quot.sound]
+'S1Hadamard.rna_parity_radius_not_sharp_small_N' depends on axioms: [propext, Quot.sound]
+'S1Hadamard.rna_injective_fails_t2' depends on axioms: [propext]
+'S1Hadamard.rne_injective_fails_t2' depends on axioms: [propext]
+'S1Hadamard.midpointWitness' does not depend on any axioms
+'S1Hadamard.midpoint_parity_decoder_fails' depends on axioms: [propext]
+'S1Hadamard.midpoint_parity_estimate_off' depends on axioms: [propext]
+'S1Hadamard.midpoint_parity_radius_tight_t3' depends on axioms: [propext]
+'S1Hadamard.midpoint_parity_decoder_fails_binary16' depends on axioms: [propext]
+'S1Hadamard.int8_256_binary16_decodable' depends on axioms: [propext, Quot.sound]
+'S1Hadamard.int8_256_bent4_decodable' depends on axioms: [propext, Quot.sound]
+'S1Hadamard.F16' does not depend on any axioms
+'S1Hadamard.IsF16' does not depend on any axioms
+'S1Hadamard.f16RNA' does not depend on any axioms
+'S1Hadamard.f16RNA_overflow_threshold' does not depend on any axioms
+'S1Hadamard.isF16_max' does not depend on any axioms
+'S1Hadamard.rep_isF16' depends on axioms: [propext, Quot.sound]
+'S1Hadamard.f16RNA_mem_grid' depends on axioms: [propext, Quot.sound]
+'S1Hadamard.divPowN' does not depend on any axioms
+'S1Hadamard.rnaDivPow' does not depend on any axioms
+'S1Hadamard.q1516_rna_prod' does not depend on any axioms
+'S1Hadamard.Q1516' does not depend on any axioms
+'S1Hadamard.sat_q1516' does not depend on any axioms
+'S1Hadamard.f16RNA_from_q1516' does not depend on any axioms
+'S1Hadamard.h13Eval' depends on axioms: [propext]
+'S1Hadamard.f16Ideal' does not depend on any axioms
+'S1Hadamard.h13_two_pow_split' depends on axioms: [propext, Quot.sound]
+'S1Hadamard.h13_product_exact' depends on axioms: [propext, Quot.sound]
+'S1Hadamard.h13_sum_exact' depends on axioms: [propext, Quot.sound]
+'S1Hadamard.rnaN_le_two_mul' depends on axioms: [propext, Quot.sound]
+'S1Hadamard.f16RNA_finite' depends on axioms: [propext, Quot.sound]
+'S1Hadamard.h13_scale_split' depends on axioms: [propext, Quot.sound]
+'S1Hadamard.h13_lossless_gauge_window' depends on axioms: [propext, Quot.sound]
+'S1Hadamard.h13_eq_ideal' depends on axioms: [propext, Quot.sound]
+'S1Hadamard.dot_sign_int8' depends on axioms: [propext, Quot.sound]
+'S1Hadamard.h13_int8_256_lossless' depends on axioms: [propext, Quot.sound]
+'S1Hadamard.signedRow' depends on axioms: [propext]
+'S1Hadamard.signedRow_sign' depends on axioms: [propext, Quot.sound]
+'S1Hadamard.signedHad_eq_dot_row' depends on axioms: [propext, Quot.sound]
+'S1Hadamard.h13_outputs_eq_rounded_transform' depends on axioms: [propext, Quot.sound]
+'S1Hadamard.h13_p0_asymmetry' depends on axioms: [propext, Quot.sound]
+'S1Hadamard.h13_p0_int8_witness' depends on axioms: [propext]
+'S1Hadamard.sum_zip_const_zero' depends on axioms: [propext]
+'S1Hadamard.sum_zip_tile_first' depends on axioms: [propext, Quot.sound]
+'S1Hadamard.alternating_row_eq' depends on axioms: [propext, Quot.sound]
+'S1Hadamard.h13_pneg17_divergence' depends on axioms: [propext, Quot.sound]
+'S1Hadamard.h13_pneg17_products' does not depend on any axioms
+leanchecker_fresh_exit=0
