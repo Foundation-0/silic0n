@@ -1,0 +1,45 @@
+{
+  "ant_router_slices": [
+    {
+      "author_family": "claude-opus-5-6 (effort=high)",
+      "domain": "lean-plain",
+      "independent_verifier_target": "regular-codex (gpt-6.3-astra / gpt-6.2-sol)",
+      "route": "ROUTE_GREEN",
+      "slice": "lean_pure_init_formalization",
+      "task_sha256": "10aaca71db314ec1786f839acaae01f6c6c4c6edd9af20cbab2f3ec8ff3e854c"
+    },
+    {
+      "author_family": "regular-codex-gpt-6.2-sol (unmodified handoff)",
+      "domain": "harmonic-analysis",
+      "route": "ROUTE_AMBER_FAIL_CLOSED_HANDOFF",
+      "slice": "s1b_theory_and_box_audit",
+      "task_sha256": "8b413408990161e4e0c8217c8dc40e761dfdcf34fe93895acd61c49aa0bfa2a2"
+    },
+    {
+      "author_family": "regular-codex-gpt-6.3-astra (high, normal speed)",
+      "domain": "combinatorial-optimization",
+      "route": "ROUTE_AMBER_FAIL_CLOSED",
+      "slice": "s1b_44orbit_and_m9_witnesses",
+      "task_sha256": "aa8144488b92cd3c5c805fb17d2170fb8abbfa997e971f9025ac191134a989f5"
+    },
+    {
+      "author_family": "gemini-neon (microarch)",
+      "domain": "systems",
+      "independent_verifier_target": "claude-opus-5-6 + regular-codex",
+      "route": "ROUTE_GREEN",
+      "slice": "live_3engine_silicon_runners_and_verifier"
+    }
+  ],
+  "hardware": {
+    "ane": "16-core Apple H13 Neural Engine (CoreML iOS18 MLProgram)",
+    "coremltools": "9.0",
+    "cpu_amx": "Apple Firestorm 2P-AMX (Accelerate cblas_sgemm +128 B pad)",
+    "gpu": "32-core Apple7 Metal GPU (simdgroup_float8x8, MTLMathModeSafe)",
+    "lean_toolchain": "leanprover/lean4:v4.36.0",
+    "machine": "Apple M1 Max (MacBookPro18,2, 64 GiB unified memory)",
+    "numpy": "2.5.5",
+    "os": "macOS 27.2.1 / arm64"
+  },
+  "schema": "s1b_provenance_and_routing.v1",
+  "study": "s1b_hadamard_minimax_int8_rne"
+}

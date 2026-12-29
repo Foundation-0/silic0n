@@ -1,0 +1,9 @@
+name = "S1BMinimax"
+version = "0.1.0"
+defaultTargets = ["S1BMinimax", "Check"]
+
+[[lean_lib]]
+name = "S1BMinimax"
+
+[[lean_lib]]
+name = "Check"
