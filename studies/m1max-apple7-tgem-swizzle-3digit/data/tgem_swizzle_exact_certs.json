@@ -1,0 +1,42 @@
+{
+  "schema": "apple7_tgem_3digit_swizzle_exact_certs_v2",
+  "device": "Apple M1 Max",
+  "max_threadgroup_memory_bytes": 32768,
+  "pad_p1_16x512_required_bytes": 32832,
+  "pad_p1_16x512_exceeds_tgem": true,
+  "equiv_domain_size": 32768,
+  "equiv_cpu_mismatches": 0,
+  "equiv_gpu_mismatches": 0,
+  "row_bijective_32x32": true,
+  "pow2_strides_1_to_1024_base0_all_1way": true,
+  "pow2_unaligned_s1_b1_ways": 2,
+  "pow2_s64_b64_ways": 2,
+  "pow2_s64_1way_bases_of_1024": 64,
+  "exhaustive_1024x1024": {
+    "domain": "s in 1..1024, b in 0..1023 (all 1,048,576 pairs for every swizzle)",
+    "swizzle_3d_max_ways_32lane": 8,
+    "swizzle_3d_witness_32lane": {"stride": 33, "base": 0},
+    "swizzle_3d_max_ways_16lane": 8,
+    "swizzle_3d_witness_16lane": {"stride": 66, "base": 0},
+    "xor_2d_max_ways_32lane": 32,
+    "xor_2d_witness_32lane": {"stride": 31, "base": 31},
+    "xor_3d_max_ways_32lane": 32,
+    "xor_3d_witness_32lane": {"stride": 31, "base": 31},
+    "fib_21_13_max_ways_32lane": 16,
+    "fib_21_13_witness_32lane": {"stride": 527, "base": 15},
+    "fib_21_13_max_ways_base0": 15,
+    "pad_p1_max_ways_32lane": 32,
+    "pad_p1_witness_32lane": {"stride": 31, "base": 31},
+    "pad_p1_max_ways_base0_s1_1023": 32,
+    "pad_p1_max_ways_base0_s1_1024": 32
+  },
+  "tile_16x512_col_pair_256_enum": {
+    "rect_xor_2r_min_distinct_banks": 32,
+    "rect_xor_2r_max_ways": 1,
+    "swizzle_3d_min_distinct_banks": 18,
+    "swizzle_3d_max_ways": 2
+  },
+  "functional_tile_transpose_checks": 70,
+  "functional_tile_transpose_passed": 70,
+  "functional_tile_transpose_mismatches": 0
+}
