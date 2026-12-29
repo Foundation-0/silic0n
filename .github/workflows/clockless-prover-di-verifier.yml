@@ -1,0 +1,48 @@
+name: Clockless prover DI verifier
+
+on:
+  push:
+    paths:
+      - "studies/clockless-prover-di-verifier/**"
+      - ".github/workflows/clockless-prover-di-verifier.yml"
+  pull_request:
+    paths:
+      - "studies/clockless-prover-di-verifier/**"
+      - ".github/workflows/clockless-prover-di-verifier.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    env:
+      PROOFTILE_JOBS: "2"
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install g++ and Yosys 0.72
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y g++
+          python3 -m venv /tmp/yosys-venv
+          /tmp/yosys-venv/bin/pip install --quiet yowasp-yosys==0.72.0.0.post1310
+          echo "/tmp/yosys-venv/bin" >> "$GITHUB_PATH"
+      - name: Warm the Yosys cache (single process)
+        run: yowasp-yosys -V
+      - name: Verify checksums
+        working-directory: studies/clockless-prover-di-verifier
+        run: sha256sum -c SHA256SUMS
+      - name: Compile check (warnings as errors)
+        working-directory: studies/clockless-prover-di-verifier
+        run: |
+          python3 -I -B -W error -m py_compile *.py
+          rm -rf __pycache__
+      - name: Rebuild and recheck (isolated)
+        working-directory: studies/clockless-prover-di-verifier
+        run: python3 -I -B run_all.py
+      - name: Rebuild and recheck (optimized)
+        working-directory: studies/clockless-prover-di-verifier
+        run: python3 -I -O -B run_all.py
