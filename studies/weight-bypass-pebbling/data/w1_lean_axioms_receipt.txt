@@ -1,0 +1,1485 @@
+'W1.Barrier.up' does not depend on any axioms
+'W1.Barrier.Trace' depends on axioms: [propext]
+'W1.Barrier.Saved' does not depend on any axioms
+'W1.Barrier.Saved.casesOn' does not depend on any axioms
+'W1.Barrier.Saved.rec' does not depend on any axioms
+'W1.Barrier.Saved.recOn' does not depend on any axioms
+'W1.Barrier.Saved.mk' does not depend on any axioms
+'W1.Barrier.Saved.valid' does not depend on any axioms
+'W1.Barrier.Saved.lt' does not depend on any axioms
+'W1.Barrier.Saved.keep' does not depend on any axioms
+'W1.Barrier.up_valid' does not depend on any axioms
+'W1.Barrier.page_ne_mat' depends on axioms: [propext, Quot.sound]
+'W1.Barrier.page_gap' depends on axioms: [propext, Quot.sound]
+'W1.Barrier.page_inj' depends on axioms: [propext, Quot.sound]
+'W1.Barrier.page_up' depends on axioms: [propext]
+'W1.Barrier.saved_list' depends on axioms: [propext, Quot.sound]
+'W1.Barrier.exists_argmin' depends on axioms: [propext, Quot.sound]
+'W1.Barrier.cut_bound' depends on axioms: [propext, Quot.sound]
+'W1.Barrier.length_le_fibers' depends on axioms: [propext, Quot.sound]
+'W1.Barrier.lt_bar' depends on axioms: [propext, Quot.sound]
+'W1.Barrier.gl' depends on axioms: [propext]
+'W1.Barrier.gl_length' depends on axioms: [propext]
+'W1.Barrier.gl_sum' depends on axioms: [propext, Quot.sound]
+'W1.mBarrier_zero' does not depend on any axioms
+'W1.mBarrier_spec' depends on axioms: [propext, Quot.sound]
+'W1.mBarrier_values' does not depend on any axioms
+'W1.LegalGaps' does not depend on any axioms
+'W1.LegalGaps.casesOn' does not depend on any axioms
+'W1.LegalGaps.rec' does not depend on any axioms
+'W1.LegalGaps.recOn' does not depend on any axioms
+'W1.LegalGaps.nil' does not depend on any axioms
+'W1.LegalGaps.tight' does not depend on any axioms
+'W1.LegalGaps.loose' does not depend on any axioms
+'W1.legalGaps_lower' depends on axioms: [propext, Quot.sound]
+'W1.fusion_cut' depends on axioms: [propext, Quot.sound]
+'W1.barrier_tight_columns' depends on axioms: [propext, Quot.sound]
+'W1.barrier_gap_ge' depends on axioms: [propext, Quot.sound]
+'W1.barrier_lower' depends on axioms: [propext, Quot.sound]
+'W1.hcost_exists' depends on axioms: [propext, Quot.sound]
+'W1.hopt_one' depends on axioms: [propext, Quot.sound]
+'W1.Barrier.prev' does not depend on any axioms
+'W1.Barrier.push' does not depend on any axioms
+'W1.Barrier.prev_push' does not depend on any axioms
+'W1.Barrier.Run' depends on axioms: [propext]
+'W1.Barrier.Run.casesOn' depends on axioms: [propext]
+'W1.Barrier.Run.rec' depends on axioms: [propext]
+'W1.Barrier.Run.recOn' depends on axioms: [propext]
+'W1.Barrier.Run.mk' depends on axioms: [propext]
+'W1.Barrier.Run.at_req' depends on axioms: [propext]
+'W1.Barrier.Run.step' depends on axioms: [propext]
+'W1.Barrier.Run.nodup' depends on axioms: [propext]
+'W1.Barrier.Run.count' depends on axioms: [propext]
+'W1.Barrier.Run.hit' depends on axioms: [propext]
+'W1.Barrier.nodup_succ' depends on axioms: [propext, Quot.sound]
+'W1.Barrier.zero_notin_succ' depends on axioms: [propext, Quot.sound]
+'W1.Barrier.run_of_serve' depends on axioms: [propext, Quot.sound]
+'W1.Barrier.canon' does not depend on any axioms
+'W1.Barrier.Lex' does not depend on any axioms
+'W1.Barrier.mem_canon' depends on axioms: [propext, Quot.sound]
+'W1.Barrier.range_lt' depends on axioms: [propext, Quot.sound]
+'W1.Barrier.pairwise_flat' depends on axioms: [propext, Quot.sound]
+'W1.Barrier.canon_sorted' depends on axioms: [propext, Quot.sound]
+'W1.Barrier.lex_irrefl' depends on axioms: [propext, Quot.sound]
+'W1.Barrier.lex_asymm' depends on axioms: [propext, Quot.sound]
+'W1.Barrier.canon_nodup' depends on axioms: [propext, Quot.sound]
+'W1.Barrier.canon_length' depends on axioms: [propext]
+'W1.Barrier.canon_topo' depends on axioms: [propext, Quot.sound]
+'W1.Barrier.serve_all' does not depend on any axioms
+'W1.Barrier.topo_length' depends on axioms: [propext, Quot.sound]
+'W1.Barrier.idx' does not depend on any axioms
+'W1.Barrier.get_idx' depends on axioms: [propext]
+'W1.Barrier.mem_of_get' depends on axioms: [propext]
+'W1.Barrier.idx_get' depends on axioms: [propext]
+'W1.Barrier.idx_inj' depends on axioms: [propext]
+'W1.Barrier.idx_split' depends on axioms: [propext]
+'W1.Barrier.idx_lt_of_mem' depends on axioms: [propext, Quot.sound]
+'W1.Barrier.split_of_mem' depends on axioms: [propext, Quot.sound]
+'W1.Barrier.idx_lt_of_prefix' depends on axioms: [propext, Quot.sound]
+'W1.Barrier.lt_pred' depends on axioms: [propext, Quot.sound]
+'W1.Barrier.lt_col' depends on axioms: [propext, Quot.sound]
+'W1.Barrier.le_col' depends on axioms: [propext, Quot.sound]
+'W1.Barrier.lt_next' depends on axioms: [propext, Quot.sound]
+'W1.Barrier.lt_next_last' depends on axioms: [propext, Quot.sound]
+'W1.Barrier.lt_far' depends on axioms: [propext, Quot.sound]
+'W1.Fork.Aux.ceil_le_iff' depends on axioms: [propext, Quot.sound]
+'W1.Fork.Aux.foldl_min_spec' depends on axioms: [propext, Quot.sound]
+'W1.Fork.fork_lower' depends on axioms: [propext, Quot.sound]
+'W1.Fork.fork_attain' depends on axioms: [propext, Quot.sound]
+'W1.Fork.fork_opt' depends on axioms: [propext, Quot.sound]
+'W1.Fork.forkOpt_values' does not depend on any axioms
+'W1.Fork.Aux.st' does not depend on any axioms
+'W1.Fork.Aux.isPre' does not depend on any axioms
+'W1.Fork.Aux.isSuf' does not depend on any axioms
+'W1.Fork.Aux.isLoadP' depends on axioms: [propext]
+'W1.Fork.Aux.K' depends on axioms: [propext]
+'W1.Fork.Aux.st_succ' depends on axioms: [propext, Quot.sound]
+'W1.Fork.Aux.st_succ_some' depends on axioms: [propext, Quot.sound]
+'W1.Fork.Aux.st_succ_none' depends on axioms: [propext, Quot.sound]
+'W1.Fork.Aux.K_succ' depends on axioms: [propext]
+'W1.Fork.Aux.K_mono' depends on axioms: [propext, Quot.sound]
+'W1.Fork.Aux.exec_facts' depends on axioms: [propext]
+'W1.Fork.Aux.wt_change' depends on axioms: [propext, Quot.sound]
+'W1.Fork.Aux.birth' depends on axioms: [propext, Quot.sound]
+'W1.Fork.Aux.creation' depends on axioms: [propext, Quot.sound]
+'W1.Fork.Aux.pre_chain' depends on axioms: [propext, Quot.sound]
+'W1.Fork.Aux.pre_cost' depends on axioms: [propext, Quot.sound]
+'W1.Fork.Aux.br_trace' depends on axioms: [propext, Quot.sound]
+'W1.Fork.Aux.Info' does not depend on any axioms
+'W1.Fork.Aux.Info.casesOn' does not depend on any axioms
+'W1.Fork.Aux.Info.noConfusion' does not depend on any axioms
+'W1.Fork.Aux.Info.rec' does not depend on any axioms
+'W1.Fork.Aux.Info.recOn' does not depend on any axioms
+'W1.Fork.Aux.Info.mk' does not depend on any axioms
+'W1.Fork.Aux.Info.mk.noConfusion' does not depend on any axioms
+'W1.Fork.Aux.Info.b' does not depend on any axioms
+'W1.Fork.Aux.Info.f' does not depend on any axioms
+'W1.Fork.Aux.Info.s' does not depend on any axioms
+'W1.Fork.Aux.Info.e' does not depend on any axioms
+'W1.Fork.Aux.Good' depends on axioms: [propext]
+'W1.Fork.Aux.Good.casesOn' depends on axioms: [propext]
+'W1.Fork.Aux.Good.rec' depends on axioms: [propext]
+'W1.Fork.Aux.Good.recOn' depends on axioms: [propext]
+'W1.Fork.Aux.Good.mk' depends on axioms: [propext]
+'W1.Fork.Aux.Good.fs' depends on axioms: [propext]
+'W1.Fork.Aux.Good.se' depends on axioms: [propext]
+'W1.Fork.Aux.Good.fork' depends on axioms: [propext]
+'W1.Fork.Aux.Good.isFork' depends on axioms: [propext]
+'W1.Fork.Aux.Good.isLast' depends on axioms: [propext]
+'W1.Fork.Aux.Good.wts' depends on axioms: [propext]
+'W1.Fork.Aux.Good.wte' depends on axioms: [propext]
+'W1.Fork.Aux.Good.len' depends on axioms: [propext]
+'W1.Fork.Aux.Good.occ' depends on axioms: [propext]
+'W1.Fork.Aux.out_emit' depends on axioms: [propext, Quot.sound]
+'W1.Fork.Aux.occupy' depends on axioms: [propext]
+'W1.Fork.Aux.occ_bound' depends on axioms: [propext, Quot.sound]
+'W1.Fork.Aux.exists_min_e' depends on axioms: [propext, Quot.sound]
+'W1.Fork.Aux.filter_split' depends on axioms: [propext, Quot.sound]
+'W1.Fork.Aux.inj_of_nodup_map' depends on axioms: [propext, Quot.sound]
+'W1.Fork.Aux.grouping' depends on axioms: [propext, Quot.sound]
+'W1.Fork.Aux.loads_split' depends on axioms: [propext, Quot.sound]
+'W1.Fork.Aux.infos' depends on axioms: [propext]
+'W1.Fork.Aux.lower' depends on axioms: [propext, Quot.sound]
+'W1.Fork.Aux.Seg' depends on axioms: [propext]
+'W1.Fork.Aux.exec_append' does not depend on any axioms
+'W1.Fork.Aux.Seg.refl' depends on axioms: [propext]
+'W1.Fork.Aux.Seg.trans' depends on axioms: [propext, Quot.sound]
+'W1.Fork.Aux.Seg.one' depends on axioms: [propext]
+'W1.Fork.Aux.no_new' does not depend on any axioms
+'W1.Fork.Aux.build' depends on axioms: [propext, Quot.sound]
+'W1.Fork.Aux.erase_append_right'' depends on axioms: [propext]
+'W1.Fork.Aux.forks' depends on axioms: [propext, Quot.sound]
+'W1.Fork.Aux.sweep' depends on axioms: [propext, Quot.sound]
+'W1.Fork.Aux.lockstep' depends on axioms: [propext, Quot.sound]
+'W1.Fork.Aux.emits' depends on axioms: [propext, Quot.sound]
+'W1.Fork.Aux.finish' depends on axioms: [propext, Quot.sound]
+'W1.Fork.Aux.shortGroup' depends on axioms: [propext, Quot.sound]
+'W1.Fork.Aux.fullGroup' depends on axioms: [propext, Quot.sound]
+'W1.Fork.Aux.shorts' depends on axioms: [propext, Quot.sound]
+'W1.Fork.Aux.fulls' depends on axioms: [propext, Quot.sound]
+'W1.Fork.Aux.chunks_le' depends on axioms: [propext, Quot.sound]
+'W1.Fork.Aux.chunks_eq' depends on axioms: [propext, Quot.sound]
+'W1.Fork.Aux.attain' depends on axioms: [propext, Quot.sound]
+'W1.Fork.FParams' does not depend on any axioms
+'W1.Fork.FParams.casesOn' does not depend on any axioms
+'W1.Fork.FParams.noConfusion' does not depend on any axioms
+'W1.Fork.FParams.rec' does not depend on any axioms
+'W1.Fork.FParams.recOn' does not depend on any axioms
+'W1.Fork.FParams.mk' does not depend on any axioms
+'W1.Fork.FParams.mk.noConfusion' does not depend on any axioms
+'W1.Fork.FParams.P' does not depend on any axioms
+'W1.Fork.FParams.L' does not depend on any axioms
+'W1.Fork.FParams.R' does not depend on any axioms
+'W1.Fork.FParams.B' does not depend on any axioms
+'W1.Fork.FParams.N' does not depend on any axioms
+'W1.Fork.FParams.T' does not depend on any axioms
+'W1.Fork.Act' does not depend on any axioms
+'W1.Fork.Act.casesOn' does not depend on any axioms
+'W1.Fork.Act.ctorElim' does not depend on any axioms
+'W1.Fork.Act.noConfusion' does not depend on any axioms
+'W1.Fork.Act.rec' does not depend on any axioms
+'W1.Fork.Act.recOn' does not depend on any axioms
+'W1.Fork.Act.pre' does not depend on any axioms
+'W1.Fork.Act.pre.elim' does not depend on any axioms
+'W1.Fork.Act.pre.noConfusion' does not depend on any axioms
+'W1.Fork.Act.br' does not depend on any axioms
+'W1.Fork.Act.br.elim' does not depend on any axioms
+'W1.Fork.Act.br.noConfusion' does not depend on any axioms
+'W1.Fork.instDecidableEqAct' does not depend on any axioms
+'W1.Fork.instDecidableEqAct.decEq' does not depend on any axioms
+'W1.Fork.instReprAct' does not depend on any axioms
+'W1.Fork.instReprAct.repr' does not depend on any axioms
+'W1.Fork.Wt' does not depend on any axioms
+'W1.Fork.Wt.casesOn' does not depend on any axioms
+'W1.Fork.Wt.ctorElim' does not depend on any axioms
+'W1.Fork.Wt.noConfusion' does not depend on any axioms
+'W1.Fork.Wt.rec' does not depend on any axioms
+'W1.Fork.Wt.recOn' does not depend on any axioms
+'W1.Fork.Wt.pre' does not depend on any axioms
+'W1.Fork.Wt.pre.elim' does not depend on any axioms
+'W1.Fork.Wt.pre.noConfusion' does not depend on any axioms
+'W1.Fork.Wt.suf' does not depend on any axioms
+'W1.Fork.Wt.suf.elim' does not depend on any axioms
+'W1.Fork.Wt.suf.noConfusion' does not depend on any axioms
+'W1.Fork.instDecidableEqWt' does not depend on any axioms
+'W1.Fork.instDecidableEqWt.decEq' does not depend on any axioms
+'W1.Fork.instReprWt' does not depend on any axioms
+'W1.Fork.instReprWt.repr' does not depend on any axioms
+'W1.Fork.FMem' does not depend on any axioms
+'W1.Fork.FMem.casesOn' does not depend on any axioms
+'W1.Fork.FMem.noConfusion' does not depend on any axioms
+'W1.Fork.FMem.rec' does not depend on any axioms
+'W1.Fork.FMem.recOn' does not depend on any axioms
+'W1.Fork.FMem.mk' does not depend on any axioms
+'W1.Fork.FMem.mk.noConfusion' does not depend on any axioms
+'W1.Fork.FMem.chip' does not depend on any axioms
+'W1.Fork.FMem.wt' does not depend on any axioms
+'W1.Fork.FMem.out' does not depend on any axioms
+'W1.Fork.instDecidableEqFMem' does not depend on any axioms
+'W1.Fork.instDecidableEqFMem.decEq' does not depend on any axioms
+'W1.Fork.instReprFMem' depends on axioms: [propext]
+'W1.Fork.instReprFMem.repr' depends on axioms: [propext]
+'W1.Fork.FMove' does not depend on any axioms
+'W1.Fork.FMove.casesOn' does not depend on any axioms
+'W1.Fork.FMove.ctorElim' does not depend on any axioms
+'W1.Fork.FMove.noConfusion' does not depend on any axioms
+'W1.Fork.FMove.rec' does not depend on any axioms
+'W1.Fork.FMove.recOn' does not depend on any axioms
+'W1.Fork.FMove.load' does not depend on any axioms
+'W1.Fork.FMove.load.elim' does not depend on any axioms
+'W1.Fork.FMove.load.noConfusion' does not depend on any axioms
+'W1.Fork.FMove.input' does not depend on any axioms
+'W1.Fork.FMove.input.elim' does not depend on any axioms
+'W1.Fork.FMove.stepPre' does not depend on any axioms
+'W1.Fork.FMove.stepPre.elim' does not depend on any axioms
+'W1.Fork.FMove.stepPre.noConfusion' does not depend on any axioms
+'W1.Fork.FMove.fork' does not depend on any axioms
+'W1.Fork.FMove.fork.elim' does not depend on any axioms
+'W1.Fork.FMove.fork.noConfusion' does not depend on any axioms
+'W1.Fork.FMove.stepSuf' does not depend on any axioms
+'W1.Fork.FMove.stepSuf.elim' does not depend on any axioms
+'W1.Fork.FMove.stepSuf.noConfusion' does not depend on any axioms
+'W1.Fork.FMove.emit' does not depend on any axioms
+'W1.Fork.FMove.emit.elim' does not depend on any axioms
+'W1.Fork.FMove.emit.noConfusion' does not depend on any axioms
+'W1.Fork.FMove.dup' does not depend on any axioms
+'W1.Fork.FMove.dup.elim' does not depend on any axioms
+'W1.Fork.FMove.dup.noConfusion' does not depend on any axioms
+'W1.Fork.FMove.drop' does not depend on any axioms
+'W1.Fork.FMove.drop.elim' does not depend on any axioms
+'W1.Fork.FMove.drop.noConfusion' does not depend on any axioms
+'W1.Fork.instDecidableEqFMove' does not depend on any axioms
+'W1.Fork.instDecidableEqFMove.decEq' does not depend on any axioms
+'W1.Fork.instReprFMove' does not depend on any axioms
+'W1.Fork.instReprFMove.repr' does not depend on any axioms
+'W1.Fork.FMem.apply' does not depend on any axioms
+'W1.Fork.Enabled' does not depend on any axioms
+'W1.Fork.Exec' does not depend on any axioms
+'W1.Fork.Exec.casesOn' does not depend on any axioms
+'W1.Fork.Exec.rec' does not depend on any axioms
+'W1.Fork.Exec.recOn' does not depend on any axioms
+'W1.Fork.Exec.nil' does not depend on any axioms
+'W1.Fork.Exec.cons' does not depend on any axioms
+'W1.Fork.FMem.init' does not depend on any axioms
+'W1.Fork.Complete' does not depend on any axioms
+'W1.Fork.Schedule' does not depend on any axioms
+'W1.Fork.FMove.isLoad' depends on axioms: [propext]
+'W1.Fork.loads' depends on axioms: [propext]
+'W1.Fork.groupCost' does not depend on any axioms
+'W1.Fork.forkOpt' does not depend on any axioms
+'W1.barrier_attain' depends on axioms: [propext, Quot.sound]
+'W1.fused_attain' depends on axioms: [propext, Quot.sound]
+'W1.fused_attain_one' depends on axioms: [propext, Quot.sound]
+'W1.gap_linear' depends on axioms: [propext, Quot.sound]
+'W1.hopt_barrier' depends on axioms: [propext, Quot.sound]
+'W1.hopt_fused' depends on axioms: [propext, Quot.sound]
+'W1.hopt_fused_one' depends on axioms: [propext, Quot.sound]
+'W1.saving_le' depends on axioms: [propext, Quot.sound]
+'W1.fusion_separation' depends on axioms: [propext, Quot.sound]
+'W1.fusion_gap_unbounded' depends on axioms: [propext, Quot.sound]
+'W1.fusion_instances' depends on axioms: [propext, Quot.sound]
+'W1.Fusion.Run' does not depend on any axioms
+'W1.Fusion.Run.refl' does not depend on any axioms
+'W1.Fusion.Run.trans' depends on axioms: [propext]
+'W1.Fusion.Run.evict' does not depend on any axioms
+'W1.Fusion.nodup_from' depends on axioms: [propext, Quot.sound]
+'W1.Fusion.nil_of_no_mem' does not depend on any axioms
+'W1.Fusion.setRow' does not depend on any axioms
+'W1.Fusion.natMemDec' does not depend on any axioms
+'W1.Fusion.setRows' does not depend on any axioms
+'W1.Fusion.setRow_same' depends on axioms: [propext]
+'W1.Fusion.setRow_layer' does not depend on any axioms
+'W1.Fusion.setRow_row' does not depend on any axioms
+'W1.Fusion.setRow_self' depends on axioms: [Quot.sound]
+'W1.Fusion.setRow_setRow' depends on axioms: [Quot.sound]
+'W1.Fusion.segPages' does not depend on any axioms
+'W1.Fusion.mem_segPages' depends on axioms: [propext, Quot.sound]
+'W1.Fusion.Open' does not depend on any axioms
+'W1.Fusion.Open.ready' depends on axioms: [propext, Quot.sound]
+'W1.Fusion.Open.next' depends on axioms: [propext, Quot.sound]
+'W1.Fusion.bump_setRow' depends on axioms: [propext, Quot.sound]
+'W1.Fusion.missSeg' depends on axioms: [propext, Quot.sound]
+'W1.Fusion.hitSeg' depends on axioms: [propext, Quot.sound]
+'W1.Fusion.saveSeg' depends on axioms: [propext, Quot.sound]
+'W1.Fusion.missRows' depends on axioms: [propext, Quot.sound]
+'W1.Fusion.hitRows' depends on axioms: [propext, Quot.sound]
+'W1.Fusion.saveRow' depends on axioms: [propext, Quot.sound]
+'W1.Fusion.Start' does not depend on any axioms
+'W1.Fusion.instDecidableStart' does not depend on any axioms
+'W1.Fusion.erow' does not depend on any axioms
+'W1.Fusion.ecol' does not depend on any axioms
+'W1.Fusion.entry' does not depend on any axioms
+'W1.Fusion.older' does not depend on any axioms
+'W1.Fusion.cacheB' does not depend on any axioms
+'W1.Fusion.mem_older' depends on axioms: [propext, Quot.sound]
+'W1.Fusion.mod_ne_of_close' depends on axioms: [propext, Quot.sound]
+'W1.Fusion.start_gap' depends on axioms: [propext, Quot.sound]
+'W1.Fusion.older_nodup' depends on axioms: [propext, Quot.sound]
+'W1.Fusion.older_len' depends on axioms: [propext, Quot.sound]
+'W1.Fusion.older_mat' depends on axioms: [propext, Quot.sound]
+'W1.Fusion.cacheB_nodup' depends on axioms: [propext, Quot.sound]
+'W1.Fusion.consumeRow' depends on axioms: [propext, Quot.sound]
+'W1.Fusion.progB' does not depend on any axioms
+'W1.Fusion.stageB' depends on axioms: [propext, Quot.sound]
+'W1.Fusion.succ_divmod' depends on axioms: [propext, Quot.sound]
+'W1.Fusion.count_starts' depends on axioms: [propext, Quot.sound]
+'W1.Fusion.count_mBarrier' depends on axioms: [propext, Quot.sound]
+'W1.Fusion.count_multiples' depends on axioms: [propext, Quot.sound]
+'W1.Fusion.sumTo_shift' depends on axioms: [propext, Quot.sound]
+'W1.Fusion.Sel' does not depend on any axioms
+'W1.Fusion.instDecidableSel' does not depend on any axioms
+'W1.Fusion.base' does not depend on any axioms
+'W1.Fusion.klen' does not depend on any axioms
+'W1.Fusion.keep' does not depend on any axioms
+'W1.Fusion.inLen' does not depend on any axioms
+'W1.Fusion.progF' does not depend on any axioms
+'W1.Fusion.cacheF' does not depend on any axioms
+'W1.Fusion.Room' does not depend on any axioms
+'W1.Fusion.le_ceil_mul' depends on axioms: [propext, Quot.sound]
+'W1.Fusion.ceil_le' depends on axioms: [propext, Quot.sound]
+'W1.Fusion.klen_le' depends on axioms: [propext]
+'W1.Fusion.klen_pos' depends on axioms: [propext, Quot.sound]
+'W1.Fusion.sum_klen' depends on axioms: [propext, Quot.sound]
+'W1.Fusion.mem_keep' depends on axioms: [propext, Quot.sound]
+'W1.Fusion.keep_nodup' depends on axioms: [propext, Quot.sound]
+'W1.Fusion.keep_length' depends on axioms: [propext, Quot.sound]
+'W1.Fusion.disjoint_in_out' depends on axioms: [propext, Quot.sound]
+'W1.Fusion.stageF' depends on axioms: [propext, Quot.sound]
+'W1.Val' does not depend on any axioms
+'W1.Val.casesOn' does not depend on any axioms
+'W1.Val.ctorElim' does not depend on any axioms
+'W1.Val.noConfusion' does not depend on any axioms
+'W1.Val.rec' does not depend on any axioms
+'W1.Val.recOn' does not depend on any axioms
+'W1.Val.weight' does not depend on any axioms
+'W1.Val.weight.elim' does not depend on any axioms
+'W1.Val.weight.noConfusion' does not depend on any axioms
+'W1.Val.input' does not depend on any axioms
+'W1.Val.input.elim' does not depend on any axioms
+'W1.Val.input.noConfusion' does not depend on any axioms
+'W1.Val.acc' does not depend on any axioms
+'W1.Val.acc.elim' does not depend on any axioms
+'W1.Val.acc.noConfusion' does not depend on any axioms
+'W1.instDecidableEqVal' does not depend on any axioms
+'W1.instDecidableEqVal.decEq' does not depend on any axioms
+'W1.instReprVal' does not depend on any axioms
+'W1.instReprVal.repr' does not depend on any axioms
+'W1.Val.isWeight' depends on axioms: [propext]
+'W1.operand' does not depend on any axioms
+'W1.Params' does not depend on any axioms
+'W1.Params.casesOn' does not depend on any axioms
+'W1.Params.noConfusion' does not depend on any axioms
+'W1.Params.rec' does not depend on any axioms
+'W1.Params.recOn' does not depend on any axioms
+'W1.Params.mk' does not depend on any axioms
+'W1.Params.mk.noConfusion' does not depend on any axioms
+'W1.Params.d' does not depend on any axioms
+'W1.Params.L' does not depend on any axioms
+'W1.Params.R' does not depend on any axioms
+'W1.Params.S' does not depend on any axioms
+'W1.Params.b' does not depend on any axioms
+'W1.Params.p' does not depend on any axioms
+'W1.Params.greenWeights' does not depend on any axioms
+'W1.Params.T' does not depend on any axioms
+'W1.Params.K' does not depend on any axioms
+'W1.Params.M1' does not depend on any axioms
+'W1.Mem' does not depend on any axioms
+'W1.Mem.casesOn' does not depend on any axioms
+'W1.Mem.noConfusion' does not depend on any axioms
+'W1.Mem.rec' does not depend on any axioms
+'W1.Mem.recOn' does not depend on any axioms
+'W1.Mem.mk' does not depend on any axioms
+'W1.Mem.mk.noConfusion' does not depend on any axioms
+'W1.Mem.sram' does not depend on any axioms
+'W1.Mem.green' does not depend on any axioms
+'W1.Mem.blue' does not depend on any axioms
+'W1.Move' does not depend on any axioms
+'W1.Move.casesOn' does not depend on any axioms
+'W1.Move.ctorElim' does not depend on any axioms
+'W1.Move.noConfusion' does not depend on any axioms
+'W1.Move.rec' does not depend on any axioms
+'W1.Move.recOn' does not depend on any axioms
+'W1.Move.read' does not depend on any axioms
+'W1.Move.read.elim' does not depend on any axioms
+'W1.Move.read.noConfusion' does not depend on any axioms
+'W1.Move.readGreen' does not depend on any axioms
+'W1.Move.readGreen.elim' does not depend on any axioms
+'W1.Move.readGreen.noConfusion' does not depend on any axioms
+'W1.Move.write' does not depend on any axioms
+'W1.Move.write.elim' does not depend on any axioms
+'W1.Move.write.noConfusion' does not depend on any axioms
+'W1.Move.writeGreen' does not depend on any axioms
+'W1.Move.writeGreen.elim' does not depend on any axioms
+'W1.Move.writeGreen.noConfusion' does not depend on any axioms
+'W1.Move.toGreen' does not depend on any axioms
+'W1.Move.toGreen.elim' does not depend on any axioms
+'W1.Move.toGreen.noConfusion' does not depend on any axioms
+'W1.Move.toSram' does not depend on any axioms
+'W1.Move.toSram.elim' does not depend on any axioms
+'W1.Move.toSram.noConfusion' does not depend on any axioms
+'W1.Move.dupSram' does not depend on any axioms
+'W1.Move.dupSram.elim' does not depend on any axioms
+'W1.Move.dupSram.noConfusion' does not depend on any axioms
+'W1.Move.dupGreen' does not depend on any axioms
+'W1.Move.dupGreen.elim' does not depend on any axioms
+'W1.Move.dupGreen.noConfusion' does not depend on any axioms
+'W1.Move.dropSram' does not depend on any axioms
+'W1.Move.dropSram.elim' does not depend on any axioms
+'W1.Move.dropSram.noConfusion' does not depend on any axioms
+'W1.Move.dropGreen' does not depend on any axioms
+'W1.Move.dropGreen.elim' does not depend on any axioms
+'W1.Move.dropGreen.noConfusion' does not depend on any axioms
+'W1.Move.zero' does not depend on any axioms
+'W1.Move.zero.elim' does not depend on any axioms
+'W1.Move.zero.noConfusion' does not depend on any axioms
+'W1.Move.mac' does not depend on any axioms
+'W1.Move.mac.elim' does not depend on any axioms
+'W1.Move.mac.noConfusion' does not depend on any axioms
+'W1.instDecidableEqMove' does not depend on any axioms
+'W1.instDecidableEqMove.decEq' does not depend on any axioms
+'W1.instReprMove' does not depend on any axioms
+'W1.instReprMove.repr' does not depend on any axioms
+'W1.Move.cost' depends on axioms: [propext]
+'W1.dramCost' depends on axioms: [propext]
+'W1.Mem.apply' does not depend on any axioms
+'W1.Enabled' depends on axioms: [propext]
+'W1.Fits' does not depend on any axioms
+'W1.Exec' depends on axioms: [propext]
+'W1.Exec.casesOn' depends on axioms: [propext]
+'W1.Exec.rec' depends on axioms: [propext]
+'W1.Exec.recOn' depends on axioms: [propext]
+'W1.Exec.nil' does not depend on any axioms
+'W1.Exec.cons' depends on axioms: [propext]
+'W1.sources' does not depend on any axioms
+'W1.Mem.init' does not depend on any axioms
+'W1.output' does not depend on any axioms
+'W1.Complete' does not depend on any axioms
+'W1.Schedule' depends on axioms: [propext]
+'W1.QOpt' depends on axioms: [propext]
+'W1.Mac' does not depend on any axioms
+'W1.Mac.casesOn' does not depend on any axioms
+'W1.Mac.noConfusion' does not depend on any axioms
+'W1.Mac.rec' does not depend on any axioms
+'W1.Mac.recOn' does not depend on any axioms
+'W1.Mac.mk' does not depend on any axioms
+'W1.Mac.mk.noConfusion' does not depend on any axioms
+'W1.Mac.layer' does not depend on any axioms
+'W1.Mac.row' does not depend on any axioms
+'W1.Mac.col' does not depend on any axioms
+'W1.instDecidableEqMac' does not depend on any axioms
+'W1.instDecidableEqMac.decEq' does not depend on any axioms
+'W1.instReprMac' does not depend on any axioms
+'W1.instReprMac.repr' does not depend on any axioms
+'W1.Page' does not depend on any axioms
+'W1.Page.casesOn' does not depend on any axioms
+'W1.Page.noConfusion' does not depend on any axioms
+'W1.Page.rec' does not depend on any axioms
+'W1.Page.recOn' does not depend on any axioms
+'W1.Page.mk' does not depend on any axioms
+'W1.Page.mk.noConfusion' does not depend on any axioms
+'W1.Page.mat' does not depend on any axioms
+'W1.Page.row' does not depend on any axioms
+'W1.Page.col' does not depend on any axioms
+'W1.instDecidableEqPage' does not depend on any axioms
+'W1.instDecidableEqPage.decEq' does not depend on any axioms
+'W1.instReprPage' does not depend on any axioms
+'W1.instReprPage.repr' does not depend on any axioms
+'W1.Mac.page' does not depend on any axioms
+'W1.Mac.Valid' does not depend on any axioms
+'W1.Pred' does not depend on any axioms
+'W1.IsTopo' does not depend on any axioms
+'W1.IsTopo.casesOn' does not depend on any axioms
+'W1.IsTopo.rec' does not depend on any axioms
+'W1.IsTopo.recOn' does not depend on any axioms
+'W1.IsTopo.mk' does not depend on any axioms
+'W1.IsTopo.nodup' does not depend on any axioms
+'W1.IsTopo.mem_iff' does not depend on any axioms
+'W1.IsTopo.pred_mem' does not depend on any axioms
+'W1.IsBarrier' does not depend on any axioms
+'W1.Serve' does not depend on any axioms
+'W1.Serve.casesOn' does not depend on any axioms
+'W1.Serve.rec' does not depend on any axioms
+'W1.Serve.recOn' does not depend on any axioms
+'W1.Serve.nil' does not depend on any axioms
+'W1.Serve.evict' does not depend on any axioms
+'W1.Serve.hit' does not depend on any axioms
+'W1.Serve.miss' does not depend on any axioms
+'W1.HCost' does not depend on any axioms
+'W1.HCostBarrier' does not depend on any axioms
+'W1.HOpt' does not depend on any axioms
+'W1.HOptBarrier' does not depend on any axioms
+'W1.mBarrier' does not depend on any axioms
+'W1.tab' does not depend on any axioms
+'W1.tab_getD' depends on axioms: [propext]
+'W1.tuples' does not depend on any axioms
+'W1.tab_mem' depends on axioms: [propext, Quot.sound]
+'W1.tuples_getD' depends on axioms: [propext, Quot.sound]
+'W1.subs' does not depend on any axioms
+'W1.subs_good' depends on axioms: [propext, Quot.sound]
+'W1.canon' does not depend on any axioms
+'W1.canon_mem_subs' depends on axioms: [propext, Quot.sound]
+'W1.mem_canon' does not depend on any axioms
+'W1.BState' does not depend on any axioms
+'W1.BState.casesOn' does not depend on any axioms
+'W1.BState.noConfusion' does not depend on any axioms
+'W1.BState.rec' does not depend on any axioms
+'W1.BState.recOn' does not depend on any axioms
+'W1.BState.mk' does not depend on any axioms
+'W1.BState.mk.noConfusion' does not depend on any axioms
+'W1.BState.rows' does not depend on any axioms
+'W1.BState.cache' does not depend on any axioms
+'W1.bstates' does not depend on any axioms
+'W1.mem_bstates' depends on axioms: [propext, Quot.sound]
+'W1.startProg' depends on axioms: [propext]
+'W1.cutProg' depends on axioms: [propext]
+'W1.supp_start' depends on axioms: [propext]
+'W1.supp_cut' depends on axioms: [propext]
+'W1.supp_full'' does not depend on any axioms
+'W1.layerCost' depends on axioms: [propext]
+'W1.costToGo' depends on axioms: [propext]
+'W1.layerCost_spec' depends on axioms: [propext, Quot.sound]
+'W1.costToGo_spec' depends on axioms: [propext, Quot.sound]
+'W1.unF_full' depends on axioms: [Quot.sound]
+'W1.shiftF_full' depends on axioms: [Quot.sound]
+'W1.inside_start' depends on axioms: [propext]
+'W1.cut_eq' depends on axioms: [propext, Quot.sound]
+'W1.costToGo_succ' depends on axioms: [propext, Quot.sound]
+'W1.climb' depends on axioms: [propext, Quot.sound]
+'W1.costToGo_spread' depends on axioms: [propext, Quot.sound]
+'W1.trimBound' does not depend on any axioms
+'W1.profileOpt' depends on axioms: [propext]
+'W1.trim_preserves' depends on axioms: [propext, Quot.sound]
+'W1.emptyState' does not depend on any axioms
+'W1.firstProfile' depends on axioms: [propext]
+'W1.trimmedProfile' depends on axioms: [propext]
+'W1.empty_mem' depends on axioms: [propext, Quot.sound]
+'W1.costToGo_empty' depends on axioms: [propext, Quot.sound]
+'W1.trimmedProfile_opt' depends on axioms: [propext, Quot.sound]
+'W1.hopt_eventually_periodic' depends on axioms: [propext, Quot.sound]
+'W1.allPages' does not depend on any axioms
+'W1.mem_allPages' depends on axioms: [propext, Quot.sound]
+'W1.allPages_nodup' depends on axioms: [propext, Quot.sound]
+'W1.Good' does not depend on any axioms
+'W1.DRun.good' depends on axioms: [propext, Quot.sound]
+'W1.rot' does not depend on any axioms
+'W1.unrot' does not depend on any axioms
+'W1.rot_unrot' depends on axioms: [propext, Quot.sound]
+'W1.unrot_rot' depends on axioms: [propext, Quot.sound]
+'W1.rot_page' depends on axioms: [propext, Quot.sound]
+'W1.unrot_page' depends on axioms: [propext]
+'W1.shiftF' does not depend on any axioms
+'W1.unF' does not depend on any axioms
+'W1.shiftF_bump' depends on axioms: [propext, Quot.sound]
+'W1.unF_bump' depends on axioms: [propext, Quot.sound]
+'W1.map_nodup_of_inv' depends on axioms: [propext, Quot.sound]
+'W1.drun_shift' depends on axioms: [propext, Quot.sound]
+'W1.drun_unshift' depends on axioms: [propext, Quot.sound]
+'W1.Inside' does not depend on any axioms
+'W1.AtCut' does not depend on any axioms
+'W1.Inside.row1' depends on axioms: [propext, Quot.sound]
+'W1.inside_bump' depends on axioms: [propext, Quot.sound]
+'W1.drun_cut' depends on axioms: [propext, Quot.sound]
+'W1.inter_count' depends on axioms: [propext, Quot.sound]
+'W1.follow_same' depends on axioms: [propext, Quot.sound]
+'W1.follow_skip' depends on axioms: [propext, Quot.sound]
+'W1.drun_follow' depends on axioms: [propext, Quot.sound]
+'W1.oadd_sound' depends on axioms: [propext]
+'W1.oadd_le' depends on axioms: [propext]
+'W1.LEv.refl' does not depend on any axioms
+'W1.opt_ext' depends on axioms: [propext, Quot.sound]
+'W1.minL_congr' depends on axioms: [propext, Quot.sound]
+'W1.pigeonhole' depends on axioms: [propext, Quot.sound]
+'W1.encode' does not depend on any axioms
+'W1.encode_lt' depends on axioms: [propext, Quot.sound]
+'W1.encode_inj' depends on axioms: [propext]
+'W1.pairing' depends on axioms: [propext]
+'W1.advance' depends on axioms: [propext]
+'W1.trim' depends on axioms: [propext]
+'W1.trimmed' depends on axioms: [propext]
+'W1.trim_sound' depends on axioms: [propext]
+'W1.trim_keep' depends on axioms: [propext]
+'W1.minL_lower' depends on axioms: [propext]
+'W1.minL_trim' depends on axioms: [propext, Quot.sound]
+'W1.pairing_trim' depends on axioms: [propext, Quot.sound]
+'W1.pairing_advance' depends on axioms: [propext, Quot.sound]
+'W1.pairing_trimmed' depends on axioms: [propext, Quot.sound]
+'W1.Shifted' does not depend on any axioms
+'W1.minL_shifted' depends on axioms: [propext, Quot.sound]
+'W1.oadd_map' depends on axioms: [propext]
+'W1.advance_shifted' depends on axioms: [propext, Quot.sound]
+'W1.pairing_shifted' depends on axioms: [propext, Quot.sound]
+'W1.trim_shifted' depends on axioms: [propext, Quot.sound]
+'W1.trimmed_shifted' depends on axioms: [propext, Quot.sound]
+'W1.level' depends on axioms: [propext]
+'W1.level_lt' depends on axioms: [propext, Quot.sound]
+'W1.trimmed_level_lt' depends on axioms: [propext, Quot.sound]
+'W1.shifted_of_level' depends on axioms: [propext, Quot.sound]
+'W1.advance_min_le' depends on axioms: [propext]
+'W1.trimmed_min_mono' depends on axioms: [propext, Quot.sound]
+'W1.trimmed_repeats' depends on axioms: [propext, Quot.sound]
+'W1.stepN_periods' depends on axioms: [propext]
+'W1.minZero_periodic' depends on axioms: [propext]
+'W1.PeriodRow' depends on axioms: [propext]
+'W1.PeriodRow.casesOn' depends on axioms: [propext]
+'W1.PeriodRow.rec' depends on axioms: [propext]
+'W1.PeriodRow.recOn' depends on axioms: [propext]
+'W1.PeriodRow.mk' depends on axioms: [propext]
+'W1.PeriodRow.period' depends on axioms: [propext]
+'W1.PeriodRow.length' depends on axioms: [propext]
+'W1.PeriodRow.optimum' depends on axioms: [propext]
+'W1.PeriodRow.size' depends on axioms: [propext]
+'W1.periodRow_of_check' depends on axioms: [propext, Quot.sound]
+'W1.PeriodRow.extend' depends on axioms: [propext, Quot.sound]
+'W1.period_table' depends on axioms: [propext, Quot.sound]
+'W1.hopt_two_two' depends on axioms: [propext, Quot.sound]
+'W1.qopt_two_two' depends on axioms: [propext, Quot.sound]
+'W1.two_two_five' depends on axioms: [propext, Quot.sound]
+'W1.eventually_affine_periodic' depends on axioms: [propext, Quot.sound]
+'W1.omin' does not depend on any axioms
+'W1.oadd' depends on axioms: [propext]
+'W1.minL' does not depend on any axioms
+'W1.omin_sound' depends on axioms: [propext]
+'W1.omin_le' depends on axioms: [propext]
+'W1.minL_sound' depends on axioms: [propext]
+'W1.minL_le' depends on axioms: [propext]
+'W1.IsMinO' does not depend on any axioms
+'W1.IsMinO.ext' depends on axioms: [propext, Quot.sound]
+'W1.search' does not depend on any axioms
+'W1.exists_not_mem' depends on axioms: [propext, Quot.sound]
+'W1.Supp' does not depend on any axioms
+'W1.tot' does not depend on any axioms
+'W1.sumTo_succ_at' depends on axioms: [propext, Quot.sound]
+'W1.tot_bump' depends on axioms: [propext, Quot.sound]
+'W1.supp_bump' depends on axioms: [propext]
+'W1.DRun.len' depends on axioms: [propext, Quot.sound]
+'W1.decReady' depends on axioms: [propext]
+'W1.box' does not depend on any axioms
+'W1.mem_box' depends on axioms: [propext, Quot.sound]
+'W1.decAll' does not depend on any axioms
+'W1.Arrived' does not depend on any axioms
+'W1.instDecidableArrived' does not depend on any axioms
+'W1.opt' depends on axioms: [propext]
+'W1.map_succ_sound' does not depend on any axioms
+'W1.opt_sound' depends on axioms: [propext, Quot.sound]
+'W1.LEv.succ' does not depend on any axioms
+'W1.opt_le' depends on axioms: [propext, Quot.sound]
+'W1.RunTo' does not depend on any axioms
+'W1.best' depends on axioms: [propext]
+'W1.best_spec' depends on axioms: [propext, Quot.sound]
+'W1.supp_zero' does not depend on any axioms
+'W1.supp_full' does not depend on any axioms
+'W1.Hopt' depends on axioms: [propext]
+'W1.hopt_spec' depends on axioms: [propext, Quot.sound]
+'W1.Reach' does not depend on any axioms
+'W1.Reach.casesOn' does not depend on any axioms
+'W1.Reach.rec' does not depend on any axioms
+'W1.Reach.recOn' does not depend on any axioms
+'W1.Reach.start' does not depend on any axioms
+'W1.Reach.evict' does not depend on any axioms
+'W1.Reach.hit' does not depend on any axioms
+'W1.Reach.miss' does not depend on any axioms
+'W1.reach_of_drun' does not depend on any axioms
+'W1.drun_of_reach' does not depend on any axioms
+'W1.hcost_iff_reach' depends on axioms: [propext, Quot.sound]
+'W1.Two.pg' does not depend on any axioms
+'W1.Two.pg_inj' depends on axioms: [propext, Quot.sound]
+'W1.Two.cset' does not depend on any axioms
+'W1.Two.mem_cset' depends on axioms: [propext, Quot.sound]
+'W1.Two.cset_nodup' depends on axioms: [propext, Quot.sound]
+'W1.Two.len_filter' depends on axioms: [propext, Quot.sound]
+'W1.Two.cset_length' depends on axioms: [propext, Quot.sound]
+'W1.Two.Snd' depends on axioms: [propext]
+'W1.Two.snd_nil' depends on axioms: [propext]
+'W1.Two.Snd.merge' depends on axioms: [propext]
+'W1.Two.Snd.serve' depends on axioms: [propext, Quot.sound]
+'W1.Two.swp_facts' depends on axioms: [propext]
+'W1.Two.pg_swap' depends on axioms: [propext, Quot.sound]
+'W1.Two.mem_cset_swap' depends on axioms: [propext, Quot.sound]
+'W1.Two.mem_cset_unswap' depends on axioms: [propext, Quot.sound]
+'W1.Two.Snd.swap' depends on axioms: [propext, Quot.sound]
+'W1.Two.Cov' depends on axioms: [propext]
+'W1.Two.Cov.left' depends on axioms: [propext]
+'W1.Two.Cov.right' depends on axioms: [propext]
+'W1.Two.Cov.having' depends on axioms: [propext, Quot.sound]
+'W1.Two.Cov.hit' depends on axioms: [propext, Quot.sound]
+'W1.Two.Cov.miss' depends on axioms: [propext, Quot.sound]
+'W1.Two.Cov.swap' depends on axioms: [propext, Quot.sound]
+'W1.Two.n10' depends on axioms: [propext]
+'W1.Two.n01' depends on axioms: [propext]
+'W1.Two.n11' depends on axioms: [propext]
+'W1.Two.n20' depends on axioms: [propext]
+'W1.Two.n02' depends on axioms: [propext]
+'W1.Two.n21' depends on axioms: [propext]
+'W1.Two.n12' depends on axioms: [propext]
+'W1.Two.n2010' depends on axioms: [propext]
+'W1.Two.n2001' depends on axioms: [propext]
+'W1.Two.n2011' depends on axioms: [propext]
+'W1.Two.n2110' depends on axioms: [propext]
+'W1.Two.n2101' depends on axioms: [propext]
+'W1.Two.n2111' depends on axioms: [propext]
+'W1.Two.n22' depends on axioms: [propext]
+'W1.Two.step_eq' depends on axioms: [propext]
+'W1.Two.lp' does not depend on any axioms
+'W1.Two.lp_lt' depends on axioms: [propext]
+'W1.Two.lp_a' depends on axioms: [propext]
+'W1.Two.lp_b' depends on axioms: [propext]
+'W1.Two.lp_c' depends on axioms: [propext, Quot.sound]
+'W1.Two.lp_d' depends on axioms: [propext, Quot.sound]
+'W1.Two.lp_far' depends on axioms: [propext, Quot.sound]
+'W1.Two.lp_row' depends on axioms: [propext, Quot.sound]
+'W1.Two.eq_lp' depends on axioms: [propext, Quot.sound]
+'W1.Two.bump_a' depends on axioms: [propext, Quot.sound]
+'W1.Two.bump_b' depends on axioms: [propext, Quot.sound]
+'W1.Two.bump_c' depends on axioms: [propext, Quot.sound]
+'W1.Two.bump_d' depends on axioms: [propext, Quot.sound]
+'W1.Two.lp_next' depends on axioms: [propext, Quot.sound]
+'W1.Two.ready_cur' depends on axioms: [propext, Quot.sound]
+'W1.Two.ready_c' depends on axioms: [propext, Quot.sound]
+'W1.Two.ready_d' depends on axioms: [propext, Quot.sound]
+'W1.Two.page_a' depends on axioms: [propext]
+'W1.Two.page_b' depends on axioms: [propext]
+'W1.Two.page_c' depends on axioms: [propext, Quot.sound]
+'W1.Two.page_d' depends on axioms: [propext, Quot.sound]
+'W1.Two.Snd.a0' depends on axioms: [propext, Quot.sound]
+'W1.Two.Snd.a1' depends on axioms: [propext, Quot.sound]
+'W1.Two.Snd.b0' depends on axioms: [propext, Quot.sound]
+'W1.Two.Snd.b1' depends on axioms: [propext, Quot.sound]
+'W1.Two.Snd.c0' depends on axioms: [propext, Quot.sound]
+'W1.Two.Snd.d0' depends on axioms: [propext, Quot.sound]
+'W1.Two.SndP' depends on axioms: [propext]
+'W1.Two.SndP.step' depends on axioms: [propext, Quot.sound]
+'W1.Two.stepN_succ' depends on axioms: [propext]
+'W1.Two.lp_zero' depends on axioms: [propext, Quot.sound]
+'W1.Two.start_get' depends on axioms: [propext]
+'W1.Two.sndP' depends on axioms: [propext, Quot.sound]
+'W1.Two.tab' depends on axioms: [propext]
+'W1.Two.Shape' does not depend on any axioms
+'W1.Two.Matched' depends on axioms: [propext]
+'W1.Two.matched_done' depends on axioms: [propext, Quot.sound]
+'W1.Two.adv_a' depends on axioms: [propext]
+'W1.Two.adv_b' depends on axioms: [propext]
+'W1.Two.adv_c' depends on axioms: [propext]
+'W1.Two.adv_d' depends on axioms: [propext]
+'W1.Two.matched_step' depends on axioms: [propext, Quot.sound]
+'W1.Two.matched' depends on axioms: [propext, Quot.sound]
+'W1.Two.fullProg_eq' depends on axioms: [propext, Quot.sound]
+'W1.Two.lp_full' depends on axioms: [propext, Quot.sound]
+'W1.hopt_two_iff' depends on axioms: [propext, Quot.sound]
+'W1.row1' depends on axioms: [propext]
+'W1.row2' depends on axioms: [propext]
+'W1.row3' depends on axioms: [propext]
+'W1.row4' depends on axioms: [propext]
+'W1.row5' depends on axioms: [propext]
+'W1.row6' depends on axioms: [propext]
+'W1.row7' depends on axioms: [propext]
+'W1.row8' depends on axioms: [propext]
+'W1.Tr' does not depend on any axioms
+'W1.Tr.below' does not depend on any axioms
+'W1.Tr.brecOn' does not depend on any axioms
+'W1.Tr.casesOn' does not depend on any axioms
+'W1.Tr.ctorElim' does not depend on any axioms
+'W1.Tr.noConfusion' does not depend on any axioms
+'W1.Tr.rec' does not depend on any axioms
+'W1.Tr.recOn' does not depend on any axioms
+'W1.Tr.nil' does not depend on any axioms
+'W1.Tr.nil.elim' does not depend on any axioms
+'W1.Tr.leaf' does not depend on any axioms
+'W1.Tr.leaf.elim' does not depend on any axioms
+'W1.Tr.leaf.noConfusion' does not depend on any axioms
+'W1.Tr.node' does not depend on any axioms
+'W1.Tr.node.elim' does not depend on any axioms
+'W1.Tr.node.noConfusion' does not depend on any axioms
+'W1.instDecidableEqTr' does not depend on any axioms
+'W1.instDecidableEqTr.decEq' does not depend on any axioms
+'W1.instReprTr' does not depend on any axioms
+'W1.instReprTr.repr' does not depend on any axioms
+'W1.Tr.lo' depends on axioms: [propext]
+'W1.Tr.hi' depends on axioms: [propext]
+'W1.Tr.mk' depends on axioms: [propext]
+'W1.Tr.val' depends on axioms: [propext]
+'W1.Tr.get' depends on axioms: [propext]
+'W1.Tr.merge' depends on axioms: [propext]
+'W1.Tr.shift' does not depend on any axioms
+'W1.Tr.having' depends on axioms: [propext]
+'W1.Tr.insert' depends on axioms: [propext]
+'W1.Tr.exact' depends on axioms: [propext]
+'W1.Tr.room' depends on axioms: [propext]
+'W1.Tr.swap' depends on axioms: [propext]
+'W1.Tr.least' depends on axioms: [propext]
+'W1.Tr.size' does not depend on any axioms
+'W1.Tr.beq' depends on axioms: [propext]
+'W1.Tr.beq_sound' depends on axioms: [propext]
+'W1.serve' depends on axioms: [propext]
+'W1.Profile' does not depend on any axioms
+'W1.Profile.casesOn' does not depend on any axioms
+'W1.Profile.noConfusion' does not depend on any axioms
+'W1.Profile.rec' does not depend on any axioms
+'W1.Profile.recOn' does not depend on any axioms
+'W1.Profile.mk' does not depend on any axioms
+'W1.Profile.mk.noConfusion' does not depend on any axioms
+'W1.Profile.p00' does not depend on any axioms
+'W1.Profile.p01' does not depend on any axioms
+'W1.Profile.p10' does not depend on any axioms
+'W1.Profile.p11' does not depend on any axioms
+'W1.instDecidableEqProfile' does not depend on any axioms
+'W1.instDecidableEqProfile.decEq' does not depend on any axioms
+'W1.instReprProfile' does not depend on any axioms
+'W1.instReprProfile.repr' does not depend on any axioms
+'W1.step' depends on axioms: [propext]
+'W1.stepN' depends on axioms: [propext]
+'W1.start' does not depend on any axioms
+'W1.Profile.shift' does not depend on any axioms
+'W1.minZero' depends on axioms: [propext]
+'W1.Profile.size' does not depend on any axioms
+'W1.Profile.beq' depends on axioms: [propext]
+'W1.Profile.beq_sound' depends on axioms: [propext]
+'W1.checkRow' depends on axioms: [propext]
+'W1.cnt' does not depend on any axioms
+'W1.has' does not depend on any axioms
+'W1.put' does not depend on any axioms
+'W1.put_length' does not depend on any axioms
+'W1.has_put_ne' does not depend on any axioms
+'W1.has_put_eq' does not depend on any axioms
+'W1.has_lt' does not depend on any axioms
+'W1.cnt_put_true' does not depend on any axioms
+'W1.cnt_put_false' does not depend on any axioms
+'W1.put_self' does not depend on any axioms
+'W1.put_put' does not depend on any axioms
+'W1.LEv' does not depend on any axioms
+'W1.LEv.mono' does not depend on any axioms
+'W1.Tr.get_nil' depends on axioms: [propext]
+'W1.Tr.mk_lo' depends on axioms: [propext]
+'W1.Tr.mk_hi' depends on axioms: [propext]
+'W1.Tr.mk_val' depends on axioms: [propext]
+'W1.Tr.get_mk_f' depends on axioms: [propext]
+'W1.Tr.get_mk_t' depends on axioms: [propext]
+'W1.Tr.get_leaf_cons' depends on axioms: [propext]
+'W1.Tr.merge_node' depends on axioms: [propext]
+'W1.Tr.having_node' depends on axioms: [propext]
+'W1.Tr.insert_node' depends on axioms: [propext]
+'W1.Tr.exact_node' depends on axioms: [propext]
+'W1.Tr.exact_node_zero' depends on axioms: [propext]
+'W1.Tr.room_node' depends on axioms: [propext]
+'W1.Tr.room_node_zero' depends on axioms: [propext]
+'W1.Tr.swap_node' depends on axioms: [propext]
+'W1.Tr.shift_node' does not depend on any axioms
+'W1.Tr.merge_sound' depends on axioms: [propext]
+'W1.Tr.merge_le' depends on axioms: [propext]
+'W1.Tr.get_shift' depends on axioms: [propext]
+'W1.Tr.get_having' depends on axioms: [propext]
+'W1.Tr.get_insert' depends on axioms: [propext]
+'W1.Tr.get_exact' depends on axioms: [propext]
+'W1.Tr.room_sound' depends on axioms: [propext]
+'W1.Tr.room_keep' depends on axioms: [propext]
+'W1.Tr.room_drop' depends on axioms: [propext]
+'W1.Tr.swp' depends on axioms: [propext]
+'W1.Tr.get_swap' depends on axioms: [propext, Quot.sound]
+'W1.Tr.least_sound' depends on axioms: [propext]
+'W1.Tr.least_le' depends on axioms: [propext]
+'W1.Tr.lo_shift' depends on axioms: [propext]
+'W1.Tr.hi_shift' depends on axioms: [propext]
+'W1.Tr.mk_shift' depends on axioms: [propext]
+'W1.Tr.shift_shift' does not depend on any axioms
+'W1.Tr.shift_add' does not depend on any axioms
+'W1.Tr.shift_zero' does not depend on any axioms
+'W1.Tr.merge_shift' depends on axioms: [propext]
+'W1.Tr.having_shift' depends on axioms: [propext]
+'W1.Tr.insert_shift' depends on axioms: [propext]
+'W1.Tr.mk_shift_nil' depends on axioms: [propext]
+'W1.Tr.exact_shift' depends on axioms: [propext]
+'W1.Tr.room_shift' depends on axioms: [propext]
+'W1.Tr.swap_shift' depends on axioms: [propext]
+'W1.Tr.least_shift' depends on axioms: [propext]
+'W1.serve_shift' depends on axioms: [propext]
+'W1.step_shift' depends on axioms: [propext]
+'W1.stepN_shift' depends on axioms: [propext]
+'W1.stepN_add' depends on axioms: [propext]
+'W1.minZero_shift' depends on axioms: [propext]
+'W1.Profile.shift_add' depends on axioms: [propext]
+'W1.Profile.shift_zero' depends on axioms: [propext]
+'W1.DS' does not depend on any axioms
+'W1.DS.casesOn' does not depend on any axioms
+'W1.DS.noConfusion' does not depend on any axioms
+'W1.DS.rec' does not depend on any axioms
+'W1.DS.recOn' does not depend on any axioms
+'W1.DS.mk' does not depend on any axioms
+'W1.DS.mk.noConfusion' does not depend on any axioms
+'W1.DS.prog' does not depend on any axioms
+'W1.DS.cache' does not depend on any axioms
+'W1.bump' does not depend on any axioms
+'W1.Ready' does not depend on any axioms
+'W1.DRun' does not depend on any axioms
+'W1.DRun.casesOn' does not depend on any axioms
+'W1.DRun.rec' does not depend on any axioms
+'W1.DRun.recOn' does not depend on any axioms
+'W1.DRun.refl' does not depend on any axioms
+'W1.DRun.evict' does not depend on any axioms
+'W1.DRun.hit' does not depend on any axioms
+'W1.DRun.miss' does not depend on any axioms
+'W1.zeroProg' does not depend on any axioms
+'W1.fullProg' does not depend on any axioms
+'W1.bump_same' depends on axioms: [propext]
+'W1.bump_ne' depends on axioms: [propext]
+'W1.le_bump' depends on axioms: [propext]
+'W1.DRun.trans' does not depend on any axioms
+'W1.DRun.mono' depends on axioms: [propext]
+'W1.DRun.serve' does not depend on any axioms
+'W1.lt_bump_iff' depends on axioms: [propext]
+'W1.DRun.order' depends on axioms: [propext]
+'W1.DRun.topo' depends on axioms: [propext]
+'W1.drun_of_topo' depends on axioms: [propext, Quot.sound]
+'W1.hcost_iff' depends on axioms: [propext, Quot.sound]
+'W1.barrier_of_sorted' depends on axioms: [propext, Quot.sound]
+'W1.Proj.topo_down' depends on axioms: [propext, Quot.sound]
+'W1.Proj.topo_next' depends on axioms: [propext, Quot.sound]
+'W1.Proj.samples_exec' depends on axioms: [propext, Quot.sound]
+'W1.Proj.doneB' does not depend on any axioms
+'W1.Proj.pot' does not depend on any axioms
+'W1.Proj.used_step' depends on axioms: [propext, Quot.sound]
+'W1.Proj.done_step' depends on axioms: [propext, Quot.sound]
+'W1.Proj.countP_add_single' depends on axioms: [propext, Quot.sound]
+'W1.Proj.pot_step' depends on axioms: [propext, Quot.sound]
+'W1.Proj.St' does not depend on any axioms
+'W1.Proj.St.casesOn' does not depend on any axioms
+'W1.Proj.St.rec' does not depend on any axioms
+'W1.Proj.St.recOn' does not depend on any axioms
+'W1.Proj.St.mk' does not depend on any axioms
+'W1.Proj.St.sn' does not depend on any axioms
+'W1.Proj.St.sm' does not depend on any axioms
+'W1.Proj.St.gn' does not depend on any axioms
+'W1.Proj.St.gm' does not depend on any axioms
+'W1.Proj.St.gl' does not depend on any axioms
+'W1.Proj.St.src' does not depend on any axioms
+'W1.Proj.St.out' does not depend on any axioms
+'W1.Proj.St.len' depends on axioms: [propext, Quot.sound]
+'W1.Proj.Post' depends on axioms: [propext]
+'W1.Proj.mac_step' depends on axioms: [propext, Quot.sound]
+'W1.Proj.serve_run' depends on axioms: [propext, Quot.sound]
+'W1.Proj.run' depends on axioms: [propext, Quot.sound]
+'W1.project_lower' depends on axioms: [propext, Quot.sound]
+'W1.lift_upper' depends on axioms: [propext, Quot.sound]
+'W1.qopt_iff_hopt' depends on axioms: [propext, Quot.sound]
+'W1.green_weights_qopt' depends on axioms: [propext, Quot.sound]
+'W1.qopt_exact' depends on axioms: [propext, Quot.sound]
+'W1.qopt_iff' depends on axioms: [propext, Quot.sound]
+'W1.bypass_qopt' depends on axioms: [propext, Quot.sound]
+'W1.green_qopt' depends on axioms: [propext, Quot.sound]
+'W1.bypass_unbounded' depends on axioms: [propext, Quot.sound]
+'W1.Proj.wt' does not depend on any axioms
+'W1.Proj.allPages' does not depend on any axioms
+'W1.Proj.mem_allPages' depends on axioms: [propext, Quot.sound]
+'W1.Proj.nodup_allPages' depends on axioms: [propext, Quot.sound]
+'W1.Proj.length_allPages' depends on axioms: [propext]
+'W1.Proj.wt_inj' does not depend on any axioms
+'W1.Proj.nbeq' depends on axioms: [propext]
+'W1.Proj.nbeq_self' does not depend on any axioms
+'W1.Proj.nbeq_false' does not depend on any axioms
+'W1.Proj.countP_zero' depends on axioms: [propext, Quot.sound]
+'W1.Proj.countP_le_add' depends on axioms: [propext, Quot.sound]
+'W1.Proj.countP_lt' depends on axioms: [propext, Quot.sound]
+'W1.Proj.countP_le_one' depends on axioms: [propext, Quot.sound]
+'W1.Proj.key' depends on axioms: [propext]
+'W1.Proj.dramCost_nil' depends on axioms: [propext]
+'W1.Proj.dramCost_cons' depends on axioms: [propext]
+'W1.Proj.dramCost_append' depends on axioms: [propext]
+'W1.Proj.dramCost_eq_keys' depends on axioms: [propext, Quot.sound]
+'W1.Proj.F' does not depend on any axioms
+'W1.Proj.Prov' does not depend on any axioms
+'W1.Proj.F_zero' does not depend on any axioms
+'W1.Proj.F_succ' depends on axioms: [propext, Quot.sound]
+'W1.Proj.Good' does not depend on any axioms
+'W1.Proj.good_step' depends on axioms: [propext, Quot.sound]
+'W1.Proj.good_exec' depends on axioms: [propext, Quot.sound]
+'W1.Proj.not_acc_sources' depends on axioms: [propext, Quot.sound]
+'W1.Proj.written_exec' depends on axioms: [propext, Quot.sound]
+'W1.Proj.forced' depends on axioms: [propext, Quot.sound]
+'W1.Proj.F_weight' does not depend on any axioms
+'W1.Proj.inKeys' does not depend on any axioms
+'W1.Proj.outKeys' does not depend on any axioms
+'W1.Proj.nodup_grid' depends on axioms: [propext, Quot.sound]
+'W1.Proj.length_grid' depends on axioms: [propext]
+'W1.Proj.ioKeys' does not depend on any axioms
+'W1.Proj.nodup_ioKeys' depends on axioms: [propext, Quot.sound]
+'W1.Proj.length_ioKeys' depends on axioms: [propext, Quot.sound]
+'W1.Proj.ioKeys_sub' depends on axioms: [propext, Quot.sound]
+'W1.Proj.isWR' depends on axioms: [propext]
+'W1.Proj.io_add_weightReads' depends on axioms: [propext, Quot.sound]
+'W1.Proj.Closed' does not depend on any axioms
+'W1.Proj.closed_snoc' depends on axioms: [propext]
+'W1.Proj.Seen' does not depend on any axioms
+'W1.Proj.AccOK' does not depend on any axioms
+'W1.Proj.Inv' depends on axioms: [propext]
+'W1.Proj.Inv.casesOn' depends on axioms: [propext]
+'W1.Proj.Inv.rec' depends on axioms: [propext]
+'W1.Proj.Inv.recOn' depends on axioms: [propext]
+'W1.Proj.Inv.mk' depends on axioms: [propext]
+'W1.Proj.Inv.cn' depends on axioms: [propext]
+'W1.Proj.Inv.cs' depends on axioms: [propext]
+'W1.Proj.Inv.on' depends on axioms: [propext]
+'W1.Proj.Inv.ov' depends on axioms: [propext]
+'W1.Proj.Inv.oc' depends on axioms: [propext]
+'W1.Proj.Inv.acc' depends on axioms: [propext]
+'W1.Proj.Inv.gw' depends on axioms: [propext]
+'W1.Proj.Inv.len' depends on axioms: [propext]
+'W1.Proj.cachedB' does not depend on any axioms
+'W1.Proj.cachedB_iff' depends on axioms: [propext]
+'W1.Proj.inC' does not depend on any axioms
+'W1.Proj.inC_iff' depends on axioms: [propext]
+'W1.Proj.phi' does not depend on any axioms
+'W1.Proj.phi_true' depends on axioms: [propext]
+'W1.Proj.seen_apply' depends on axioms: [propext]
+'W1.Proj.green_apply' depends on axioms: [propext]
+'W1.Proj.weight_apply' depends on axioms: [propext]
+'W1.Proj.wrOf' depends on axioms: [propext]
+'W1.Proj.wr_cons' depends on axioms: [propext]
+'W1.Proj.phi_step' depends on axioms: [propext, Quot.sound]
+'W1.Proj.Concl' depends on axioms: [propext]
+'W1.Proj.walk' depends on axioms: [propext, Quot.sound]
+'W1.Proj.lower' depends on axioms: [propext, Quot.sound]
+'W1.Proj.prog' does not depend on any axioms
+'W1.Proj.full' does not depend on any axioms
+'W1.Proj.used' does not depend on any axioms
+'W1.Proj.full_iff' depends on axioms: [propext, Quot.sound]
+'W1.Proj.used_iff' depends on axioms: [propext, Quot.sound]
+'W1.Proj.prog_snoc' depends on axioms: [propext]
+'W1.Proj.Down' does not depend on any axioms
+'W1.Proj.Down.casesOn' does not depend on any axioms
+'W1.Proj.Down.rec' does not depend on any axioms
+'W1.Proj.Down.recOn' does not depend on any axioms
+'W1.Proj.Down.mk' does not depend on any axioms
+'W1.Proj.Down.nodup' does not depend on any axioms
+'W1.Proj.Down.valid' does not depend on any axioms
+'W1.Proj.Down.pred' does not depend on any axioms
+'W1.Proj.col_down' does not depend on any axioms
+'W1.Proj.cols' does not depend on any axioms
+'W1.Proj.length_cols' depends on axioms: [propext]
+'W1.Proj.mem_cols' depends on axioms: [propext, Quot.sound]
+'W1.Proj.nodup_cols' depends on axioms: [propext, Quot.sound]
+'W1.Proj.mem_iff_prog' depends on axioms: [propext, Quot.sound]
+'W1.Proj.prog_le' depends on axioms: [propext, Quot.sound]
+'W1.Proj.full_of_last' depends on axioms: [propext, Quot.sound]
+'W1.Proj.full_far' depends on axioms: [propext, Quot.sound]
+'W1.Proj.full_mono' depends on axioms: [propext, Quot.sound]
+'W1.Proj.keepB' does not depend on any axioms
+'W1.Proj.keep_input' depends on axioms: [propext]
+'W1.Proj.keep_acc' depends on axioms: [propext]
+'W1.Proj.smp' does not depend on any axioms
+'W1.Proj.slot' does not depend on any axioms
+'W1.Proj.Next' does not depend on any axioms
+'W1.Proj.Next.casesOn' does not depend on any axioms
+'W1.Proj.Next.rec' does not depend on any axioms
+'W1.Proj.Next.recOn' does not depend on any axioms
+'W1.Proj.Next.mk' does not depend on any axioms
+'W1.Proj.Next.down' does not depend on any axioms
+'W1.Proj.Next.down'' does not depend on any axioms
+'W1.Proj.Next.valid' does not depend on any axioms
+'W1.Proj.Next.preds' does not depend on any axioms
+'W1.Proj.Next.col' does not depend on any axioms
+'W1.Proj.Next.d_pos' depends on axioms: [propext, Quot.sound]
+'W1.Proj.Next.notFull' depends on axioms: [propext, Quot.sound]
+'W1.Proj.Next.prevCol' depends on axioms: [propext, Quot.sound]
+'W1.Proj.Next.prevFull' depends on axioms: [propext, Quot.sound]
+'W1.Proj.keep_slot' depends on axioms: [propext, Quot.sound]
+'W1.Proj.Mid' does not depend on any axioms
+'W1.Proj.Mid2' does not depend on any axioms
+'W1.Proj.mid_slot' depends on axioms: [propext, Quot.sound]
+'W1.Proj.mid2_slot' depends on axioms: [propext, Quot.sound]
+'W1.Proj.keep_next' depends on axioms: [propext, Quot.sound]
+'W1.Proj.base' does not depend on any axioms
+'W1.Proj.base_weight' depends on axioms: [propext, Quot.sound]
+'W1.Proj.length_base' depends on axioms: [propext]
+'W1.Proj.Q' depends on axioms: [propext]
+'W1.Proj.slots' does not depend on any axioms
+'W1.Proj.length_slots' depends on axioms: [propext]
+'W1.Proj.cap' depends on axioms: [propext, Quot.sound]
+'W1.Proj.exec_append' depends on axioms: [propext]
+'W1.Proj.exec_one' depends on axioms: [propext]
+'W1.Proj.mem_erase_iff' depends on axioms: [propext]
+'W1.Proj.erase_le' depends on axioms: [propext]
+'W1.Proj.Silent' depends on axioms: [propext]
+'W1.Proj.silent_map' depends on axioms: [propext, Quot.sound]
+'W1.Proj.drop_greens' depends on axioms: [propext]
+'W1.Proj.drop_srams' depends on axioms: [propext]
+'W1.Proj.read_greens' depends on axioms: [propext, Quot.sound]
+'W1.Proj.newIn' does not depend on any axioms
+'W1.Proj.final' does not depend on any axioms
+'W1.Proj.Dn' does not depend on any axioms
+'W1.Proj.Mid3' does not depend on any axioms
+'W1.Proj.Mid3.casesOn' does not depend on any axioms
+'W1.Proj.Mid3.rec' does not depend on any axioms
+'W1.Proj.Mid3.recOn' does not depend on any axioms
+'W1.Proj.Mid3.mk' does not depend on any axioms
+'W1.Proj.Mid3.sram' does not depend on any axioms
+'W1.Proj.Mid3.gn' does not depend on any axioms
+'W1.Proj.Mid3.gm' does not depend on any axioms
+'W1.Proj.Mid3.gl' does not depend on any axioms
+'W1.Proj.Mid3.src' does not depend on any axioms
+'W1.Proj.Mid3.out' does not depend on any axioms
+'W1.Proj.operand_exec' depends on axioms: [propext, Quot.sound]
+'W1.Proj.acc_exec' depends on axioms: [propext, Quot.sound]
+'W1.Proj.finish_exec' depends on axioms: [propext, Quot.sound]
+'W1.Proj.sample_exec' depends on axioms: [propext, Quot.sound]
+'W1.Spill.bOpt_of' depends on axioms: [propext]
+'W1.Spill.bopt_divisible' depends on axioms: [propext, Quot.sound]
+'W1.Spill.bopt_one' depends on axioms: [propext, Quot.sound]
+'W1.Spill.bopt_two' depends on axioms: [propext, Quot.sound]
+'W1.Spill.bOne_eq' depends on axioms: [propext, Quot.sound]
+'W1.Spill.frontier_hull' depends on axioms: [propext, Quot.sound]
+'W1.Spill.Lower.mem_foldl_runStep' depends on axioms: [propext]
+'W1.Spill.runHist_sum' depends on axioms: [propext, Quot.sound]
+'W1.Spill.runs_le_loads' depends on axioms: [propext, Quot.sound]
+'W1.Spill.path_variation' depends on axioms: [propext, Quot.sound]
+'W1.Spill.cycle_variation' depends on axioms: [propext, Quot.sound]
+'W1.Spill.cycle_variation_strict' depends on axioms: [propext, Quot.sound]
+'W1.Spill.loads_ge' depends on axioms: [propext, Quot.sound]
+'W1.Spill.Lower.readArg' depends on axioms: [propext]
+'W1.Spill.Lower.writeArg' depends on axioms: [propext]
+'W1.Spill.Lower.length_readArg' depends on axioms: [propext]
+'W1.Spill.Lower.length_writeArg' depends on axioms: [propext]
+'W1.Spill.Lower.broken_le' depends on axioms: [propext, Quot.sound]
+'W1.Spill.Lower.mem_hist' depends on axioms: [propext, Quot.sound]
+'W1.Spill.Lower.of_hist' depends on axioms: [propext, Quot.sound]
+'W1.Spill.Lower.hist_pos' depends on axioms: [propext, Quot.sound]
+'W1.Spill.Lower.type_le' depends on axioms: [propext, Quot.sound]
+'W1.Spill.Lower.wrap_le' depends on axioms: [propext, Quot.sound]
+'W1.Spill.Lower.total_le' depends on axioms: [propext, Quot.sound]
+'W1.Spill.Lower.nonwrap_le' depends on axioms: [propext, Quot.sound]
+'W1.Spill.Lower.sum_nonwrap' depends on axioms: [propext, Quot.sound]
+'W1.Spill.Lower.rest_le' depends on axioms: [propext, Quot.sound]
+'W1.Spill.Lower.le_mul_argmax' depends on axioms: [propext]
+'W1.Spill.spill_lower' depends on axioms: [propext, Quot.sound]
+'W1.Spill.spill_lower_bStar' depends on axioms: [propext, Quot.sound]
+'W1.Spill.Lower.sum_except' depends on axioms: [propext, Quot.sound]
+'W1.Spill.Lower.capped_concave' depends on axioms: [propext, Quot.sound]
+'W1.Spill.spill_lower_one' depends on axioms: [propext, Quot.sound]
+'W1.Spill.Lower.double_count' depends on axioms: [propext, Quot.sound]
+'W1.Spill.Lower.eq_of_countP_le_one' depends on axioms: [propext, Quot.sound]
+'W1.Spill.Lower.exists_min' depends on axioms: [propext, Quot.sound]
+'W1.Spill.Lower.two_weak' depends on axioms: [propext, Quot.sound]
+'W1.Spill.Lower.two_strong' depends on axioms: [propext, Quot.sound]
+'W1.Spill.spill_lower_two' depends on axioms: [propext, Quot.sound]
+'W1.Spill.Lower.nbeq_self' does not depend on any axioms
+'W1.Spill.Lower.nbeq_iff' does not depend on any axioms
+'W1.Spill.Lower.nbeq_false' does not depend on any axioms
+'W1.Spill.Lower.nbeq_comm' depends on axioms: [propext]
+'W1.Spill.Lower.obeq_self' does not depend on any axioms
+'W1.Spill.Lower.countP_zero' depends on axioms: [propext]
+'W1.Spill.Lower.ind' does not depend on any axioms
+'W1.Spill.Lower.countP_range' depends on axioms: [propext]
+'W1.Spill.Lower.countP_split' depends on axioms: [propext, Quot.sound]
+'W1.Spill.Lower.sum_ind_eq' depends on axioms: [propext, Quot.sound]
+'W1.Spill.Lower.sum_fiber_le' depends on axioms: [propext, Quot.sound]
+'W1.Spill.Lower.length_le_sum_fiber' depends on axioms: [propext, Quot.sound]
+'W1.Spill.Lower.sum_take_count' depends on axioms: [propext]
+'W1.Spill.Lower.countP_range_getElem' depends on axioms: [propext]
+'W1.Spill.Lower.countP_remove' depends on axioms: [propext, Quot.sound]
+'W1.Spill.Lower.sum_count' depends on axioms: [propext, Quot.sound]
+'W1.Spill.Lower.exists_argmax' depends on axioms: [propext, Quot.sound]
+'W1.Spill.Lower.exists_greatest' depends on axioms: [propext, Quot.sound]
+'W1.Spill.Lower.lastLt' does not depend on any axioms
+'W1.Spill.Lower.lastLt_spec' depends on axioms: [propext, Quot.sound]
+'W1.Spill.Lower.adj_count' depends on axioms: [propext, Quot.sound]
+'W1.Spill.compWord' depends on axioms: [propext]
+'W1.Spill.runStep' does not depend on any axioms
+'W1.Spill.runs' does not depend on any axioms
+'W1.Spill.runHist' depends on axioms: [propext]
+'W1.Spill.Lower.st' does not depend on any axioms
+'W1.Spill.Lower.chip' does not depend on any axioms
+'W1.Spill.Lower.exec_facts' depends on axioms: [propext]
+'W1.Spill.Lower.st_succ' depends on axioms: [propext, Quot.sound]
+'W1.Spill.Lower.st_succ_none' depends on axioms: [propext]
+'W1.Spill.Lower.chip_apply' depends on axioms: [propext]
+'W1.Spill.Lower.dram_apply' depends on axioms: [propext]
+'W1.Spill.Lower.out_apply' depends on axioms: [propext]
+'W1.Spill.Lower.Run' depends on axioms: [propext]
+'W1.Spill.Lower.Run.casesOn' depends on axioms: [propext]
+'W1.Spill.Lower.Run.rec' depends on axioms: [propext]
+'W1.Spill.Lower.Run.recOn' depends on axioms: [propext]
+'W1.Spill.Lower.Run.mk' depends on axioms: [propext]
+'W1.Spill.Lower.Run.en' depends on axioms: [propext]
+'W1.Spill.Lower.Run.cap' depends on axioms: [propext]
+'W1.Spill.Lower.Run.done' depends on axioms: [propext]
+'W1.Spill.Lower.run_of_schedule' depends on axioms: [propext]
+'W1.Spill.Lower.provenance' depends on axioms: [propext, Quot.sound]
+'W1.Spill.Lower.spilled' depends on axioms: [propext, Quot.sound]
+'W1.Spill.Lower.keep' depends on axioms: [propext, Quot.sound]
+'W1.Spill.Lower.prefix_foldl' depends on axioms: [propext]
+'W1.Spill.Lower.runStep_getLast' depends on axioms: [propext]
+'W1.Spill.Lower.pre' depends on axioms: [propext]
+'W1.Spill.Lower.pre_prefix' depends on axioms: [propext, Quot.sound]
+'W1.Spill.Lower.pre_full' depends on axioms: [propext]
+'W1.Spill.Lower.stepMove' depends on axioms: [propext]
+'W1.Spill.Lower.pre_succ' depends on axioms: [propext, Quot.sound]
+'W1.Spill.Lower.rho' depends on axioms: [propext]
+'W1.Spill.Lower.rho_mono' depends on axioms: [propext, Quot.sound]
+'W1.Spill.Lower.rho_spec' depends on axioms: [propext, Quot.sound]
+'W1.Spill.Lower.rho_lt' depends on axioms: [propext, Quot.sound]
+'W1.Spill.Lower.isComp' depends on axioms: [propext]
+'W1.Spill.Lower.back' depends on axioms: [propext]
+'W1.Spill.Lower.gev' depends on axioms: [propext]
+'W1.Spill.Lower.back_spec' depends on axioms: [propext, Quot.sound]
+'W1.Spill.Lower.gev_spec' depends on axioms: [propext, Quot.sound]
+'W1.Spill.Lower.gev_step' depends on axioms: [propext, Quot.sound]
+'W1.Spill.Lower.gaps' does not depend on any axioms
+'W1.Spill.Lower.mem_gaps' depends on axioms: [propext, Quot.sound]
+'W1.Spill.Lower.nodup_gaps' depends on axioms: [propext, Quot.sound]
+'W1.Spill.Lower.length_gaps' depends on axioms: [propext]
+'W1.Spill.Lower.countP_gaps' depends on axioms: [propext]
+'W1.Spill.Lower.countP_gaps_eq' depends on axioms: [propext, Quot.sound]
+'W1.Spill.Lower.broken' depends on axioms: [propext]
+'W1.Spill.Lower.Valid' does not depend on any axioms
+'W1.Spill.Lower.retained_mem' depends on axioms: [propext, Quot.sound]
+'W1.Spill.Lower.cross_at' depends on axioms: [propext, Quot.sound]
+'W1.Spill.Lower.cross' depends on axioms: [propext, Quot.sound]
+'W1.Spill.Lower.succ_mod_ne' depends on axioms: [propext, Quot.sound]
+'W1.Spill.Lower.rho_trace' depends on axioms: [propext, Quot.sound]
+'W1.Spill.Lower.by_prod' depends on axioms: [propext, Quot.sound]
+'W1.Spill.Lower.by_cons' depends on axioms: [propext, Quot.sound]
+'W1.Spill.Act' does not depend on any axioms
+'W1.Spill.SParams' does not depend on any axioms
+'W1.Spill.SParams.casesOn' does not depend on any axioms
+'W1.Spill.SParams.noConfusion' does not depend on any axioms
+'W1.Spill.SParams.rec' does not depend on any axioms
+'W1.Spill.SParams.recOn' does not depend on any axioms
+'W1.Spill.SParams.mk' does not depend on any axioms
+'W1.Spill.SParams.mk.noConfusion' does not depend on any axioms
+'W1.Spill.SParams.L' does not depend on any axioms
+'W1.Spill.SParams.R' does not depend on any axioms
+'W1.Spill.SParams.S' does not depend on any axioms
+'W1.Spill.SParams.k' does not depend on any axioms
+'W1.Spill.SParams.p' does not depend on any axioms
+'W1.Spill.SParams.T' does not depend on any axioms
+'W1.Spill.SParams.N' does not depend on any axioms
+'W1.Spill.SMem' does not depend on any axioms
+'W1.Spill.SMem.casesOn' does not depend on any axioms
+'W1.Spill.SMem.noConfusion' does not depend on any axioms
+'W1.Spill.SMem.rec' does not depend on any axioms
+'W1.Spill.SMem.recOn' does not depend on any axioms
+'W1.Spill.SMem.mk' does not depend on any axioms
+'W1.Spill.SMem.mk.noConfusion' does not depend on any axioms
+'W1.Spill.SMem.sram' does not depend on any axioms
+'W1.Spill.SMem.slc' does not depend on any axioms
+'W1.Spill.SMem.dram' does not depend on any axioms
+'W1.Spill.SMem.wt' does not depend on any axioms
+'W1.Spill.SMem.out' does not depend on any axioms
+'W1.Spill.instDecidableEqSMem' does not depend on any axioms
+'W1.Spill.instDecidableEqSMem.decEq' does not depend on any axioms
+'W1.Spill.instReprSMem' depends on axioms: [propext]
+'W1.Spill.instReprSMem.repr' depends on axioms: [propext]
+'W1.Spill.SMove' does not depend on any axioms
+'W1.Spill.SMove.casesOn' does not depend on any axioms
+'W1.Spill.SMove.ctorElim' does not depend on any axioms
+'W1.Spill.SMove.noConfusion' does not depend on any axioms
+'W1.Spill.SMove.rec' does not depend on any axioms
+'W1.Spill.SMove.recOn' does not depend on any axioms
+'W1.Spill.SMove.load' does not depend on any axioms
+'W1.Spill.SMove.load.elim' does not depend on any axioms
+'W1.Spill.SMove.load.noConfusion' does not depend on any axioms
+'W1.Spill.SMove.input' does not depend on any axioms
+'W1.Spill.SMove.input.elim' does not depend on any axioms
+'W1.Spill.SMove.input.noConfusion' does not depend on any axioms
+'W1.Spill.SMove.comp' does not depend on any axioms
+'W1.Spill.SMove.comp.elim' does not depend on any axioms
+'W1.Spill.SMove.comp.noConfusion' does not depend on any axioms
+'W1.Spill.SMove.emit' does not depend on any axioms
+'W1.Spill.SMove.emit.elim' does not depend on any axioms
+'W1.Spill.SMove.emit.noConfusion' does not depend on any axioms
+'W1.Spill.SMove.dupSram' does not depend on any axioms
+'W1.Spill.SMove.dupSram.elim' does not depend on any axioms
+'W1.Spill.SMove.dupSram.noConfusion' does not depend on any axioms
+'W1.Spill.SMove.dupSlc' does not depend on any axioms
+'W1.Spill.SMove.dupSlc.elim' does not depend on any axioms
+'W1.Spill.SMove.dupSlc.noConfusion' does not depend on any axioms
+'W1.Spill.SMove.dropSram' does not depend on any axioms
+'W1.Spill.SMove.dropSram.elim' does not depend on any axioms
+'W1.Spill.SMove.dropSram.noConfusion' does not depend on any axioms
+'W1.Spill.SMove.dropSlc' does not depend on any axioms
+'W1.Spill.SMove.dropSlc.elim' does not depend on any axioms
+'W1.Spill.SMove.dropSlc.noConfusion' does not depend on any axioms
+'W1.Spill.SMove.park' does not depend on any axioms
+'W1.Spill.SMove.park.elim' does not depend on any axioms
+'W1.Spill.SMove.park.noConfusion' does not depend on any axioms
+'W1.Spill.SMove.fetch' does not depend on any axioms
+'W1.Spill.SMove.fetch.elim' does not depend on any axioms
+'W1.Spill.SMove.fetch.noConfusion' does not depend on any axioms
+'W1.Spill.SMove.swap' does not depend on any axioms
+'W1.Spill.SMove.swap.elim' does not depend on any axioms
+'W1.Spill.SMove.swap.noConfusion' does not depend on any axioms
+'W1.Spill.SMove.spill' does not depend on any axioms
+'W1.Spill.SMove.spill.elim' does not depend on any axioms
+'W1.Spill.SMove.spill.noConfusion' does not depend on any axioms
+'W1.Spill.SMove.spillSlc' does not depend on any axioms
+'W1.Spill.SMove.spillSlc.elim' does not depend on any axioms
+'W1.Spill.SMove.spillSlc.noConfusion' does not depend on any axioms
+'W1.Spill.SMove.reload' does not depend on any axioms
+'W1.Spill.SMove.reload.elim' does not depend on any axioms
+'W1.Spill.SMove.reload.noConfusion' does not depend on any axioms
+'W1.Spill.SMove.reloadSlc' does not depend on any axioms
+'W1.Spill.SMove.reloadSlc.elim' does not depend on any axioms
+'W1.Spill.SMove.reloadSlc.noConfusion' does not depend on any axioms
+'W1.Spill.instDecidableEqSMove' does not depend on any axioms
+'W1.Spill.instDecidableEqSMove.decEq' does not depend on any axioms
+'W1.Spill.instReprSMove' depends on axioms: [propext]
+'W1.Spill.instReprSMove.repr' depends on axioms: [propext]
+'W1.Spill.SMem.apply' does not depend on any axioms
+'W1.Spill.Enabled' does not depend on any axioms
+'W1.Spill.Fits' does not depend on any axioms
+'W1.Spill.decEnabled' does not depend on any axioms
+'W1.Spill.instDecidableFits' does not depend on any axioms
+'W1.Spill.Exec' does not depend on any axioms
+'W1.Spill.Exec.casesOn' does not depend on any axioms
+'W1.Spill.Exec.rec' does not depend on any axioms
+'W1.Spill.Exec.recOn' does not depend on any axioms
+'W1.Spill.Exec.nil' does not depend on any axioms
+'W1.Spill.Exec.cons' does not depend on any axioms
+'W1.Spill.SMem.init' does not depend on any axioms
+'W1.Spill.Complete' does not depend on any axioms
+'W1.Spill.Schedule' does not depend on any axioms
+'W1.Spill.SMove.isLoad' depends on axioms: [propext]
+'W1.Spill.SMove.isWrite' depends on axioms: [propext]
+'W1.Spill.SMove.isRead' depends on axioms: [propext]
+'W1.Spill.loads' depends on axioms: [propext]
+'W1.Spill.writes' depends on axioms: [propext]
+'W1.Spill.reads' depends on axioms: [propext]
+'W1.Spill.bytes' depends on axioms: [propext]
+'W1.Spill.BOpt' depends on axioms: [propext]
+'W1.Spill.bStar' does not depend on any axioms
+'W1.Spill.bOne' does not depend on any axioms
+'W1.Spill.bTwo' does not depend on any axioms
+'W1.Spill.streamCost' does not depend on any axioms
+'W1.Spill.hybridCost' does not depend on any axioms
+'W1.Spill.pinnedCost' does not depend on any axioms
+'W1.Spill.Upper.cost_le' depends on axioms: [propext, Quot.sound]
+'W1.Spill.Upper.cost_mul' depends on axioms: [propext, Quot.sound]
+'W1.Spill.Upper.cost_mul_succ' depends on axioms: [propext, Quot.sound]
+'W1.Spill.Upper.total_append' depends on axioms: [propext]
+'W1.Spill.Upper.scost_append' depends on axioms: [propext]
+'W1.Spill.Upper.ssum_append' depends on axioms: [propext]
+'W1.Spill.Upper.total_replicate' depends on axioms: [propext]
+'W1.Spill.Upper.scost_replicate' depends on axioms: [propext]
+'W1.Spill.Upper.ssum_replicate' depends on axioms: [propext]
+'W1.Spill.Upper.lengths' depends on axioms: [propext, Quot.sound]
+'W1.Spill.Upper.bStar_group' depends on axioms: [propext, Quot.sound]
+'W1.Spill.attain_divisible' depends on axioms: [propext, Quot.sound]
+'W1.Spill.attain_one' depends on axioms: [propext, Quot.sound]
+'W1.Spill.Upper.attain_mid' depends on axioms: [propext, Quot.sound]
+'W1.Spill.attain_two' depends on axioms: [propext, Quot.sound]
+'W1.Spill.Upper.line_one' depends on axioms: [propext, Quot.sound]
+'W1.Spill.Upper.line_two' depends on axioms: [propext, Quot.sound]
+'W1.Spill.Upper.vertex_one' depends on axioms: [propext, Quot.sound]
+'W1.Spill.Upper.vertex_two' depends on axioms: [propext, Quot.sound]
+'W1.Spill.Upper.vertex_H' depends on axioms: [propext, Quot.sound]
+'W1.Spill.hull_lower' depends on axioms: [propext, Quot.sound]
+'W1.Spill.hull_vertices' depends on axioms: [propext, Quot.sound]
+'W1.Spill.hybrid_window' depends on axioms: [propext, Quot.sound]
+'W1.Spill.Upper.check' does not depend on any axioms
+'W1.Spill.Upper.check_sound' does not depend on any axioms
+'W1.Spill.witness' does not depend on any axioms
+'W1.Spill.partial_pass_witness' depends on axioms: [propext, Quot.sound]
+'W1.Spill.partial_pass_wins' depends on axioms: [propext]
+'W1.Spill.Upper.Pool' does not depend on any axioms
+'W1.Spill.Upper.Pool.casesOn' does not depend on any axioms
+'W1.Spill.Upper.Pool.noConfusion' does not depend on any axioms
+'W1.Spill.Upper.Pool.rec' does not depend on any axioms
+'W1.Spill.Upper.Pool.recOn' does not depend on any axioms
+'W1.Spill.Upper.Pool.mk' does not depend on any axioms
+'W1.Spill.Upper.Pool.mk.noConfusion' does not depend on any axioms
+'W1.Spill.Upper.Pool.chip' does not depend on any axioms
+'W1.Spill.Upper.Pool.dram' does not depend on any axioms
+'W1.Spill.Upper.Pool.wt' does not depend on any axioms
+'W1.Spill.Upper.Pool.out' does not depend on any axioms
+'W1.Spill.Upper.Sim' does not depend on any axioms
+'W1.Spill.Upper.Reach' depends on axioms: [propext]
+'W1.Spill.Upper.exec_append' does not depend on any axioms
+'W1.Spill.Upper.loads_append' depends on axioms: [propext]
+'W1.Spill.Upper.writes_append' depends on axioms: [propext]
+'W1.Spill.Upper.reads_append' depends on axioms: [propext]
+'W1.Spill.Upper.Reach.done' depends on axioms: [propext]
+'W1.Spill.Upper.Reach.trans' depends on axioms: [propext, Quot.sound]
+'W1.Spill.Upper.Reach.weaken' depends on axioms: [propext]
+'W1.Spill.Upper.Reach.mono' depends on axioms: [propext]
+'W1.Spill.Upper.Reach.perm' depends on axioms: [propext]
+'W1.Spill.Upper.Reach.permOut' depends on axioms: [propext]
+'W1.Spill.Upper.erase_head' depends on axioms: [propext]
+'W1.Spill.Upper.bring' depends on axioms: [propext, Quot.sound]
+'W1.Spill.Upper.room' depends on axioms: [propext, Quot.sound]
+'W1.Spill.Upper.rLoad' depends on axioms: [propext]
+'W1.Spill.Upper.erase_rest' depends on axioms: [propext]
+'W1.Spill.Upper.rComp' depends on axioms: [propext, Quot.sound]
+'W1.Spill.Upper.rEmit' depends on axioms: [propext, Quot.sound]
+'W1.Spill.Upper.rSpill' depends on axioms: [propext, Quot.sound]
+'W1.Spill.Upper.rInput' depends on axioms: [propext, Quot.sound]
+'W1.Spill.Upper.rReload' depends on axioms: [propext, Quot.sound]
+'W1.Spill.Upper.bump' does not depend on any axioms
+'W1.Spill.Upper.dep' does not depend on any axioms
+'W1.Spill.Upper.bump_zero' does not depend on any axioms
+'W1.Spill.Upper.bump_bump' depends on axioms: [propext, Quot.sound]
+'W1.Spill.Upper.bump_dep' depends on axioms: [propext]
+'W1.Spill.Upper.dep_length' depends on axioms: [propext]
+'W1.Spill.Upper.mem_dep' depends on axioms: [propext, Quot.sound]
+'W1.Spill.Upper.compAll' depends on axioms: [propext, Quot.sound]
+'W1.Spill.Upper.step' depends on axioms: [propext, Quot.sound]
+'W1.Spill.Upper.mod_succ' depends on axioms: [propext]
+'W1.Spill.Upper.advance' depends on axioms: [propext, Quot.sound]
+'W1.Spill.Upper.inputAll' depends on axioms: [propext, Quot.sound]
+'W1.Spill.Upper.spillAll' depends on axioms: [propext, Quot.sound]
+'W1.Spill.Upper.emitAll' depends on axioms: [propext, Quot.sound]
+'W1.Spill.Upper.reloadAll' depends on axioms: [propext, Quot.sound]
+'W1.Spill.Upper.Have' does not depend on any axioms
+'W1.Spill.Upper.Grows' does not depend on any axioms
+'W1.Spill.Upper.Have.grows' does not depend on any axioms
+'W1.Spill.Upper.Grows.trans' does not depend on any axioms
+'W1.Spill.Upper.retire' depends on axioms: [propext, Quot.sound]
+'W1.Spill.Upper.rotate' depends on axioms: [propext, Quot.sound]
+'W1.Spill.Upper.wsum' does not depend on any axioms
+'W1.Spill.Upper.joiners' does not depend on any axioms
+'W1.Spill.Upper.later' does not depend on any axioms
+'W1.Spill.Upper.wsum_split' depends on axioms: [propext, Quot.sound]
+'W1.Spill.Upper.mem_joiners' depends on axioms: [propext]
+'W1.Spill.Upper.mem_later' depends on axioms: [propext]
+'W1.Spill.Upper.cover_split' depends on axioms: [propext]
+'W1.Spill.Upper.stream' depends on axioms: [propext, Quot.sound]
+'W1.Spill.Upper.cost' does not depend on any axioms
+'W1.Spill.Upper.phi' does not depend on any axioms
+'W1.Spill.Upper.prefixBlock' depends on axioms: [propext, Quot.sound]
+'W1.Spill.Upper.csum' does not depend on any axioms
+'W1.Spill.Upper.wsum_append' depends on axioms: [propext]
+'W1.Spill.Upper.blocks' depends on axioms: [propext, Quot.sound]
+'W1.Spill.Upper.mk' does not depend on any axioms
+'W1.Spill.Upper.total' does not depend on any axioms
+'W1.Spill.Upper.ssum' does not depend on any axioms
+'W1.Spill.Upper.scost' does not depend on any axioms
+'W1.Spill.Upper.wsum_mk' depends on axioms: [propext]
+'W1.Spill.Upper.csum_mk' depends on axioms: [propext]
+'W1.Spill.Upper.mk_spec' depends on axioms: [propext, Quot.sound]
+'W1.Spill.Upper.mk_cover' depends on axioms: [propext, Quot.sound]
+'W1.Spill.Upper.pad' depends on axioms: [propext]
+'W1.Spill.Upper.finish' depends on axioms: [propext, Quot.sound]
+'W1.Spill.Upper.block_schedule' depends on axioms: [propext, Quot.sound]
+'W1.IsMin' does not depend on any axioms
+'W1.IsMin.unique' does not depend on any axioms
+'W1.ceilDiv' does not depend on any axioms
+'W1.sumTo' does not depend on any axioms
+'W1.sumTo_congr' depends on axioms: [propext]
+'W1.sumTo_le' does not depend on any axioms
+'W1.sumTo_const' depends on axioms: [propext]
+'W1.sumTo_add' depends on axioms: [propext, Quot.sound]
+'W1.sumTo_mul' depends on axioms: [propext]
+'W1.sumTo_split' does not depend on any axioms
+'W1.sumTo_zero' depends on axioms: [propext]
+'W1.le_sumTo' depends on axioms: [propext, Quot.sound]
+'W1.erase_len' depends on axioms: [propext]
+'W1.mem_erase_of_ne'' depends on axioms: [propext]
+'W1.mem_of_mem_erase'' depends on axioms: [propext]
+'W1.nodup_erase'' depends on axioms: [propext]
+'W1.decMem' does not depend on any axioms
+'W1.length_le_of_nodup_subset' depends on axioms: [propext, Quot.sound]
+'W1.perm_cons_erase'' depends on axioms: [propext]
+'W1.perm_of_nodup_mem_iff' depends on axioms: [propext]
+'W1.nodup_append'' depends on axioms: [propext]
+'W1.nodup_map'' depends on axioms: [propext, Quot.sound]
+'W1.nodup_flatMap'' depends on axioms: [propext, Quot.sound]
+'W1.nodup_range'' depends on axioms: [propext, Quot.sound]
+'W1.sum_map_range' depends on axioms: [propext]
+'W1.length_flatMap_const' depends on axioms: [propext]
+'W1.exists_least' depends on axioms: [propext, Quot.sound]
