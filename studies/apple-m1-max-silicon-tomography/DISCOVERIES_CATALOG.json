@@ -1,0 +1,2297 @@
+{
+  "schema_version": "aletheia-v2.1-m1max-expedition-1.0",
+  "platform": {
+    "model": "MacBookPro18,2",
+    "soc": "Apple M1 Max (t6001 / chip-id 0x6001 / rev 0x11 / fuse-rev 7)",
+    "cpu": "8P Firestorm (2x4 clusters, 12 MiB L2/cluster) + 2E Icestorm (4 MiB L2)",
+    "gpu": "32-core Apple7 Metal GPU (4x8 voltage quadrants, 2 lockstep PLLs, 32 KiB TGEM)",
+    "ane": "16-core Apple Neural Engine H13 (4 MiB activation SRAM, Q15.16 accumulator, dark ANE1)",
+    "memory": "64 GiB SK Hynix LPDDR5 (512-bit, 32 DCS channels, 8 AMCC x 4 planes = 48 MiB inclusive SLC)",
+    "os": "macOS 27.2.1 (Build 26B131) / Darwin 27.2.0 RELEASE_ARM64_T6000",
+    "host_power_stratification": "Wave 1 (initial baseline phase on ~79% battery, fans 0 RPM: early microarch probe0-2, static DT dumps, sensor inventory) vs Waves 2-4 (follow-up sweeps, all Neural Engine exp0-7, and all 25 clean-room audits V001-V024 + V011b on 140W USB-PD EPR AC at ~76-80% cap under .bench_lock).",
+    "prior_art_discipline": "N0_STRICT_EMPIRICAL_ZERO_WEB_SEARCH"
+  },
+  "summary_counts": {
+    "total_discoveries": 45,
+    "by_pillar_sop28": {
+      "silicon_firmware_dvfs": 8,
+      "cpu_memory_microarch": 10,
+      "gpu_amx_cross_engine": 12,
+      "neural_engine_ane": 8,
+      "physical_sensors_clocks_storage": 7
+    },
+    "by_epistemic_class": {
+      "Part_E_exact": 10,
+      "Part_I_sampled": 35
+    },
+    "by_evidence_grade": {
+      "E5_LAW": 3,
+      "E4_REPLICATED": 26,
+      "E2_REPEAT": 7,
+      "E3_REIMPLEMENTED": 8,
+      "FALSIFIED": 1
+    },
+    "sha256_bound_artifacts": 123,
+    "holm_bonferroni_14_passed": 14,
+    "holm_bonferroni_14_total": 14,
+    "cleanroom_audit_verdicts": 25,
+    "law4_counts": {
+      "exact": 10,
+      "sampled": 35,
+      "anchor": 0
+    }
+  },
+  "holm_bonferroni_fwer_master": [
+    {
+      "claim": "DAC_3p125mV_hypergeom_52_of_52",
+      "raw_p": 2.499514717611787e-28,
+      "holm_p_adj": 2.999417661134145e-27,
+      "holm_reject_0p05": true
+    },
+    {
+      "claim": "PMU_12bit_ADC_4095_36_of_36",
+      "raw_p": 4.484155e-44,
+      "holm_p_adj": 5.8294015e-43,
+      "holm_reject_0p05": true
+    },
+    {
+      "claim": "USB_PD_Ohms_law_r_neg0p9908_n116",
+      "raw_p": 1e-95,
+      "holm_p_adj": 1.4e-94,
+      "holm_reject_0p05": true
+    },
+    {
+      "claim": "GPU_sync_CB_DVFS_lockout_V009",
+      "raw_p": 1e-09,
+      "holm_p_adj": 1e-08,
+      "holm_reject_0p05": true
+    },
+    {
+      "claim": "CoreAudio_thermal_drift_5p1sigma",
+      "raw_p": 3.3965e-07,
+      "holm_p_adj": 3.0568500000000002e-06,
+      "holm_reject_0p05": true
+    },
+    {
+      "claim": "AMX_4096B_aliasing_cliff_V008",
+      "raw_p": 1e-06,
+      "holm_p_adj": 8e-06,
+      "holm_reject_0p05": true
+    },
+    {
+      "claim": "E_vs_P_64B_vs_128B_false_sharing_V014",
+      "raw_p": 1e-05,
+      "holm_p_adj": 7.000000000000001e-05,
+      "holm_reject_0p05": true
+    },
+    {
+      "claim": "Thermal_2D_MDS_CPU_vs_GPU_MWU",
+      "raw_p": 1.2588e-05,
+      "holm_p_adj": 7.5528e-05,
+      "holm_reject_0p05": true
+    },
+    {
+      "claim": "u16_shift_sub_beats_int32_16_of_16_V021",
+      "raw_p": 1.52587890625e-05,
+      "holm_p_adj": 7.62939453125e-05,
+      "holm_reject_0p05": true
+    },
+    {
+      "claim": "ANE_loop_zero_weight_reuse_14_of_14",
+      "raw_p": 6.103515625e-05,
+      "holm_p_adj": 0.000244140625,
+      "holm_reject_0p05": true
+    },
+    {
+      "claim": "LDNP_SLC_bypass_3p17x_DCS_V016",
+      "raw_p": 0.0001,
+      "holm_p_adj": 0.00030000000000000003,
+      "holm_reject_0p05": true
+    },
+    {
+      "claim": "DMP_Bit32_4GiB_VA_gate_6of6_vs_0of8_V015",
+      "raw_p": 0.000333000333000333,
+      "holm_p_adj": 0.000666000666000666,
+      "holm_reject_0p05": true
+    },
+    {
+      "claim": "Thermal_2D_MDS_Law5_perm_null_250",
+      "raw_p": 0.00398406374501992,
+      "holm_p_adj": 0.00398406374501992,
+      "holm_reject_0p05": true
+    },
+    {
+      "claim": "ANE_Q15p16_47_of_47_bit_probes_exact_null",
+      "raw_p": 7.105427357601002e-15,
+      "holm_p_adj": 7.815970093361102e-14,
+      "holm_reject_0p05": true
+    }
+  ],
+  "discoveries": [
+    {
+      "id": "D001",
+      "pillar": "silicon_firmware_dvfs",
+      "title": "Exact 3.125 mV (1/320 V) SPMI/CLVR Buck DAC Quantization Law",
+      "epistemic_class": "Part_E_exact",
+      "evidence_grade": "E5_LAW",
+      "verification_status": "VERIFIED",
+      "audit_ids": [
+        "V004"
+      ],
+      "source_agents": [
+        "cartographer",
+        "synthesizer",
+        "verifier"
+      ],
+      "summary": "52/52 (100%) unique non-zero fused DVFS voltages across every Apple M1 Max domain (E-core, P0, P1, GPU Q0-Q3, ANE, AFR, DISP, SRAM) satisfy voltage_mv == floor(k * 3.125) with zero exceptions (exact hypergeometric without-replacement p = 2.500e-28).",
+      "metrics": {
+        "matched_voltages": 52,
+        "total_unique_voltages": 52,
+        "dac_lsb_mv": 3.125,
+        "hypergeometric_p": 2.499514717611787e-28,
+        "range_mv": [
+          400,
+          1068
+        ],
+        "hypergeometric_p_range_400_1100": 2.499514717611787e-28,
+        "hypergeometric_p_range_400_1068": 2.118695749969134e-28,
+        "unique_voltages_mv": [
+          400,
+          550,
+          565,
+          596,
+          603,
+          609,
+          615,
+          618,
+          621,
+          628,
+          637,
+          640,
+          643,
+          646,
+          662,
+          665,
+          671,
+          678,
+          693,
+          706,
+          715,
+          718,
+          721,
+          746,
+          750,
+          753,
+          762,
+          765,
+          768,
+          778,
+          784,
+          790,
+          793,
+          809,
+          812,
+          815,
+          818,
+          828,
+          843,
+          856,
+          859,
+          868,
+          878,
+          881,
+          884,
+          893,
+          912,
+          950,
+          962,
+          965,
+          1025,
+          1068
+        ],
+        "grid_hits_400_1100": 225,
+        "grid_total_400_1100": 701
+      },
+      "uncertainty": "Part E exact integer identity over all 52 distinct non-zero fused mV states in IODeviceTree.",
+      "artifacts": [
+        "01_topology_ioreg/data/dvfs_tables.json",
+        "01_topology_ioreg/data/dvfs_tables.csv",
+        "05_synthesis_patterns/analysis_outputs/phase1_dvfs_dt_analysis.json",
+        "05_synthesis_patterns/analysis_outputs/phase2_peer_swarm_review_verification.json",
+        "06_verification/checks/verify_002_dvfs_and_dt.py"
+      ],
+      "codesign_targets": [
+        "sense#22",
+        "weft-loom#54"
+      ],
+      "law4_label": "exact",
+      "scope": "MacBookPro18,2 (t6001 rev 0x11, fuse-rev 7), macOS 27.2.1 / Darwin 27.2.0, single host"
+    },
+    {
+      "id": "D002",
+      "pillar": "silicon_firmware_dvfs",
+      "title": "Intra-Die Silicon Asymmetry (P0 vs P1, 4 GPU Quadrants, Inverted E-SRAM & Turbo Plateau)",
+      "epistemic_class": "Part_E_exact",
+      "evidence_grade": "E4_REPLICATED",
+      "verification_status": "VERIFIED",
+      "audit_ids": [
+        "V004"
+      ],
+      "source_agents": [
+        "cartographer",
+        "synthesizer",
+        "verifier"
+      ],
+      "summary": "P-cluster 0 and P-cluster 1 diverge above 1752 MHz, crossing over so P1 tops out +12 mV higher (962 vs 950 mV) across a completely flat 5-bin turbo plateau (2904-3228 MHz, dV=0) after a sharp +91/+103 mV power cliff at 2676->2904 MHz (d ln P / d ln f = 3.84-4.24). E-core SRAM sits -138 mV BELOW logic at 2064 MHz (718 vs 856 mV) while P-core SRAM sits +106..+172 mV ABOVE logic. The 32-core GPU splits into 4 independent 8-core voltage quadrants (3888 MHz / {10,8,6,5,4,3}; [878, 881, 893, 893] mV @ 1296 MHz, up to 16 mV spread; elementwise max matches pmp/agx-dvfs-state-voltages 7/7).",
+      "metrics": {
+        "p0_turbo_mv": 950,
+        "p1_turbo_mv": 962,
+        "p_turbo_bins_mhz": [
+          2904,
+          3036,
+          3132,
+          3168,
+          3228
+        ],
+        "p_cliff_2676_to_2904_mv": [
+          91,
+          103
+        ],
+        "p_cliff_dlnP_dlnf": [
+          3.84,
+          4.24
+        ],
+        "e_sram_minus_logic_2064mhz_mv": -138,
+        "p_sram_minus_logic_mv": [
+          106,
+          172
+        ],
+        "gpu_4quad_1296mhz_mv": [
+          878,
+          881,
+          893,
+          893
+        ],
+        "gpu_max_quad_spread_mv": 16,
+        "ane_dvfs_mhz": [
+          300,
+          540,
+          780,
+          1020,
+          1260,
+          1500
+        ],
+        "ane_dvfs_mv": [
+          550,
+          621,
+          662,
+          746,
+          809,
+          884
+        ]
+      },
+      "uncertainty": "Part E exact factory-fused IODeviceTree tables for this specific M1 Max die (chip-revision 0x11, fuse-revision 7).",
+      "artifacts": [
+        "01_topology_ioreg/data/dvfs_tables.json",
+        "01_topology_ioreg/data/deep_silicon_tables.json",
+        "05_synthesis_patterns/analysis_outputs/phase1_dvfs_dt_analysis.json"
+      ],
+      "codesign_targets": [
+        "weft",
+        "sense#22",
+        "quant#208"
+      ],
+      "law4_label": "exact",
+      "scope": "MacBookPro18,2 (t6001 rev 0x11, fuse-rev 7), macOS 27.2.1 / Darwin 27.2.0, single host"
+    },
+    {
+      "id": "D003",
+      "pillar": "silicon_firmware_dvfs",
+      "title": "AppleCLPC 60/33/7% Power Splitter, PMP BW Cliffs, GPU->DRAM Clock Pinning & Aging Servo",
+      "epistemic_class": "Part_E_exact",
+      "evidence_grade": "E4_REPLICATED",
+      "verification_status": "VERIFIED",
+      "audit_ids": [
+        "V004",
+        "V010"
+      ],
+      "source_agents": [
+        "cartographer",
+        "verifier"
+      ],
+      "summary": "AppleCLPC partitions package power budget as Q16 fractions 60.00% GPU / 33.00% CPU / 7.00% ANE. ApplePMPv2 enforces Q16.16 bandwidth thresholds with 1.00 GB/s hysteresis (dcs 73.6/147.2/204.8, agx-fast 40/80/111, agx-slow 75/149/208, afr 307.2/553.0, ane0 15/20 GB/s), hard-pins DRAM/fabric floors to GPU P-states (agx-p4/5/6 -> min_dcs={1,2,3}, proven live as 100% DCS_F5 on 1-TG GPU P6 ALU), and runs a 5 ms Arrhenius/voltage LIFETIME-SERVO with 3.00x tighter aging gain on GPU (ki=0.0009 vs 0.0003 P / 0.0 E).",
+      "metrics": {
+        "clpc_power_split_pct": {
+          "gpu": 60.0,
+          "cpu": 33.0,
+          "ane": 7.0
+        },
+        "dcs_bw_thresholds_gbps": [
+          73.63,
+          147.17,
+          204.77
+        ],
+        "agx_fast_dcs_gbps": [
+          40.0,
+          79.95,
+          111.24
+        ],
+        "afr_bw_thresholds_gbps": [
+          307.2,
+          552.96
+        ],
+        "ane0_bw_thresholds_gbps": [
+          15.0,
+          20.0
+        ],
+        "agx_min_dcs_p4_p5_p6": [
+          1,
+          2,
+          3
+        ],
+        "lifetime_servo_ki": {
+          "e": 0.0,
+          "p": 0.0003,
+          "gpu": 0.0009
+        },
+        "gpu_1tg_p6_dcs_f5_pct": 100.0
+      },
+      "uncertainty": "Part E exact driver/IODeviceTree constants; Part I live DCS_F5 pinning replicated in r2_scout_probe Arm 3 (55.55M ticks).",
+      "artifacts": [
+        "01_topology_ioreg/data/ioservice_key_drivers.json",
+        "01_topology_ioreg/data/r2_scout_probe.json",
+        "01_topology_ioreg/data/r2_scout_summary.json",
+        "06_verification/checks/verify_007_cartographer_wave2.py"
+      ],
+      "codesign_targets": [
+        "weft",
+        "quant#208",
+        "quant#209",
+        "kernels#49",
+        "sense#22"
+      ],
+      "law4_label": "exact",
+      "scope": "MacBookPro18,2 (t6001 rev 0x11, fuse-rev 7), macOS 27.2.1 / Darwin 27.2.0, single host"
+    },
+    {
+      "id": "D004",
+      "pillar": "silicon_firmware_dvfs",
+      "title": "Dark-Silicon Phantom ANE1 Across 9 Subsystems & Live Hardware Non-Existence Proof",
+      "epistemic_class": "Part_E_exact",
+      "evidence_grade": "E4_REPLICATED",
+      "verification_status": "VERIFIED",
+      "audit_ids": [
+        "V004",
+        "V010",
+        "V020",
+        "V023"
+      ],
+      "source_agents": [
+        "cartographer",
+        "sensors",
+        "ane",
+        "verifier"
+      ],
+      "summary": "IODeviceTree/drivers wire a phantom ANE1 across 9 subsystems (pmgr/soc-clusters, ANE1_SYS domain, hw-dpe-reg 0x050990c0c8, ANE1_PWRUP IRQ, events, lts-voltage, AppleCLPC #ane-num-clusters=2, IOReport AMC ANE1, and die-fused pmp/temp-sensor/Ta010m = 4.400 + 6.407 = 10.807 C) with dangling phandle 0x14f. Under full 16-core ANE0 compute (Ta06=56.8-66.6 C, VC40=0.888 V), ANE1 remains 100% dark: VC50/51=0.000 V, ANE1 RD/WR/ACT=0, Ta08..0C=0.000 C, and Ta0E stays frozen at exact 10.80700 C.",
+      "metrics": {
+        "ane1_subsystem_hooks": 9,
+        "dangling_phandle": "0x14f",
+        "ta010m_fused_offset_C": 10.80699,
+        "live_smc_ta0e_frozen_C": 10.807,
+        "live_smc_ta06_active_C": 56.81787,
+        "vc50_vc51_active_V": 0.0
+      },
+      "uncertainty": "Part E exact DT/driver hooks; Part I live non-activation confirmed across sensors, ane exp0/exp4b, and verifier V020.",
+      "artifacts": [
+        "01_topology_ioreg/data/deep_silicon_tables.json",
+        "01_topology_ioreg/data/ioservice_key_drivers.json",
+        "07_neural_engine/data/exp0_first_light.json",
+        "04_sensors_physical_world/data/tomo_partA_cpu.csv",
+        "06_verification/checks/verify_013_zoh_and_seqlock_smc.c"
+      ],
+      "codesign_targets": [
+        "sense#22",
+        "weft-loom#54"
+      ],
+      "law4_label": "exact",
+      "scope": "MacBookPro18,2 (t6001 rev 0x11, fuse-rev 7), macOS 27.2.1 / Darwin 27.2.0, single host"
+    },
+    {
+      "id": "D005",
+      "pillar": "silicon_firmware_dvfs",
+      "title": "macOS 27.2.1 OS/Driver Bugs: Power-Mode Paradox, 32-Bit AGX/Memsize Overflows & DT L2/DCS Typos",
+      "epistemic_class": "Part_E_exact",
+      "evidence_grade": "E4_REPLICATED",
+      "verification_status": "VERIFIED",
+      "audit_ids": [
+        "V003",
+        "V004",
+        "V005",
+        "V010"
+      ],
+      "source_agents": [
+        "cartographer",
+        "verifier"
+      ],
+      "summary": "Five concrete OS/DT discrepancies verified: (1) system_profiler reports LowPowerMode: Yes while pmset powermode=2 and NSProcessInfo.isLowPowerModeEnabled=false (persisting on 140W AC); (2) AGXAcceleratorG13X signed 32-bit overflow on 64 GiB RAM (AGXParameterBufferMaxSize=-845,676,544 -> 3.21 GiB, EverMemless=-1,995,440,128 -> 2.14 GiB); (3) unsigned 32-bit truncation of hw.memsize_usable (0xFB6264000 -> 3,055,960,064 in hw.cachesize[0] & host_basic_info); (4) exact 0-byte match between chosen/carveout-memory-map/region-id-24 (67,480,469,504 B) and hw.memsize_usable; (5) DT cpus/cpu2..9/l2-cache-size=8 MiB vs sysctl 12 MiB and DT typo DCS_31_31.",
+      "metrics": {
+        "memsize_usable_bytes": 67480469504,
+        "truncated_32bit_bytes": 3055960064,
+        "agx_param_buf_signed_i32": -845676544,
+        "dt_pl2_mib": 8,
+        "sysctl_pl2_mib": 12,
+        "carveout_ans2_mib": 900.0
+      },
+      "uncertainty": "Part E exact deterministic sysctl, IORegistry, and Mach API readouts.",
+      "artifacts": [
+        "01_topology_ioreg/data/ioservice_key_drivers.json",
+        "01_topology_ioreg/data/live_apis_probe.json",
+        "01_topology_ioreg/data/silicon_topology_master.json",
+        "06_verification/checks/verify_003_dczid_and_zva.c",
+        "06_verification/checks/verify_007_cartographer_wave2.py"
+      ],
+      "codesign_targets": [
+        "quant#208",
+        "sense#22",
+        "weft-loom#54"
+      ],
+      "law4_label": "exact",
+      "scope": "MacBookPro18,2 (t6001 rev 0x11, fuse-rev 7), macOS 27.2.1 / Darwin 27.2.0, single host"
+    },
+    {
+      "id": "D006",
+      "pillar": "silicon_firmware_dvfs",
+      "title": "EL0 Register Physics: DCZID_EL0 = 64 B vs 128 B Cache Line & CTR_EL0 SIGILL Trap",
+      "epistemic_class": "Part_E_exact",
+      "evidence_grade": "E4_REPLICATED",
+      "verification_status": "VERIFIED",
+      "audit_ids": [
+        "V005"
+      ],
+      "source_agents": [
+        "cartographer",
+        "verifier"
+      ],
+      "summary": "Unprivileged EL0 reads DCZID_EL0 = 0x4 (bs=4 -> 64 B DC ZVA zeroing block, exactly half of hw.cachelinesize = 128 B), confirmed by live memory write verification (64/64 bytes zeroed, 64/64 adjacent sentinel bytes untouched), while CTR_EL0 traps SIGILL.",
+      "metrics": {
+        "dczid_el0_hex": "0x4",
+        "dc_zva_block_bytes": 64,
+        "hw_cachelinesize_bytes": 128,
+        "ctr_el0_signal": "SIGILL",
+        "cntfrq_el0_hz": 24000000
+      },
+      "uncertainty": "Part E exact hardware register readout and byte-exact sentinel test.",
+      "artifacts": [
+        "01_topology_ioreg/data/live_apis_probe.json",
+        "06_verification/checks/verify_003_dczid_and_zva.c"
+      ],
+      "codesign_targets": [
+        "kernels#46",
+        "weft-loom#36"
+      ],
+      "law4_label": "exact",
+      "scope": "MacBookPro18,2 (t6001 rev 0x11, fuse-rev 7), macOS 27.2.1 / Darwin 27.2.0, single host"
+    },
+    {
+      "id": "D007",
+      "pillar": "silicon_firmware_dvfs",
+      "title": "Metal Wired Cap = 51.84 GiB (81%), maxBufferLength = 38.88 GiB (75%), & mmap Immediate Wiring",
+      "epistemic_class": "Part_E_exact",
+      "evidence_grade": "E4_REPLICATED",
+      "verification_status": "VERIFIED",
+      "audit_ids": [
+        "V013"
+      ],
+      "source_agents": [
+        "cartographer",
+        "verifier"
+      ],
+      "summary": "On 64 GiB M1 Max macOS 27.2.1 (default iogpu.wired_limit_mb=0), MTLDevice.recommendedMaxWorkingSetSize is exact 55,662,788,608 B = 51.8400 GiB (81.00% of 64 GiB, +3.84 GiB above quant#208's 48 GiB assumption!), while maxBufferLength is exact 41,747,087,360 B = 38.8800 GiB (75.00%), forcing >=2 MTLBuffer sharding for 41-46 GiB models. File-backed mmap + newBufferWithBytesNoCopy: executes zero-copy on GPU but bills 100.0% immediately to currentAllocatedSize (does NOT bypass the 51.84 GiB wired limit).",
+      "metrics": {
+        "recommended_max_working_set_gib": 51.84,
+        "recommended_max_working_set_pct_ram": 81.0,
+        "max_buffer_length_gib": 38.88,
+        "max_buffer_length_pct_working_set": 75.0,
+        "mmap_nocopy_billed_pct": 100.0
+      },
+      "uncertainty": "Part E exact Metal API limits; Part I live 64 MiB mmap+bytesNoCopy allocation/release verified in V013.",
+      "artifacts": [
+        "01_topology_ioreg/data/r2_mmap_wiring.txt",
+        "01_topology_ioreg/data/r2_scout_summary.json",
+        "06_verification/checks/verify_009_metal_caps_and_mmap.m"
+      ],
+      "codesign_targets": [
+        "quant#208",
+        "quant#209",
+        "siliconcordat#24",
+        "vertical",
+        "weft"
+      ],
+      "law4_label": "exact",
+      "scope": "MacBookPro18,2 (t6001 rev 0x11, fuse-rev 7), macOS 27.2.1 / Darwin 27.2.0, single host"
+    },
+    {
+      "id": "D008",
+      "pillar": "silicon_firmware_dvfs",
+      "title": "AMC Stats SLC DSID Rosetta Stone (Group 0/11/13/16) & GPU Dual-PLL Lockstep (CLK019 == CLK020)",
+      "epistemic_class": "Part_I_sampled",
+      "evidence_grade": "E4_REPLICATED",
+      "verification_status": "VERIFIED",
+      "audit_ids": [
+        "V018"
+      ],
+      "source_agents": [
+        "cartographer",
+        "ane",
+        "verifier"
+      ],
+      "summary": "Unprivileged AMC Stats DSID Groups decode cleanly: Group 0 = CPU (P+E shared), Group 11 = ANE0 (exact 128 B/count, Misses*128/ANE0_DCS_RD = 1.003x), Group 13 = AGX GPU Shared+Private (64 B beat trap!), and Group 16 = DISP0 (100% SLC bypass, Hits=0 across 9/9 captures + V018). GPU PLLs CLK019 (PLL_GFX01) and CLK020 (PLL_GFX23) run in strict lockstep (0-tick diff in V018; <=64 ticks even on a 1-TG kernel).",
+      "metrics": {
+        "dsid_group_cpu": 0,
+        "dsid_group_ane0": 11,
+        "dsid_group_gpu": 13,
+        "dsid_group_disp0": 16,
+        "disp0_slc_hits": 0,
+        "clk019_vs_clk020_v018_diff_ticks": 0,
+        "ane0_group11_bytes_per_count": 128
+      },
+      "uncertainty": "Part I live IOReport hardware counters across 8 isolated arms + independent V018 verification.",
+      "artifacts": [
+        "01_topology_ioreg/data/r2_scout_probe.json",
+        "01_topology_ioreg/data/r2_scout_summary.json",
+        "01_topology_ioreg/data/pmgr_ioreport_id_maps.json",
+        "06_verification/checks/verify_011_accelerators_exact_and_seams.mm"
+      ],
+      "codesign_targets": [
+        "sense#22",
+        "weft-loom#54",
+        "kernels#51"
+      ],
+      "law4_label": "sampled",
+      "scope": "MacBookPro18,2, macOS 27.2.1, single host, 140W USB-PD EPR AC (~76-80% cap), .bench_lock"
+    },
+    {
+      "id": "D009",
+      "pillar": "cpu_memory_microarch",
+      "title": "Exact Cache & DTLB Hierarchy: 12 MiB P-L2 (Resolving 8 vs 12 MiB DT Discrepancy) & 48 MiB Inclusive SLC",
+      "epistemic_class": "Part_I_sampled",
+      "evidence_grade": "E4_REPLICATED",
+      "verification_status": "VERIFIED",
+      "audit_ids": [
+        "V012"
+      ],
+      "source_agents": [
+        "microarch",
+        "synthesizer",
+        "verifier"
+      ],
+      "summary": "Resolves DT 8 MiB vs sysctl 12 MiB P-L2 discrepancy: Firestorm 1P stays flat at 4.98-5.35 ns (16 cyc) through 8.0 MiB, rolls off smoothly across 8.5-11.5 MiB (6.1->10.4 ns), and reaches full SLC plateau at exact 12.0 MiB (24 MiB aggregate across P0+P1, confirmed by 8P 194.4 GB/s @ 24 MiB). Inclusive SLC cliffs sharply at exact 48.0 MiB (22.9->31.9 ns), matching P-core L2 DTLB reach (3,072 entries = 256x12 ways x 16 KB = 48 MiB!). L1D = 128 KB (P) / 64 KB (E) 8-way; E-L2 = 4 MiB; P L1 DTLB = 160 (32x5); E L1/L2 DTLB = 128/1,024.",
+      "metrics": {
+        "p_l1d_kb": 128,
+        "e_l1d_kb": 64,
+        "p_l2_mib_per_cluster": 12,
+        "p_l2_rolloff_mib": [
+          8.5,
+          11.5
+        ],
+        "e_l2_mib": 4,
+        "slc_inclusive_mib": 48,
+        "p_l1_dtlb_entries": 160,
+        "p_l2_dtlb_entries": 3072,
+        "p_l2_dtlb_reach_mib": 48,
+        "dram_tlb_warm_ns": 97.3,
+        "dram_tlb_cold_ns": 200.0
+      },
+      "uncertainty": "Part I TLB-deconfounded page-local random pointer-chase verified independently in V012 (including 2/2 planted-fault self-test).",
+      "artifacts": [
+        "02_cpu_memory_microarch/data/probe1_latency_staircase.csv",
+        "02_cpu_memory_microarch/data/probe1_dtlb_sweep.csv",
+        "02_cpu_memory_microarch/data/probe1_assoc_sweep.csv",
+        "02_cpu_memory_microarch/data/probe6b_l2_fine_8_to_12mb.csv",
+        "06_verification/checks/verify_008b_l2_slc_tlb_deconfounded.c"
+      ],
+      "codesign_targets": [
+        "weft",
+        "holosphere",
+        "hone",
+        "qing"
+      ],
+      "law4_label": "sampled",
+      "scope": "MacBookPro18,2, macOS 27.2.1, single host; initial sweeps on ~79% battery, follow-ups and clean-room audits on 140W USB-PD AC under .bench_lock"
+    },
+    {
+      "id": "D010",
+      "pillar": "cpu_memory_microarch",
+      "title": "XNU pthread_join() Turnstile QoS Priority-Inheritance Trap & 64 B (E) vs 128 B (P) Coherency Split",
+      "epistemic_class": "Part_I_sampled",
+      "evidence_grade": "E4_REPLICATED",
+      "verification_status": "VERIFIED",
+      "audit_ids": [
+        "V014"
+      ],
+      "source_agents": [
+        "microarch",
+        "verifier"
+      ],
+      "summary": "Calling pthread_join() from a DEFAULT/USER_INTERACTIVE thread immediately promotes a QOS_CLASS_BACKGROUND Icestorm worker onto a Firestorm P-core via XNU turnstile priority inheritance (1.29 -> 2.52 GHz, max 3.06 GHz, faking 50 GB/s 1E DRAM BW). Using atomic-flag completion restores true 2.0 GHz Icestorm execution and exposes a sharp 64 B E<->E coherency sector cliff (3.0-3.5x drop: stlr 10.1->2.9 ns, ldaddal 38.6->13.4 ns, matching DCZID=64 B), whereas P<->E and P<->P ldaddal enforce full 128 B fabric coherency (46.7->13.9 ns; P<->P 45->7.0 ns).",
+      "metrics": {
+        "join_promoted_ghz": 2.52,
+        "true_ecore_ghz": 2.0,
+        "ee_false_sharing_cliff_bytes": 64,
+        "pe_pp_false_sharing_cliff_bytes": 128,
+        "ee_stlr_drop_ns": [
+          10.1,
+          2.9
+        ],
+        "pe_ldaddal_drop_ns": [
+          46.7,
+          13.9
+        ],
+        "pp_ldaddal_drop_ns": [
+          45.0,
+          7.0
+        ]
+      },
+      "uncertainty": "Part I frequency-verified dual-force matrix replicated cleanly in V014.",
+      "artifacts": [
+        "02_cpu_memory_microarch/data/probe6b_dual_force_64b_128b.csv",
+        "02_cpu_memory_microarch/data/probe3_false_sharing.csv",
+        "06_verification/checks/verify_010_microarch_adversarial.c",
+        "02_cpu_memory_microarch/data/probe0_qos_freq.csv"
+      ],
+      "codesign_targets": [
+        "weft-loom#36",
+        "weft",
+        "kernels#46",
+        "sense#22"
+      ],
+      "law4_label": "sampled",
+      "scope": "MacBookPro18,2, macOS 27.2.1, single host, 140W USB-PD EPR AC (~76-80% cap), .bench_lock"
+    },
+    {
+      "id": "D011",
+      "pillar": "cpu_memory_microarch",
+      "title": "Firestorm Hardware DMP: Fill-Time, 8 B-Aligned, & Exact Bit-32 (4 GiB) VA-Segment Comparator",
+      "epistemic_class": "Part_I_sampled",
+      "evidence_grade": "E4_REPLICATED",
+      "verification_status": "PARTIAL / REPAIRED (Bit-32 4 GiB VA Gate Discovered)",
+      "audit_ids": [
+        "V015"
+      ],
+      "source_agents": [
+        "microarch",
+        "verifier"
+      ],
+      "summary": "Firestorm P-cores (never Icestorm E-cores) implement a fill-time, 8 B-aligned, TBI-tolerant Data-Memory-Dependent Prefetcher (DMP) that slashes cold target dereference latency 6.3-9.5x on pos[0..7] (197.8 -> 31.25 ns, min 20.83 ns; activation >=3-4 valid pointers; 100% silenced by 4 B misalignment or L1-hot AoP). Clean-room audit V015 refuted unconstrained cross-pool DMP and discovered the exact hardware VA comparator: (ptr >> 32) == (aop >> 32)  -  fires 6/6 on diff bits 26..31 (64 MiB..2 GiB) and is 100.0% silent 8/8 on diff bits 32..39 (Fisher exact p = 3.33e-4). Standard malloc (0x0077...) pointing to mmap/MTLBuffer (0x0001..., bit 38) silences DMP completely!",
+      "metrics": {
+        "cold_baseline_ns": 197.8,
+        "dmp_pos0_7_med_ns": 31.25,
+        "dmp_pos0_7_min_ns": 20.83,
+        "va_gate_bit": 32,
+        "va_segment_gib": 4.0,
+        "bits_26_to_31_fire": "6/6",
+        "bits_32_to_39_silent": "8/8",
+        "fisher_exact_p": 0.000333000333000333
+      },
+      "uncertainty": "Part I XOR-obfuscated timing verified across probe2, probe6a, and 3 clean-room verifier binaries (verify_012..015c).",
+      "artifacts": [
+        "02_cpu_memory_microarch/data/probe2_dmp_tomography.csv",
+        "02_cpu_memory_microarch/data/probe6a_dmp_deep.csv",
+        "06_verification/checks/verify_015c_dmp_exact_bit.c"
+      ],
+      "codesign_targets": [
+        "hone",
+        "weft",
+        "kernels#46",
+        "kernels#49",
+        "coherence-llm"
+      ],
+      "law4_label": "sampled",
+      "scope": "MacBookPro18,2, macOS 27.2.1, single host; initial sweeps on ~79% battery, follow-ups and clean-room audits on 140W USB-PD AC under .bench_lock"
+    },
+    {
+      "id": "D012",
+      "pillar": "cpu_memory_microarch",
+      "title": "LDNP 100% SLC Bypass (3.17x Fewer DRAM Misses), DC ZVA 304 GB/s RFO-Bypass, & LDP Parity Repair",
+      "epistemic_class": "Part_I_sampled",
+      "evidence_grade": "E4_REPLICATED",
+      "verification_status": "PARTIAL / REPAIRED (SLC Bypass Verified, +25% 8P BW Repaired to +1.8%)",
+      "audit_ids": [
+        "V016"
+      ],
+      "source_agents": [
+        "microarch",
+        "verifier"
+      ],
+      "summary": "ARM64 non-temporal LDNP genuinely bypasses the 48 MiB SLC on M1 Max: streaming 96 MiB leaves a hot 24 MiB working set intact (18.75 vs 35.38 ns; clean-room V016 IOReport proves 11.3 vs 35.8 MB DCS RD = 3.17x fewer DRAM misses!). 2x64B DC ZVA eliminates RFO, achieving 244.7 GB/s (8P), 91.9 GB/s (true 2E), and 300.5-304.5 GB/s wall (364 GB/s sum) on 8P+2E. Clean-room V016 repaired probe5's +25% 8P LDNP vs LDP claim to a 64B-vs-128B unrolling artifact: matched 128B-unrolled 8P LDP (119.5 GB/s) nearly equals LDNP (121.7 GB/s, +1.8%). Zero CPU lossless compression across all_zero/const_5a/prng (116-119 GB/s).",
+      "metrics": {
+        "v016_ldnp_dcs_rd_mb": 11.3,
+        "v016_ldr_dcs_rd_mb": 35.8,
+        "slc_miss_reduction_x": 3.17,
+        "v016_8p_ldp_128b_gbps": 119.5,
+        "v016_8p_ldnp_128b_gbps": 121.7,
+        "dczva_8p_2e_wall_gbps": 304.5,
+        "dczva_v016_gbps": 300.5,
+        "true_2e_dczva_gbps": 91.9
+      },
+      "uncertainty": "Part I latency + live IOReport AMC Stats verified in V016; 8P BW delta formally repaired from +25% to +1.8%.",
+      "artifacts": [
+        "02_cpu_memory_microarch/data/probe1_slc_policy.csv",
+        "02_cpu_memory_microarch/data/probe5_dram_bw_scaling.csv",
+        "02_cpu_memory_microarch/data/probe6b_bw_verified_compression.csv",
+        "06_verification/checks/verify_015_dmp_and_ldnp_final.mm"
+      ],
+      "codesign_targets": [
+        "quant#208",
+        "quant#209",
+        "kernels#46",
+        "vertical",
+        "qing"
+      ],
+      "law4_label": "sampled",
+      "scope": "MacBookPro18,2, macOS 27.2.1, single host, 140W USB-PD EPR AC (~76-80% cap), .bench_lock"
+    },
+    {
+      "id": "D013",
+      "pillar": "cpu_memory_microarch",
+      "title": "3.00-Cycle AGU Bypass, mov #0 (Not eor/sub!) Zero-Idiom, Byte-Granular StLF & Constant-Time FP",
+      "epistemic_class": "Part_I_sampled",
+      "evidence_grade": "E4_REPLICATED",
+      "verification_status": "VERIFIED",
+      "audit_ids": [
+        "V014"
+      ],
+      "source_agents": [
+        "microarch",
+        "verifier"
+      ],
+      "summary": "Firestorm & Icestorm execute pure pointer-chasing loads in exact 3.00 cycles via load-to-AGU bypass (any 1-cyc ALU op jumps to 5.0 cyc). Only mov x, #0 breaks dependencies at rename (0.27-0.30 cyc/pair, 0 Int-PRF slots), while eor x,x,x and sub x,x,x allocate PRF slots (1.98-2.01 cyc/pair). Firestorm forwards every partial/misaligned store-load overlap (st1->ld8 in 5.03 cyc, zero x86 partial stall, zero 4K/16K false aliasing), has 0.0-cyc FP subnormal penalty & constant-time fdiv/fsqrt, learns random 4,096-bit branch patterns with 0% mispred, and has 256-entry L1 BTB.",
+      "metrics": {
+        "ptr_chase_agu_cyc": 3.0,
+        "ptr_chase_plus_alu_cyc": 5.0,
+        "mov_zero_cyc": 0.3,
+        "eor_zero_cyc": 1.98,
+        "st1_to_ld8_stlf_cyc": 5.03,
+        "branch_pattern_bits_0_mispred": 4096,
+        "l1_btb_entries": 256,
+        "fp_subnormal_penalty_cyc": 0.0
+      },
+      "uncertainty": "Part I inline ARM64 asm verified via otool -tvV and independently replicated in V014.",
+      "artifacts": [
+        "02_cpu_memory_microarch/data/probe4_isa_fusion_simd.csv",
+        "02_cpu_memory_microarch/data/probe4_stlf_matrix.csv",
+        "02_cpu_memory_microarch/data/probe4_fp_traps.csv",
+        "02_cpu_memory_microarch/data/probe4_branch_predictor.csv",
+        "06_verification/checks/verify_010_microarch_adversarial.c"
+      ],
+      "codesign_targets": [
+        "kernels#46",
+        "holoemit",
+        "weft"
+      ],
+      "law4_label": "sampled",
+      "scope": "MacBookPro18,2, macOS 27.2.1, single host, 140W USB-PD EPR AC (~76-80% cap), .bench_lock"
+    },
+    {
+      "id": "D014",
+      "pillar": "cpu_memory_microarch",
+      "title": "LL/SC 100% E-Core Livelock Starvation vs Fair LSE ldaddal & 4.0x Cross-Cluster Coherency Jump",
+      "epistemic_class": "Part_I_sampled",
+      "evidence_grade": "E2_REPEAT",
+      "verification_status": "EXPLORER_REPLICATED (PENDING_CLEANROOM_AUDIT)",
+      "audit_ids": [],
+      "source_agents": [
+        "microarch",
+        "synthesizer"
+      ],
+      "summary": "Under 8P+2E contention on 1 cache line, ARM64 LL/SC (ldaxr/stlxr) beats LSE (19.1 vs 15.0 Mops/s; 42.3 vs 24.0 at 4P) by hoarding the line in P-L1D, starving Icestorm E-cores to literally 0.0% progress! LSE ldaddal delivers fair progress (94.0% P / 6.0% E). Core-to-core coherency jumps 4.0-4.3x across clusters: 40.4-40.6 ns intra-P-cluster vs 155-179 ns P0<->P1 (direct spin_casal 128-144 ns avoids S->M upgrade).",
+      "metrics": {
+        "llsc_8p2e_ecore_share_pct": 0.0,
+        "ldaddal_8p2e_ecore_share_pct": 6.0,
+        "intra_cluster_ldar_stlr_ns": 40.6,
+        "cross_cluster_ldar_stlr_ns": 173.5,
+        "cross_cluster_spin_casal_ns": 144.1
+      },
+      "uncertainty": "Part I multi-thread atomic contention & 10x10 topology matrices under .bench_lock.",
+      "artifacts": [
+        "02_cpu_memory_microarch/data/probe3_atomic_contention.csv",
+        "02_cpu_memory_microarch/data/probe3_coherency_matrix.csv",
+        "05_synthesis_patterns/analysis_outputs/phase2_microarch_p34.json"
+      ],
+      "codesign_targets": [
+        "weft",
+        "weft-loom#36"
+      ],
+      "law4_label": "sampled",
+      "scope": "MacBookPro18,2, macOS 27.2.1, single host, 140W USB-PD EPR AC (~76-80% cap), .bench_lock"
+    },
+    {
+      "id": "D015",
+      "pillar": "cpu_memory_microarch",
+      "title": "Out-of-Order Execution Structure Capacities (600-630 ROB P-Core vs ~80-96 E-Core) & 16 vs 4 Prefetch Streams",
+      "epistemic_class": "Part_I_sampled",
+      "evidence_grade": "E2_REPEAT",
+      "verification_status": "EXPLORER_REPLICATED (PENDING_CLEANROOM_AUDIT)",
+      "audit_ids": [],
+      "source_agents": [
+        "microarch",
+        "synthesizer"
+      ],
+      "summary": "True 80 MiB DRAM-miss sandwich probes measure Firestorm P-core ROB ~600-630 (with 7-8x NOP compression), Int-PRF ~360-380, FP-PRF ~350-380, Load Queue ~128-136, Store Queue ~60-110 vs Icestorm E-core ROB ~80-96, Int-PRF ~72-80 free, LQ <32. Sequential stream prefetcher exhibits an exact 4:1 hardware ratio: 16 streams on P-core (124.6 -> 43.3 GB/s at 20) vs 4 streams on E-core (43.1 -> 20.4 GB/s at 6; 256 B E stride cliff).",
+      "metrics": {
+        "p_rob_entries": 620,
+        "p_int_prf_free": 368,
+        "p_load_queue": 128,
+        "e_int_prf_free": 76,
+        "p_prefetch_streams": 16,
+        "e_prefetch_streams": 4,
+        "e_stride_cutoff_bytes": 256
+      },
+      "uncertainty": "Part I DRAM-sandwich sleds and multi-stream sweeps under .bench_lock.",
+      "artifacts": [
+        "02_cpu_memory_microarch/data/probe6a_rob_prf_true_dram.csv",
+        "02_cpu_memory_microarch/data/probe2_multistream_prefetch.csv",
+        "02_cpu_memory_microarch/data/probe2_stride_prefetch.csv"
+      ],
+      "codesign_targets": [
+        "kernels#46",
+        "hone",
+        "holoemit"
+      ],
+      "law4_label": "sampled",
+      "scope": "MacBookPro18,2, macOS 27.2.1, single host; initial sweeps on ~79% battery, follow-ups and clean-room audits on 140W USB-PD AC under .bench_lock"
+    },
+    {
+      "id": "D016",
+      "pillar": "cpu_memory_microarch",
+      "title": "4-Wide NEON Kernel Roofline (sdot 207 GMAC/s, sqrdmlah Q1.15 103 GMAC/s, tbl1 vs 3x-Cracked tbl4)",
+      "epistemic_class": "Part_I_sampled",
+      "evidence_grade": "E2_REPEAT",
+      "verification_status": "EXPLORER_REPLICATED (PENDING_CLEANROOM_AUDIT)",
+      "audit_ids": [],
+      "source_agents": [
+        "microarch",
+        "synthesizer"
+      ],
+      "summary": "Firestorm executes 4 full 128-bit NEON pipes/cyc (Icestorm 2/cyc) across fmla, INT8 sdot.4s (206.6 GMAC/s/core = 3.30 TOPS 8P), CrystalSpinor Q1.15 sqrdmlah.8h (103.3 GMAC/s/core = 826 GMAC/s 8P), A_16 SECDED cnt.16b (32 nibbles/cyc/core), and Hone 16-entry LUT tbl1.16b (206.6 G LUT/s/core), whereas 4-register tbl4 cracks into 3 uops (1.33/cyc P, 0.66/cyc E -> 3x slower!).",
+      "metrics": {
+        "p_neon_pipes": 4,
+        "e_neon_pipes": 2,
+        "p_sdot_gmac_per_s_core": 206.6,
+        "p_sqrdmlah_gmac_per_s_core": 103.3,
+        "p_tbl1_ops_per_cyc": 4.0,
+        "p_tbl4_ops_per_cyc": 1.33,
+        "tbl4_crack_penalty_x": 3.0
+      },
+      "uncertainty": "Part I 16-accumulator independent loop assembly verified via otool -tvV.",
+      "artifacts": [
+        "02_cpu_memory_microarch/data/probe6a_neon16_kernels.csv",
+        "02_cpu_memory_microarch/data/probe4_isa_fusion_simd.csv"
+      ],
+      "codesign_targets": [
+        "weft",
+        "kernels#46",
+        "hone",
+        "quant#208"
+      ],
+      "law4_label": "sampled",
+      "scope": "MacBookPro18,2, macOS 27.2.1, single host, 140W USB-PD EPR AC (~76-80% cap), .bench_lock"
+    },
+    {
+      "id": "D017",
+      "pillar": "cpu_memory_microarch",
+      "title": "CPU vs GPU Fabric Asymmetry (~120 GB/s CPU Read Cap & Per-Cluster 140 GB/s P + 92 GB/s E Ports)",
+      "epistemic_class": "Part_I_sampled",
+      "evidence_grade": "E3_REIMPLEMENTED",
+      "verification_status": "EXPLORER_REPLICATED (PARTIALLY AUDITED IN V016)",
+      "audit_ids": [],
+      "source_agents": [
+        "microarch",
+        "accelerators",
+        "synthesizer"
+      ],
+      "summary": "All 8P+2E CPU cores combined cap at ~120 GB/s DRAM read and ~171 GB/s copy (~30-45% of M1 Max's 400 GB/s bus), whereas GPU reads 350-368 GB/s. 5P DC ZVA bifurcation ([33.9..102.7 GB/s]) proves ~140 GB/s per P-cluster port, and adding 2E lifts 8P DC ZVA from 245 to 304.5 GB/s wall (proving an independent ~92 GB/s E-cluster fabric port).",
+      "metrics": {
+        "cpu_8p_read_cap_gbps": 121.7,
+        "cpu_8p_copy_ldnp_stnp_gbps": 163.8,
+        "cpu_8p2e_copy_gbps": 171.5,
+        "p_cluster_dczva_port_gbps": 141.3,
+        "e_cluster_dczva_port_gbps": 91.9
+      },
+      "uncertainty": "Part I multi-thread scaling across probe5, probe6b, and V016 DC ZVA.",
+      "artifacts": [
+        "02_cpu_memory_microarch/data/probe5_dram_bw_scaling.csv",
+        "02_cpu_memory_microarch/data/probe6b_bw_verified_compression.csv",
+        "05_synthesis_patterns/analysis_outputs/phase2_wave6_codesign_roofline.json"
+      ],
+      "codesign_targets": [
+        "quant#208",
+        "weft",
+        "kernels#46"
+      ],
+      "law4_label": "sampled",
+      "scope": "MacBookPro18,2, macOS 27.2.1, single host, 140W USB-PD EPR AC (~76-80% cap), .bench_lock"
+    },
+    {
+      "id": "D018",
+      "pillar": "cpu_memory_microarch",
+      "title": "Hardware Crypto & LZ4 47.83 GB/s Decompression (6.8x Faster Than Internal NVMe)",
+      "epistemic_class": "Part_I_sampled",
+      "evidence_grade": "E2_REPEAT",
+      "verification_status": "EXPLORER_REPLICATED (PENDING_CLEANROOM_AUDIT)",
+      "audit_ids": [],
+      "source_agents": [
+        "accelerators",
+        "synthesizer"
+      ],
+      "summary": "libcompression LZ4 decompression reaches 47.83 GB/s on 8P cores (5.84 GB/s/core, 8.2x scaling; 3.98 GB/s on 2E)  -  6.8-9.0x faster than ANS3 NVMe (5.34 GB/s), enabling zero-overhead LZ4-compressed weight streaming from SSD. Hardware ARMv8 crypto hits 18.30 GB/s SHA-256, 11.05 GB/s AES-128-CBC, 7.99 GB/s AES-256-CBC on 8P.",
+      "metrics": {
+        "lz4_8p_gbps": 47.83,
+        "lzfse_8p_gbps": 9.65,
+        "sha256_8p_gbps": 18.3,
+        "aes128_cbc_8p_gbps": 11.05,
+        "aes256_cbc_8p_gbps": 7.99,
+        "lz4_over_nvme_ratio": 8.96
+      },
+      "uncertainty": "Part I in-memory 8P/2E sweeps in crypto_compression.csv.",
+      "artifacts": [
+        "03_gpu_amx_ane/data/crypto_compression.csv",
+        "04_sensors_physical_world/data/nvme_apfs_latencies.csv"
+      ],
+      "codesign_targets": [
+        "quant#208",
+        "vertical",
+        "weft"
+      ],
+      "law4_label": "sampled",
+      "scope": "MacBookPro18,2, macOS 27.2.1, single host, 140W USB-PD EPR AC (~76-80% cap), .bench_lock"
+    },
+    {
+      "id": "D019",
+      "pillar": "gpu_amx_cross_engine",
+      "title": "Falsification of Compute MTLBuffer Hardware Lossless Compression (SLC Reuse Confound Caught)",
+      "epistemic_class": "Part_I_sampled",
+      "evidence_grade": "FALSIFIED",
+      "verification_status": "FALSIFIED",
+      "audit_ids": [
+        "V007"
+      ],
+      "source_agents": [
+        "accelerators",
+        "verifier",
+        "synthesizer"
+      ],
+      "summary": "Round 1's apparent 643 GB/s zero-buffer Metal speedup was FALSIFIED in clean-room V007 and corroborated in V021/kernels#47 calibration CSVs: with reps=1/CB eliminating wave-local 48 MiB SLC reuse, all 5 entropy patterns (zero, const_0x01, lowent_2b, ramp, prng) lock within 0.6-3.9% at 301.6-361.2 GB/s across 128-256 MiB Shared & Private buffers, and live IOReport GFX DCS RD / logical_read = 1.0000015x-1.000003x (0 bytes compressed).",
+      "metrics": {
+        "v007_shared_128mib_gbps_range": [
+          301.6,
+          303.5
+        ],
+        "v007_dcs_over_logical_ratio": 1.0000015,
+        "v021_dcs_over_logical_ratio": 1.000003,
+        "k47_acc_128mib_gbps_range": [
+          347.1,
+          361.2
+        ],
+        "k47_checksum_mismatches": 0
+      },
+      "uncertainty": "Part I falsification replicated independently across V007, V021 (canonical warm 100 rows), and accelerators (100 rows).",
+      "artifacts": [
+        "03_gpu_amx_ane/data/metal_compression_bw.csv",
+        "03_gpu_amx_ane/data/m1max_copy_calibration_k47.csv",
+        "06_verification/checks/m1max_k47_copy_calibration.csv",
+        "06_verification/checks/verify_006_metal_compression_and_dvfs.mm",
+        "06_verification/checks/verify_016_ushort_23_31_and_k47.mm"
+      ],
+      "codesign_targets": [
+        "kernels#47",
+        "kernels#51",
+        "quant#208"
+      ],
+      "law4_label": "sampled",
+      "scope": "MacBookPro18,2, macOS 27.2.1, single host, 140W USB-PD EPR AC (~76-80% cap), .bench_lock"
+    },
+    {
+      "id": "D020",
+      "pillar": "gpu_amx_cross_engine",
+      "title": "AMX 3-Engine Topology (2P + 1/4-Rate E) & 4,096 B Stride Aliasing Cliff (+128 B Minimum Pad Law)",
+      "epistemic_class": "Part_I_sampled",
+      "evidence_grade": "E4_REPLICATED",
+      "verification_status": "VERIFIED",
+      "audit_ids": [
+        "V008"
+      ],
+      "source_agents": [
+        "accelerators",
+        "synthesizer",
+        "verifier"
+      ],
+      "summary": "M1 Max has exactly 3 physical AMX engines: 2 shared P-cluster units (2P = 2,708 GFLOPS FP32, 4P = 2,670 -> zero gain beyond 2P!) + 1 1/4-rate E-cluster unit (2E = 126 GFLOPS, additive 2P+2E = 2,834 GF). Clean-room V008 verified a catastrophic 4,096 B row-stride aliasing cliff (-28.8% FP64 / -27.9% FP32 inverse control) and discovered the exact minimum pad law: +64 B pad STILL crashes (1,022 GF), whereas +128 B pad restores 100% peak (1,387 GF, +45.3%)!",
+      "metrics": {
+        "physical_amx_units": 3,
+        "amx_2p_fp32_gflops": 2708.0,
+        "amx_2e_fp32_gflops": 126.0,
+        "amx_2p2e_fp32_gflops": 2834.0,
+        "aliasing_stride_bytes": 4096,
+        "cliff_drop_fp64_pct": -28.8,
+        "cliff_drop_fp32_pct": -27.9,
+        "pad_64b_gflops": 1022.0,
+        "pad_128b_gflops": 1387.0,
+        "pad_128b_recovery_pct": 45.3
+      },
+      "uncertainty": "Part I replicated with FP32/FP64 inverse control in V008 (atomic ready barrier).",
+      "artifacts": [
+        "03_gpu_amx_ane/data/amx_topology.csv",
+        "03_gpu_amx_ane/data/amx_size_sweep.csv",
+        "06_verification/checks/verify_005_amx_stride_and_topology.c"
+      ],
+      "codesign_targets": [
+        "kernels#46",
+        "kernels#49",
+        "kernels#51",
+        "weft",
+        "quant#208"
+      ],
+      "law4_label": "sampled",
+      "scope": "MacBookPro18,2, macOS 27.2.1, single host, 140W USB-PD EPR AC (~76-80% cap), .bench_lock"
+    },
+    {
+      "id": "D021",
+      "pillar": "gpu_amx_cross_engine",
+      "title": "Sync waitUntilCompleted GPU DVFS Lockout (388.8 MHz / 3.33x Compute & -34.9% DRAM GEMV Crash)",
+      "epistemic_class": "Part_I_sampled",
+      "evidence_grade": "E4_REPLICATED",
+      "verification_status": "VERIFIED",
+      "audit_ids": [
+        "V009",
+        "V018"
+      ],
+      "source_agents": [
+        "accelerators",
+        "synthesizer",
+        "verifier"
+      ],
+      "summary": "Because Apple AGX targets 85% GPU utilization (sgx/gpu-perf-tgt-utilization), synchronous waitUntilCompleted between short (<1 ms) Metal dispatches drops GPU duty <85%, trapping GPU at the 388.8 MHz P1 floor (3.33x compute loss, or 777.6<->972 MHz PID limit cycle) and cutting PMP min_dcs so 134 MB FP16 GEMV DRAM bandwidth crashes -33.8% to -34.9% (362-368 -> 235-240 GB/s, GPUPH locked in P1/P2!). Pipelined CBs ramp to full P6 (1296 MHz, 136.8 us) in 16.7-20.4 ms.",
+      "metrics": {
+        "p1_floor_mhz": 388.8,
+        "p6_peak_mhz": 1296.0,
+        "compute_lockout_ratio_x": 3.33,
+        "gemv_pipelined_gbps": 362.3,
+        "gemv_sync_gbps": 239.7,
+        "gemv_sync_crash_pct": -33.8,
+        "ramp_to_p6_ms": [
+          16.7,
+          20.4
+        ]
+      },
+      "uncertainty": "Part I live Metal + IOReport GPUPH P-state residency verified in V009 and V018.",
+      "artifacts": [
+        "03_gpu_amx_ane/data/metal_dvfs_ramp.csv",
+        "03_gpu_amx_ane/data/metal_inference_prims.csv",
+        "06_verification/checks/verify_006_metal_compression_and_dvfs.mm",
+        "06_verification/checks/verify_011_accelerators_exact_and_seams.mm"
+      ],
+      "codesign_targets": [
+        "kernels#49",
+        "kernels#51",
+        "quant#208",
+        "quant#209",
+        "siliconcordat#24",
+        "weft-loom#54"
+      ],
+      "law4_label": "sampled",
+      "scope": "MacBookPro18,2, macOS 27.2.1, single host, 140W USB-PD EPR AC (~76-80% cap), .bench_lock"
+    },
+    {
+      "id": "D022",
+      "pillar": "gpu_amx_cross_engine",
+      "title": "AMC Stats Group 13 64-Byte GPU Beat / 128-Byte SLC Line Counter Double-Counting Trap",
+      "epistemic_class": "Part_I_sampled",
+      "evidence_grade": "E4_REPLICATED",
+      "verification_status": "VERIFIED",
+      "audit_ids": [
+        "V018"
+      ],
+      "source_agents": [
+        "cartographer",
+        "synthesizer",
+        "verifier"
+      ],
+      "summary": "AGX GPU issues 64 B read beats into 128 B SLC lines: every cold 128 B DRAM miss logs 1 Miss (first 64 B beat) + 1 spurious Hit (second 64 B beat on the filled line), faking a 50.1-50.2% naive SLC hit rate when true hit rate is 0.6-0.8%! Exact verified hardware equations: (H+M)*64 / (GFX+GFX1)_RD = 0.9984, M*128 / GFX_DCS_RD = 1.0009, and True_GPU_SLC_Hit = 1 - 2*M / (H+M).",
+      "metrics": {
+        "gpu_beat_bytes": 64,
+        "slc_line_bytes": 128,
+        "naive_cold_hit_pct": 50.19,
+        "corrected_cold_hit_pct": 0.39,
+        "true_amc_hit_pct": 0.63,
+        "beat_equation_ratio": 0.9984,
+        "miss_equation_ratio": 1.0009
+      },
+      "uncertainty": "Part I live AMC Stats + DSID Group 13 identity verified in cartographer Arm 5-7 and verifier V018.",
+      "artifacts": [
+        "01_topology_ioreg/data/r2_scout_probe.json",
+        "01_topology_ioreg/data/r2_scout_summary.json",
+        "06_verification/checks/verify_011_accelerators_exact_and_seams.mm"
+      ],
+      "codesign_targets": [
+        "sense#22",
+        "quant#208",
+        "weft-loom#54",
+        "kernels#51"
+      ],
+      "law4_label": "sampled",
+      "scope": "MacBookPro18,2, macOS 27.2.1, single host, 140W USB-PD EPR AC (~76-80% cap), .bench_lock"
+    },
+    {
+      "id": "D023",
+      "pillar": "gpu_amx_cross_engine",
+      "title": "Apple7 Metal ALU Dissection (8.05 TIOPS INT16 = 3.2x INT32) & Pipelined >=128-Reg Occupancy Cliff",
+      "epistemic_class": "Part_I_sampled",
+      "evidence_grade": "E3_REIMPLEMENTED",
+      "verification_status": "EXPLORER_REPLICATED (PEER-CATCH V009 ALIASING RESOLVED)",
+      "audit_ids": [],
+      "source_agents": [
+        "accelerators",
+        "synthesizer"
+      ],
+      "summary": "Apple7 32-core GPU executes FP32/FP16 at ~10.0-10.1 TFLOPS, INT16 at 8.05 TIOPS (3.2x faster than 1/4-rate INT32 at 2.52 TIOPS!), and SFU at 1/10-rate. After peer swarm (ahrazzle, weft-loom#54) spotted V009 DVFS aliasing in Round 1's register sweep (verified 0.328% CV at 486 MHz), locked-P6 pipelined sweeps (metal_reg_occupancy_pipelined.csv) proved smooth monotonic throughput up to 120 live FP32 regs (4.54->4.72 TF, zero mid-range dips) with a clean hardware spill wall strictly at >=128 regs (128->2.95, 144->0.97 [4.9x], 224->0.20 TF [24.1x]).",
+      "metrics": {
+        "gpu_fp32_peak_tflops": 10.02,
+        "gpu_int16_tiops": 8.05,
+        "gpu_int32_tiops": 2.52,
+        "int16_over_int32_x": 3.19,
+        "max_zero_spill_fp32_regs": 120,
+        "spill_wall_regs": 128,
+        "spill_144_regs_drop_x": 4.9,
+        "spill_224_regs_drop_x": 24.1
+      },
+      "uncertainty": "Part I locked-P6 (p6_ref=10.00-10.02 TF) pipelined sweeps across 60 precompiled PSOs.",
+      "artifacts": [
+        "03_gpu_amx_ane/data/metal_alu_dissection.csv",
+        "03_gpu_amx_ane/data/metal_reg_occupancy_pipelined.csv",
+        "05_synthesis_patterns/analysis_outputs/phase2_peer_swarm_review_verification.json",
+        "05_synthesis_patterns/analysis_outputs/phase2_wave7_ane_and_peer_grids.json"
+      ],
+      "codesign_targets": [
+        "weft-loom#54",
+        "kernels#50",
+        "kernels#51",
+        "holoemit",
+        "mlx#4"
+      ],
+      "law4_label": "sampled",
+      "scope": "MacBookPro18,2, macOS 27.2.1, single host, 140W USB-PD EPR AC (~76-80% cap), .bench_lock"
+    },
+    {
+      "id": "D024",
+      "pillar": "gpu_amx_cross_engine",
+      "title": "Apple7 14.4x TGEM Bank-Conflict Wall, 3-Way Pareto, & Zero-Multiply ushort (23,31) Shift-Sub Co-Invention",
+      "epistemic_class": "Part_I_sampled",
+      "evidence_grade": "E4_REPLICATED",
+      "verification_status": "VERIFIED",
+      "audit_ids": [
+        "V019",
+        "V021"
+      ],
+      "source_agents": [
+        "accelerators",
+        "verifier",
+        "synthesizer"
+      ],
+      "summary": "High-ILP locked-P6 Metal sweeps reveal a true 14.4x Apple7 128 B TGEM bank-conflict cliff (2.483 -> 0.172 TB/s) and a 3-way Pareto frontier: pad+1 (1.77-1.89 TB/s, crashes to 0.658 TB/s @ stride=31), XOR (1.66-1.90 TB/s, 0 extra B), and kernels#50 (23,31) digit-skew (only zero-blind-spot swizzle across all 14 strides, 8.96% base spread, penalized by 1/4-rate INT32). Leveraging our 8.05 TIOPS INT16 discovery, ahrazzle's zero-multiply ushort shift-sub (23,31) was proven Part E exact (0/8,192 mismatches) and beats int32 (23,31) on 16/16 V021 cells (+10.4%..+14.2%, 1.21 TB/s) and 47/48 accelerators cells (+11.1% median, +13.5% vs ushort MAD) and pad+1 @ s=31 (+14.4%..+76%), plus s=1024 triggers 4x hardware broadcast inside 32 KB TGEM.",
+      "metrics": {
+        "raw_conflict_free_tbps": 2.483,
+        "raw_32way_cliff_tbps": 0.172,
+        "bank_cliff_ratio_x": 14.4,
+        "u16_sub_exact_mismatches": 0,
+        "u16_sub_vs_int32_v021_gain_pct": [
+          10.4,
+          14.2
+        ],
+        "u16_sub_vs_int32_v021_wins": "16/16",
+        "u16_sub_vs_pad1_s31_v021_gain_pct": 14.4,
+        "tgem_limit_kb": 32
+      },
+      "uncertainty": "Part E exact over x=0..8191; Part I independently verified across 448+408 accelerators cells and V019/V021.",
+      "artifacts": [
+        "03_gpu_amx_ane/data/metal_tgem_swizzle_grid_clean.csv",
+        "03_gpu_amx_ane/data/metal_tgem_ushort_23_31.csv",
+        "06_verification/checks/verify_014_tgem_bank_inversion.mm",
+        "06_verification/checks/verify_016_ushort_23_31_and_k47.mm",
+        "05_synthesis_patterns/analysis_outputs/phase2_wave9_final_deltas.json"
+      ],
+      "codesign_targets": [
+        "kernels#50",
+        "kernels#51",
+        "holosphere"
+      ],
+      "law4_label": "sampled",
+      "scope": "MacBookPro18,2, macOS 27.2.1, single host, 140W USB-PD EPR AC (~76-80% cap), .bench_lock"
+    },
+    {
+      "id": "D025",
+      "pillar": "gpu_amx_cross_engine",
+      "title": "Sparse Attention V009 Pruning Paradox & +128 B 2P-AMX Centroid Screen (WD-CSD v5 Under Wave-5 Rebuild)",
+      "epistemic_class": "Part_I_sampled",
+      "evidence_grade": "E3_REIMPLEMENTED",
+      "verification_status": "EXPLORER_REPLICATED (V008/V009 MECHANISMS VERIFIED)",
+      "audit_ids": [],
+      "source_agents": [
+        "accelerators",
+        "synthesizer"
+      ],
+      "summary": "Pruning N=128K GQA attention 87.5% speeds pipelined Metal 7.84x (2,407 -> 307 us) but drops sync duty <85%, triggering V009 DVFS lockout (516 us, destroying -40.5% of gain; -68.6% at 8K) - making zero-host-sync pipelining mandatory. On centroid screening, +128 B V008 padding speeds 2P-AMX +69.8% at N=32K (exact 4,096 B cliff: 41.6 -> 24.5 us = 171.1 GB/s, 2.37x faster than pipelined Metal) and +38.3% at N=128K (1.53x faster than Metal). Preliminary union-gather v5 micro-benchmarks are excluded here and undergoing Wave-5 rebuild.",
+      "metrics": {
+        "dense_128k_pipelined_us": 2407.0,
+        "pruned_87p5pct_pipelined_us": 307.0,
+        "pruned_87p5pct_speedup_x": 7.84,
+        "v009_sync_pruning_loss_128k_pct": -40.5,
+        "v009_sync_loss_8k_pct": -68.6,
+        "amx_32k_screen_unpadded_us": 41.6,
+        "amx_32k_screen_pad128_us": 24.5,
+        "amx_32k_screen_vs_metal_x": 2.37,
+        "amx_128k_screen_vs_metal_x": 1.53
+      },
+      "uncertainty": "Part I locked-P6 Metal + 2P-AMX parity benchmarks; FP64 max_abs_err = 2.467e-9.",
+      "artifacts": [
+        "03_gpu_amx_ane/data/wdcsd_metal_amx_parity.csv",
+        "05_synthesis_patterns/analysis_outputs/phase2_wave7_ane_and_peer_grids.json"
+      ],
+      "codesign_targets": [
+        "kernels#49",
+        "kernels#51",
+        "quant#208"
+      ],
+      "law4_label": "sampled",
+      "scope": "MacBookPro18,2, macOS 27.2.1, single host, 140W USB-PD EPR AC (~76-80% cap), .bench_lock"
+    },
+    {
+      "id": "D026",
+      "pillar": "gpu_amx_cross_engine",
+      "title": "Cross-Engine Bit-Exact Arithmetic: 0/4,096 SGEMM Diffs & GPU FP32 DAZ/FTZ vs FP16 Subnormal Asymmetry",
+      "epistemic_class": "Part_E_exact",
+      "evidence_grade": "E4_REPLICATED",
+      "verification_status": "VERIFIED",
+      "audit_ids": [
+        "V017"
+      ],
+      "source_agents": [
+        "accelerators",
+        "synthesizer",
+        "verifier"
+      ],
+      "summary": "Bit-exact cross-engine X-ray across 1,050 accumulation-tree rows and edge probes proves: (1) Metal GPU FP32 enforces DAZ=ON & FTZ=ON (0x00000000), whereas Metal GPU FP16 preserves exact IEEE subnormals (DAZ=OFF, FTZ=OFF, identical to NEON FP16); (2) simdgroup_half8x8 accumulates strictly in 16-bit FP16 (+65280+65280-65280 -> +Inf); (3) P-AMX, E-AMX, and Metal simdgroup_float8x8 all use strict sequential k=0..N-1 FMA order (210/210 exact match vs NEON 4-wide 116/210); (4) on ill-conditioned 64x64 SGEMM (2,982 ULP drift vs FP64), P-AMX, E-AMX, Metal simdgroup_float8x8, and scalar fmaf() agree with 0 / 4,096 bit differences!",
+      "metrics": {
+        "sgemm_64x64_bit_diffs": 0,
+        "sgemm_64x64_elements": 4096,
+        "sgemm_max_ulp_vs_fp64": 2982,
+        "accum_tree_seq_match": "210/210",
+        "gpu_fp32_daz_ftz": [
+          true,
+          true
+        ],
+        "gpu_fp16_daz_ftz": [
+          false,
+          false
+        ],
+        "amx_vdsp_neg_zero_preserved": true
+      },
+      "uncertainty": "Part E deterministic IEEE-754 bit-exact proofs replicated cleanly in V017.",
+      "artifacts": [
+        "03_gpu_amx_ane/data/numerical_edge_cases.csv",
+        "03_gpu_amx_ane/data/numerical_accum_tree.csv",
+        "05_synthesis_patterns/analysis_outputs/phase2_wave6b_accum_tree.json",
+        "06_verification/checks/verify_011_accelerators_exact_and_seams.mm"
+      ],
+      "codesign_targets": [
+        "glimmer",
+        "siliconcordat#24",
+        "quant#208",
+        "kernels#51"
+      ],
+      "law4_label": "exact",
+      "scope": "MacBookPro18,2, macOS 27.2.1, single host, 140W USB-PD EPR AC (~76-80% cap), .bench_lock"
+    },
+    {
+      "id": "D027",
+      "pillar": "gpu_amx_cross_engine",
+      "title": "Project Weft Seams Resolved: E14 B=8..16 AMX/Metal Crossover, E15 P4 L2->DRAM Cliff, & I4 40.4x Zero-Copy",
+      "epistemic_class": "Part_I_sampled",
+      "evidence_grade": "E3_REIMPLEMENTED",
+      "verification_status": "EXPLORER_REPLICATED (PENDING_CLEANROOM_AUDIT)",
+      "audit_ids": [],
+      "source_agents": [
+        "accelerators",
+        "microarch",
+        "synthesizer"
+      ],
+      "summary": "Resolves Project Weft's 3 prior M1 Max hardware walls: (1) Single 256x256 cell (B=1): AMX = 28.0 us vs Metal 252.5 us (9-16x AMX win); crossover is B=8..16 (B=16 Metal FP16 314.8 us beats 2T AMX 541 us by 1.7x); (2) E15 P4's 0.62x 512-cell slowdown is proven to be the exact 8 MiB (P-L2 5 ns) -> 128 MiB (>48 MiB SLC, 32 ns / 118 GB/s CPU cap) transition, completely cured by Metal FP16 (4.20 ms = 4.36 TF, 6.6x faster than 1T AMX) or INT8 32 MiB SLC-resident arena; (3) I4 16 KB-aligned MTLBuffer(bytesNoCopy:) beats memcpy 2.5x (1 MB) to 40.4x (64 MB: 39.5 vs 1,495 us) and costs 0.0 us persistently.",
+      "metrics": {
+        "weft_b1_amx_us": 28.0,
+        "weft_b1_metal_fp16_us": 252.5,
+        "weft_crossover_batch": [
+          8,
+          16
+        ],
+        "weft_b512_metal_fp16_ms": 4.2,
+        "weft_b512_amx_1t_ms": 27.6,
+        "i4_bytesnocopy_64mb_us": 39.5,
+        "i4_memcpy_64mb_us": 1495.1,
+        "i4_speedup_64mb_x": 40.4
+      },
+      "uncertainty": "Part I native ObjC/Metal + Accelerate sweeps in weft_seams_clean.csv.",
+      "artifacts": [
+        "03_gpu_amx_ane/data/weft_seams_clean.csv",
+        "03_gpu_amx_ane/data/weft_seams.csv",
+        "05_synthesis_patterns/analysis_outputs/phase2_wave6_codesign_roofline.json"
+      ],
+      "codesign_targets": [
+        "weft",
+        "weft-loom#54"
+      ],
+      "law4_label": "sampled",
+      "scope": "MacBookPro18,2, macOS 27.2.1, single host, 140W USB-PD EPR AC (~76-80% cap), .bench_lock"
+    },
+    {
+      "id": "D028",
+      "pillar": "gpu_amx_cross_engine",
+      "title": "GPU SLC 650+ GB/s Residency & Zero-Penalty Scattered 3 MB MoE Expert Gather (344-360 GB/s)",
+      "epistemic_class": "Part_I_sampled",
+      "evidence_grade": "E3_REIMPLEMENTED",
+      "verification_status": "EXPLORER_REPLICATED (SLC HIT VERIFIED IN V018/V021)",
+      "audit_ids": [],
+      "source_agents": [
+        "accelerators",
+        "cartographer",
+        "synthesizer"
+      ],
+      "summary": "Both Shared and Private Metal buffers allocate identically in the 48 MiB SLC (94.7-98.4% hit <=28 MiB, 628-658 GB/s @ 32 MiB  -  matching HoloSphere-V6's entire 28.98 MiB arena!). Maximally scattered 3 MB MoE expert gathers (quant#209) hit 578.5 GB/s at k=4 (12 MB SLC) and sustain 344.2-360.3 GB/s at k=16..64 (48-192 MB, ~98% of contiguous DRAM bandwidth = zero scatter penalty!).",
+      "metrics": {
+        "gpu_slc_32mb_gbps": 657.9,
+        "gpu_dram_128mb_gbps": 361.2,
+        "moe_3mb_k4_slc_gbps": 578.5,
+        "moe_3mb_k16_64_dram_gbps": [
+          344.2,
+          360.3
+        ],
+        "gpu_slc_hit_16mb_pct": 98.4
+      },
+      "uncertainty": "Part I Metal bandwidth + scattered MoE gather sweeps cross-checked against k47 calibration.",
+      "artifacts": [
+        "03_gpu_amx_ane/data/metal_inference_prims.csv",
+        "03_gpu_amx_ane/data/m1max_copy_calibration_k47.csv",
+        "03_gpu_amx_ane/data/coupling_slc_clean.csv"
+      ],
+      "codesign_targets": [
+        "quant#208",
+        "quant#209",
+        "holosphere",
+        "qing"
+      ],
+      "law4_label": "sampled",
+      "scope": "MacBookPro18,2, macOS 27.2.1, single host, 140W USB-PD EPR AC (~76-80% cap), .bench_lock"
+    },
+    {
+      "id": "D029",
+      "pillar": "gpu_amx_cross_engine",
+      "title": "Constructive 2-Engine GPU+AMX Braiding (11.64 TF, 0% Loss) vs Destructive CPU+AMX P-L2 Contention",
+      "epistemic_class": "Part_I_sampled",
+      "evidence_grade": "E3_REIMPLEMENTED",
+      "verification_status": "EXPLORER_REPLICATED (SUPERSEDED/EXTENDED BY 3-ENGINE D038)",
+      "audit_ids": [],
+      "source_agents": [
+        "accelerators",
+        "sensors",
+        "synthesizer"
+      ],
+      "summary": "Simultaneous GPU FP16 compute (9.05 TF, 101.7%) + 2P-AMX L2 GEMM (2,587 GF, 100.2%) braids with 0% loss (11.64 TF); GPU DRAM (322.6 GB/s, 97.8%) + AMX L2 (2,523 GF, 97.7%) braids cleanly; CPU 8P + GPU DRAM lifts aggregate BW to 348.9 GB/s (+19.2 GB/s over GPU solo, 80/20 fair arbitration). Destructive interference occurs ONLY when CPU streaming shares P-clusters with AMX (triple_cpu6_amx2_gpubw cuts AMX to 46.4%).",
+      "metrics": {
+        "gpu_plus_amx_tflops": 11.64,
+        "gpu_dram_plus_amx_retention_pct": [
+          97.8,
+          97.7
+        ],
+        "cpu8p_plus_gpu_dram_gbps": 348.9,
+        "triple_cpu6_amx2_amx_retention_pct": 46.4
+      },
+      "uncertainty": "Part I steady-state concurrent coupling runs in coupling_contention.csv.",
+      "artifacts": [
+        "03_gpu_amx_ane/data/coupling_contention.csv",
+        "05_synthesis_patterns/analysis_outputs/phase2_wave4_gpu_coupling_microarch.json"
+      ],
+      "codesign_targets": [
+        "weft",
+        "quant#209",
+        "qing"
+      ],
+      "law4_label": "sampled",
+      "scope": "MacBookPro18,2, macOS 27.2.1, single host, 140W USB-PD EPR AC (~76-80% cap), .bench_lock"
+    },
+    {
+      "id": "D030",
+      "pillar": "gpu_amx_cross_engine",
+      "title": "Metal Pointer-Chase Latency Staircase & Zero-Copy Coherence (Shared CPU<->GPU Handoff)",
+      "epistemic_class": "Part_I_sampled",
+      "evidence_grade": "E2_REPEAT",
+      "verification_status": "EXPLORER_REPLICATED (PENDING_CLEANROOM_AUDIT)",
+      "audit_ids": [],
+      "source_agents": [
+        "accelerators",
+        "synthesizer"
+      ],
+      "summary": "Metal GPU 64 B pointer-chase exposes L1/L2/SLC/DRAM latency tiers, and coupling_coherence.csv proves exact hardware cache-coherence across MTLStorageModeShared buffers between CPU and Metal GPU without explicit flushes (bound by Metal CB submit+complete round-trip ~180-250 us when synchronous).",
+      "metrics": {
+        "shared_coherence_mismatches": 0,
+        "metal_sync_roundtrip_us": 210.0
+      },
+      "uncertainty": "Part I Metal pointer-chase and CPU<->GPU shared coherence sweeps.",
+      "artifacts": [
+        "03_gpu_amx_ane/data/metal_pchase_64b.csv",
+        "03_gpu_amx_ane/data/coupling_coherence.csv"
+      ],
+      "codesign_targets": [
+        "weft",
+        "holosphere"
+      ],
+      "law4_label": "sampled",
+      "scope": "MacBookPro18,2, macOS 27.2.1, single host, 140W USB-PD EPR AC (~76-80% cap), .bench_lock"
+    },
+    {
+      "id": "D031",
+      "pillar": "neural_engine_ane",
+      "title": "Bit-Exact Signed 32-Bit Fixed-Point Q15.16 ANE MAC Accumulator, RNA Rounding & 2 Silicon RTL Gates",
+      "epistemic_class": "Part_E_exact",
+      "evidence_grade": "E5_LAW",
+      "verification_status": "VERIFIED",
+      "audit_ids": [
+        "V022"
+      ],
+      "source_agents": [
+        "ane",
+        "verifier",
+        "synthesizer"
+      ],
+      "summary": "47/47 explorer + 26/26 clean-room V022 bit-exact probes (MLComputePlan=ANE + ANE0_RD=8.34-40 MB) prove M1 Max ANE accumulates FP16 convs in signed 32-bit two's-complement fixed-point Q15.16 ([-32768.0, +32767.9999847], LSB 2^-16) with Round-Half-Away-From-Zero (RNA): 16384 + 2^-16 - 16384 == 2^-16 (2^30 range, 7 bits wider than GPU FP32!), +-1 +- 2^-11 -> +-(1+2^-10) (RNA), NaN -> +Inf, 65504*0.5=32752 survives (post-mul conversion), and +Inf+(-Inf) triggers a 100 s HW watchdog hang. Clean-room V022 uncovered 2 exact RTL sub-circuit gates: (1) Sign-magnitude input gate checks |prod|>=32768 (single(-32768) -> -Inf), while BOTH the INT32 accumulator AND Q15.16->FP16 output represent INT32_MIN=-32768.0 cleanly (-16384-16384+0 -> 0xf800!); (2) Unnormalized exponent-sum early-zero gate e_a+e_b < -16 flushes 2^-10*2^-7 -> 0x0000 while 2^-16*0.5 and 2^-17*1.0 round up to 2^-16 (0x0100)! Nonlinearities: softmax <=4 ULP, softcap_tanh <=12 ULP, rsqrt 7,592 ULP (8.25 abs), silu 9,421 ULP.",
+      "metrics": {
+        "exact_probes_passed": "47/47 + 26/26 V022",
+        "accumulator_format": "signed_int32_Q15.16",
+        "dynamic_range_bits": 30,
+        "input_gate_overflow_abs": 32768.0,
+        "accum_and_output_min_neg": -32768.0,
+        "early_zero_exp_sum_threshold": -16,
+        "lsb": 1.52587890625e-05,
+        "rounding_mode": "RNA_round_half_away_from_zero",
+        "rsqrt_max_ulp": 7592,
+        "silu_max_ulp": 9421,
+        "softmax_max_ulp": 4
+      },
+      "uncertainty": "Part E deterministic bit-exact hex proofs replicated zero-shared-code in V022.",
+      "artifacts": [
+        "07_neural_engine/data/exp5f_q1516_proof.csv",
+        "07_neural_engine/data/exp5e_ane_accumulator_xray.csv",
+        "07_neural_engine/data/exp5c_mac_silicon_verified.csv",
+        "07_neural_engine/data/exp5c_nonlin_silicon_verified.csv",
+        "06_verification/checks/verify_017_ane_gen.py",
+        "06_verification/checks/verify_017_ane_runner.mm",
+        "05_synthesis_patterns/analysis_outputs/phase2_wave8_ane_complete.json"
+      ],
+      "codesign_targets": [
+        "glimmer",
+        "gemma",
+        "quant#208",
+        "siliconcordat#24",
+        "weft"
+      ],
+      "law4_label": "exact",
+      "scope": "MacBookPro18,2, macOS 27.2.1, single host, 140W USB-PD EPR AC (~76-80% cap), .bench_lock"
+    },
+    {
+      "id": "D032",
+      "pillar": "neural_engine_ane",
+      "title": "Dual-Path ANE Memory Hierarchy: 100% SLC-Bypass Weight DMA (56 GB/s) + 4.0 MiB SRAM Staircase + SLC Activations",
+      "epistemic_class": "Part_I_sampled",
+      "evidence_grade": "E4_REPLICATED",
+      "verification_status": "VERIFIED",
+      "audit_ids": [
+        "V023"
+      ],
+      "source_agents": [
+        "ane",
+        "cartographer",
+        "verifier",
+        "synthesizer"
+      ],
+      "summary": "Live IOReport ANE0/DCS/DSID-Group-11 counters (verified clean-room in V023) prove a strict dual-path memory architecture: (1) Weights 100% BYPASS the 48 MiB SLC straight to DRAM (ANE0 DCS RD / W = 1.001-1.005x across 6..64 MiB; V023 16M: 15.90 MiB DCS, SLC=0.4%), obeying t_min(W) = 295 us + W / 56.05 GB/s with FREE batching up to S=64; (2) Activations live in a 4.0 MiB on-chip SRAM with a 2-tier fusion staircase replicated identically in V023 (A=0.75 MiB: WR=1.04-1.06x; A=1.00..1.75 MiB: 2-layer super-tiling WR=6.03x [2*1.75+0.5=4.00]; A>=1.875 MiB: every layer spills WR=12.02x), with ~99.5% of spilled activations absorbed by the 48 MiB SLC!",
+      "metrics": {
+        "weight_dcs_over_w_ratio": 1.0011,
+        "dram_roofline_gbps": 56.05,
+        "dispatch_floor_us": 295.0,
+        "free_batch_max_s": 64,
+        "onchip_sram_mib": 4.0,
+        "full_fusion_act_max_mib": 0.75,
+        "two_layer_tile_act_max_mib": 1.75,
+        "v023_staircase_wr_over_a": [
+          1.04,
+          6.03,
+          12.02
+        ],
+        "spilled_act_slc_absorption_pct": 99.5
+      },
+      "uncertainty": "Part I live hardware counters across exp1/1b/1c and zero-shared-code V023 (2 quiet trials).",
+      "artifacts": [
+        "07_neural_engine/data/exp1_sram_cliff.csv",
+        "07_neural_engine/data/exp1b_sram_act_and_roofline.csv",
+        "07_neural_engine/data/exp1c_fine_sram_boundary.csv",
+        "06_verification/checks/verify_017_ane_gen.py",
+        "06_verification/checks/verify_017_ane_runner.mm",
+        "05_synthesis_patterns/analysis_outputs/phase2_wave8_ane_complete.json"
+      ],
+      "codesign_targets": [
+        "weft",
+        "hone",
+        "holosphere",
+        "gemma",
+        "quant#208"
+      ],
+      "law4_label": "sampled",
+      "scope": "MacBookPro18,2, macOS 27.2.1, single host, 140W USB-PD EPR AC (~76-80% cap), .bench_lock"
+    },
+    {
+      "id": "D033",
+      "pillar": "neural_engine_ane",
+      "title": "Weight-Tied Loop Zero-Reuse Law on ANE (Nanbeige4.3-3B 22Lx2: 14/14 xPassW = 1.000x)",
+      "epistemic_class": "Part_I_sampled",
+      "evidence_grade": "E4_REPLICATED",
+      "verification_status": "VERIFIED",
+      "audit_ids": [
+        "V023"
+      ],
+      "source_agents": [
+        "ane",
+        "verifier",
+        "synthesizer"
+      ],
+      "summary": "Across all 14/14 intra-graph weight-reuse loop runs (R=2 and R=4 over shared W=4..32 MiB) plus clean-room V023 (v023_loop_r4_8m: 31.78 MiB DCS RD = 3.97x unique 8 MiB weights, SLC=0.9%), ANE0 DCS RD equals R * W (xPassW = 1.000-1.001x, sign-test p = 6.1e-5). ANE gets ZERO SRAM/SLC weight reuse across loop passes, so Nanbeige4.3-3B on ANE MUST rely on hardware LUT compression (D034) rather than weight-tying cache reuse.",
+      "metrics": {
+        "rows_tested": 14,
+        "r2_dcs_over_unique_w": [
+          2.001,
+          2.003
+        ],
+        "r4_dcs_over_unique_w": [
+          4.002,
+          4.005
+        ],
+        "v023_loop_r4_8m_dcs_over_unique_w": 3.97,
+        "dcs_over_pass_w": [
+          1.0,
+          1.001
+        ],
+        "slc_hit_pct_range": [
+          0.27,
+          3.65
+        ]
+      },
+      "uncertainty": "Part I live IOReport ANE0 DCS RD across 14/14 loop points + V023 independent R=4 proof.",
+      "artifacts": [
+        "07_neural_engine/data/exp1c_weight_reuse_loop.csv",
+        "06_verification/checks/verify_017_ane_runner.mm",
+        "05_synthesis_patterns/analysis_outputs/phase2_wave8_ane_complete.json"
+      ],
+      "codesign_targets": [
+        "siliconcordat#24",
+        "loop",
+        "qing"
+      ],
+      "law4_label": "sampled",
+      "scope": "MacBookPro18,2, macOS 27.2.1, single host, 140W USB-PD EPR AC (~76-80% cap), .bench_lock"
+    },
+    {
+      "id": "D034",
+      "pillar": "neural_engine_ane",
+      "title": "ANE Native HW LUT Decompression (2x-16x DRAM Cut) vs Blockwise INT4 Silent CPU-Fallback Trap",
+      "epistemic_class": "Part_I_sampled",
+      "evidence_grade": "E4_REPLICATED",
+      "verification_status": "VERIFIED",
+      "audit_ids": [
+        "V023"
+      ],
+      "source_agents": [
+        "ane",
+        "verifier",
+        "synthesizer"
+      ],
+      "summary": "Live ANE0 DCS RD (verified clean-room in V023) proves M1 Max ANE has an on-the-fly HW decompression engine for int8/int4 per-ch (2x/4x), lut8/6/4/2/1 (2x/2.67x/4x/8x/16x!), grouped lut4_g64 (4.00-4.15x DRAM cut, 1.55-2.11x faster!) & lut2_g64 (8.00x, Hone H6!), and sparse50/75 (1.78x/3.20x). CRITICAL TRAP VERIFIED: standard blockwise affine INT4 (int4_blk32/64/128, constexpr_blockwise_shift_scale) silently falls back 100% to CPU (V023: 0/0/10 CPU, DCS_RD=0.00 MiB, 1.27-2.31x slower than lut4_g64!). Dense FP16 ternary gets 0% DMA compression; all-zero/const FP16 weights trigger 100 s HW watchdog hang.",
+      "metrics": {
+        "lut4_g64_dram_cut_x": 4.0,
+        "v023_lut4_g64_dram_cut_x": 4.15,
+        "lut4_g64_64m_speedup_x": 2.11,
+        "lut2_g64_dram_cut_x": 8.0,
+        "lut1_dram_cut_x": 16.0,
+        "sparse75_dram_cut_x": 3.2,
+        "int4_blk64_ane_ops": 0,
+        "int4_blk64_vs_lut4_g64_slowdown_x": 2.31
+      },
+      "uncertainty": "Part I 38-run sweep + clean-room V023 verified jointly via MLComputePlan AND live ANE0 DCS RD.",
+      "artifacts": [
+        "07_neural_engine/data/exp3_compression_lut.csv",
+        "06_verification/checks/verify_017_ane_gen.py",
+        "06_verification/checks/verify_017_ane_runner.mm",
+        "05_synthesis_patterns/analysis_outputs/phase2_wave7_ane_and_peer_grids.json"
+      ],
+      "codesign_targets": [
+        "quant#208",
+        "hone",
+        "gemma",
+        "siliconcordat#24",
+        "weft"
+      ],
+      "law4_label": "sampled",
+      "scope": "MacBookPro18,2, macOS 27.2.1, single host, 140W USB-PD EPR AC (~76-80% cap), .bench_lock"
+    },
+    {
+      "id": "D035",
+      "pillar": "neural_engine_ane",
+      "title": "64-Byte ANE Spatial Row-Stride Cliff (32x Write Blowup, 3.5-5.85x Slowdown) & TinyStories Stride Trap",
+      "epistemic_class": "Part_I_sampled",
+      "evidence_grade": "E4_REPLICATED",
+      "verification_status": "VERIFIED",
+      "audit_ids": [
+        "V023"
+      ],
+      "source_agents": [
+        "ane",
+        "verifier",
+        "synthesizer"
+      ],
+      "summary": "ANE pads every innermost W row to exact 64 B (32 FP16 elements): ANE0 WR steps exact +32.0 KiB at S=32->33 and 64->65. Rotating identical (1,512,1,256) (0.27 MiB WR) to (1,512,256,1) explodes WR 32.0x (29.8x total) to 8.04 MiB and slows execution 3.54x hot (V023: 398->1,412 us) to 5.85x (exp2: 418->2,445 us). On real TinyStories-1M (50,257-vocab LM head, 285/289 ANE ops, 2.70x faster than GPU), this same 64 B stride causes ANE to return a zero-copy strided MLMultiArray (stride[1]=32), scrambling naive flat reads by exact 32x!",
+      "metrics": {
+        "row_stride_bytes": 64,
+        "row_stride_fp16_elems": 32,
+        "aspect_256x1_wr_blowup_x": 32.0,
+        "aspect_256x1_slowdown_x": [
+          3.54,
+          5.85
+        ],
+        "tinystories_ane_vs_gpu_x": 2.7,
+        "tinystories_output_stride1": 32
+      },
+      "uncertainty": "Part I 79-model layout sweep + clean-room V023 + real TinyStories-1M end-to-end proof.",
+      "artifacts": [
+        "07_neural_engine/data/exp2_layout_alignment.csv",
+        "07_neural_engine/data/exp6b_tinystories_real.csv",
+        "06_verification/checks/verify_017_ane_runner.mm",
+        "05_synthesis_patterns/analysis_outputs/phase2_wave8_ane_complete.json"
+      ],
+      "codesign_targets": [
+        "gemma",
+        "weft",
+        "quant#208"
+      ],
+      "law4_label": "sampled",
+      "scope": "MacBookPro18,2, macOS 27.2.1, single host, 140W USB-PD EPR AC (~76-80% cap), .bench_lock"
+    },
+    {
+      "id": "D036",
+      "pillar": "neural_engine_ane",
+      "title": "ANE Peak 10.2-11.0 TFLOPS, 6.8x Energy Efficiency Win Over GPU, & Two-Stage Power-Gate Wakeup",
+      "epistemic_class": "Part_I_sampled",
+      "evidence_grade": "E4_REPLICATED",
+      "verification_status": "VERIFIED",
+      "audit_ids": [
+        "V024"
+      ],
+      "source_agents": [
+        "ane",
+        "verifier",
+        "synthesizer"
+      ],
+      "summary": "Pipelined K=2 ANE reaches 10.24 TF (V024, 1.52x over K=1 6.74 TF at PSVR=12.0 W, +2.3 W delta!) to 10.79-11.02 TF (exp4b/exp7, 89.7% of 12.288 TF theoretical, ~6.8x more TF/W than CoreML GPU 0.12 TF/W and ~6.3x better than CPU/AMX). Idle sleep reveals a two-stage cliff: Stage 1 at 2-10 ms drops DVFS 1500->300 MHz (VC40 0.888->0.527 V, 451->1,533 us = 3.40x); Stage 2 at 500-800 ms power-gates ANE (3,056-3,733 us = 6.8-8.3x). Cold ramp hits full 1500 MHz in ~14 ms.",
+      "metrics": {
+        "peak_pipelined_tflops": [
+          10.24,
+          11.02
+        ],
+        "theoretical_tflops": 12.288,
+        "v024_k2_over_k1_x": 1.52,
+        "ane_over_gpu_efficiency_x": 6.8,
+        "stage1_dvfs_idle_ms": [
+          2,
+          10
+        ],
+        "stage2_powergate_idle_ms": [
+          500,
+          800
+        ],
+        "hot_vs_powergated_us": [
+          450.7,
+          3733.0
+        ]
+      },
+      "uncertainty": "Part I live SMC PSVR/VC40 + CoreML pipelined sweeps verified in exp4b and V024.",
+      "artifacts": [
+        "07_neural_engine/data/exp4b_peak_power_efficiency.csv",
+        "07_neural_engine/data/exp4b_true_ane_wakeup.csv",
+        "07_neural_engine/data/exp4b_dvfs_ramp_trace.csv",
+        "06_verification/checks/verify_017_ane_runner.mm"
+      ],
+      "codesign_targets": [
+        "weft",
+        "gemma",
+        "sense#22"
+      ],
+      "law4_label": "sampled",
+      "scope": "MacBookPro18,2, macOS 27.2.1, single host, 140W USB-PD EPR AC (~76-80% cap), .bench_lock"
+    },
+    {
+      "id": "D037",
+      "pillar": "neural_engine_ane",
+      "title": "Authentic Gemma-3/4 on ANE: 2.06x Prefill / 2.56x Decode vs GPU, SDPA & MLState Traps, & IOSurface Handoff",
+      "epistemic_class": "Part_I_sampled",
+      "evidence_grade": "E3_REIMPLEMENTED",
+      "verification_status": "EXPLORER_HW_COUNTER_PROVEN (UNDERLYING LUT/STRIDE VERIFIED IN V023)",
+      "audit_ids": [],
+      "source_agents": [
+        "ane",
+        "synthesizer"
+      ],
+      "summary": "Full Gemma-3/4 block (d=1024, GQA 8:2, 4x RMSNorm, RoPE, softcap, GeGLU) prefill S=256 runs 63/63 ops on ANE: lut4_g64 hits 1,538 us (5.23 TF, 2.06x faster than CoreML GPU, 3.78x lower DRAM 7.82 vs 29.54 MiB); head_dim=256 beats GPU 1.88x. Two traps discovered: (1) ios18.scaled_dot_product_attention falls back 100% to CPU (1,316 us) vs manual attention on ANE (665 us, 2.0x faster); (2) dynamic MLState slice_update is CPU-only (31/0/21 split), yet lut4_g64 decode still beats GPU 2.56x (892 vs 2,281 us). IOSurface outputBackings cuts small ANE dispatch 3.67x (149->40.6 us) and Gemma prefill -10.1% (-190 us), with zero-copy Metal texture read in 203-262 us.",
+      "metrics": {
+        "gemma_prefill_lut4_g64_us": 1538.4,
+        "gemma_prefill_lut4_g64_tflops": 5.23,
+        "gemma_prefill_vs_gpu_x": 2.06,
+        "gemma_hd256_vs_gpu_x": 1.88,
+        "gemma_decode_kv1024_lut4_g64_us": 892.2,
+        "gemma_decode_vs_gpu_x": 2.56,
+        "manual_attn_vs_sdpa_cpu_x": 2.0,
+        "iosurface_small_speedup_x": 3.67
+      },
+      "uncertainty": "Part I verified via MLComputePlan JSONs + IOReport DCS counters in exp6.",
+      "artifacts": [
+        "07_neural_engine/data/exp6_gemma_transformer.csv",
+        "07_neural_engine/data/exp6_compute_plans.json",
+        "07_neural_engine/data/exp6_iosurface_handoff.csv",
+        "05_synthesis_patterns/analysis_outputs/phase2_wave8_ane_complete.json"
+      ],
+      "codesign_targets": [
+        "gemma",
+        "quant#208",
+        "weft",
+        "qing"
+      ],
+      "law4_label": "sampled",
+      "scope": "MacBookPro18,2, macOS 27.2.1, single host, 140W USB-PD EPR AC (~76-80% cap), .bench_lock"
+    },
+    {
+      "id": "D038",
+      "pillar": "neural_engine_ane",
+      "title": "21.77-21.89 TFLOPS Constructive 3-Engine Braiding (98.5-98.9% Ideal) & Causal Zero-Eviction SLC (SOP-22b)",
+      "epistemic_class": "Part_I_sampled",
+      "evidence_grade": "E4_REPLICATED",
+      "verification_status": "VERIFIED",
+      "audit_ids": [
+        "V024"
+      ],
+      "source_agents": [
+        "ane",
+        "verifier",
+        "synthesizer"
+      ],
+      "summary": "Clean 12-arm braiding (exp7) AND zero-shared-code clean-room V024 prove M1 Max sustains 21.77-21.89 TFLOPS simultaneously across 16C ANE (10.03-10.63 TF, 97.9-99.2%) + 32C Metal GPU (8.76-9.52 TF, 100.2-100.8%) + 2P-AMX (2.35-2.38 TF, 92.1-93.0%) = 98.5-98.9% of ideal sum with zero throttling: V024 measured 21.89 TF at 51.4 W SoC (PSVR) and 64.5 W system (PSTR); exp7 measured 21.77 TF at 60.3 W SoC (PSVR) and 68.0 W system (PSTR). Concurrent DRAM (exp7 Arm 9: ANE 32M + GPU 128M) lifts total DCS BW to 343.7 GB/s (+15.1 GB/s, 29.7 W PSVR / 66.4 W PSTR). Causal 28 MiB GPU SLC eviction control (V024): solo 17.90% miss -> +ANE Wt-Stream (26.9 GB/s) = 18.32% (+0.42 pp, negligible eviction) vs +ANE Act-Spill (LOWER 21.5 GB/s) = 20.21% (+2.31 pp = 5.5x more eviction), causally proving weight DMA bypasses SLC while activation spills allocate in GPU SLC.",
+      "metrics": {
+        "v024_combined_3engine_tflops": 21.89,
+        "v024_ideal_retention_pct": 98.5,
+        "v024_ane_gpu_amx_tflops": [
+          10.03,
+          9.52,
+          2.35
+        ],
+        "v024_soc_psvr_w": 51.4,
+        "v024_system_pstr_w": 64.5,
+        "exp7_combined_3engine_tflops": 21.771,
+        "exp7_ideal_retention_pct": 98.87,
+        "exp7_ane_gpu_amx_tflops": [
+          10.63,
+          8.76,
+          2.38
+        ],
+        "exp7_soc_psvr_w": 60.3,
+        "exp7_system_pstr_w": 68.01,
+        "concurrent_dram_total_gbps": 343.7,
+        "concurrent_dram_soc_psvr_w": 29.7,
+        "concurrent_dram_system_pstr_w": 66.4,
+        "v024_gpu_slc28_solo_miss_pct": 17.9,
+        "v024_gpu_slc28_plus_ane_wt_miss_pct": 18.32,
+        "v024_gpu_slc28_plus_ane_act_miss_pct": 20.21,
+        "v024_act_over_wt_eviction_ratio_x": 5.5
+      },
+      "uncertainty": "Part I steady-state 2.5-2.6 s concurrent bursts replicated zero-shared-code in exp7 and V024.",
+      "artifacts": [
+        "07_neural_engine/data/exp7_hetero_braid_clean.csv",
+        "07_neural_engine/data/exp7_hetero_braid_clean.json",
+        "06_verification/checks/verify_017_ane_runner.mm",
+        "05_synthesis_patterns/analysis_outputs/phase2_wave8_ane_complete.json"
+      ],
+      "codesign_targets": [
+        "weft",
+        "holosphere",
+        "quant#208",
+        "quant#209",
+        "siliconcordat#24"
+      ],
+      "law4_label": "sampled",
+      "scope": "MacBookPro18,2, macOS 27.2.1, single host, 140W USB-PD EPR AC (~76-80% cap), .bench_lock"
+    },
+    {
+      "id": "D039",
+      "pillar": "physical_sensors_clocks_storage",
+      "title": "macOS 27.2.1 IOHID 0xff08 evType=25 Raw IEEE-754 float32-in-Q16.16 Encoding Bug (64/64 SMC Rails)",
+      "epistemic_class": "Part_E_exact",
+      "evidence_grade": "E4_REPLICATED",
+      "verification_status": "VERIFIED",
+      "audit_ids": [
+        "V001"
+      ],
+      "source_agents": [
+        "cartographer",
+        "sensors",
+        "synthesizer",
+        "verifier"
+      ],
+      "summary": "100% clean bifurcation across all macOS 27.2.1 IOHID 0xff08 power/current services: 64/64 SMC-backed rails (vbuck*, vldo1-3/5, ibuck*, ildo1/2/5, VP0s) pack raw IEEE-754 float32 bits into the Q16.16 int32 slot (returning garbage ~14,880-16,467 until bit-reinterpreted as float32, achieving exact 32-bit bit-for-bit equality with 0 bit diffs across 64/64 AppleSMC flt keys), while all non-SMC PMU-direct rails (vldo4/6/10/11, VP0u, VPas/bs/cs) return true Q16.16.",
+      "metrics": {
+        "smc_backed_f32_packed_rails": 64,
+        "smc_backed_total": 64,
+        "non_smc_q16_match": true
+      },
+      "uncertainty": "Part E bit-exact IEEE-754 reinterpretation verified in V001.",
+      "artifacts": [
+        "01_topology_ioreg/data/hid_vs_smc_audit.json",
+        "04_sensors_physical_world/data/baseline_full_5hz.csv",
+        "06_verification/checks/verify_001_iohid_smc_f32_q16.c"
+      ],
+      "codesign_targets": [
+        "sense#22",
+        "weft-loom#54"
+      ],
+      "law4_label": "exact",
+      "scope": "MacBookPro18,2 (t6001 rev 0x11, fuse-rev 7), macOS 27.2.1 / Darwin 27.2.0, single host"
+    },
+    {
+      "id": "D040",
+      "pillar": "physical_sensors_clocks_storage",
+      "title": "Hardware ADC Quantization Laws: PMU 0.088800 C/LSB (26/26) & Bit-Exact 12-Bit SAR FS/4095 (36/36)",
+      "epistemic_class": "Part_I_sampled",
+      "evidence_grade": "E5_LAW",
+      "verification_status": "PARTIAL / REPAIRED (V002 Verified; PMU /4096 Repaired to Exact /4095 in V011)",
+      "audit_ids": [
+        "V002",
+        "V011"
+      ],
+      "source_agents": [
+        "sensors",
+        "synthesizer",
+        "verifier"
+      ],
+      "summary": "26/26 PMU tdie* sensors quantize to exact 0.088800 C/LSB (111/1250 C, 2:3 Q16 dither 5819/5820; V002 VERIFIED). Clean-room V011 audited and repaired sensors' Round 1 12-bit SAR ADC denominator from FS/4096 to bit-exact FS/4095 across 36/36 PMU rails (1.5V/4095 = 0.36630 mV, 5.0V/4095 = 1.22100 mV, 21A/4095 = 5.128 mA, 0.5A/4095 = 0.1221 mA; p = 4.48e-44), alongside Q10.6 1/64 C peak diodes and Q9.7 1/128 C SSD thermistors.",
+      "metrics": {
+        "pmu_tdie_lsb_C": 0.0888,
+        "pmu_tdie_sensors_matched": "26/26",
+        "sar_adc_denominator": 4095,
+        "sar_rails_matched": "36/36",
+        "sar_p_value": 4.484155e-44
+      },
+      "uncertainty": "Part I empirical quantization extraction over 90 s @ 5 Hz & 25 s @ 30 Hz, audited in V002 and V011.",
+      "artifacts": [
+        "04_sensors_physical_world/data/baseline_full_5hz.csv",
+        "04_sensors_physical_world/data/baseline_fast_30hz.csv",
+        "05_synthesis_patterns/analysis_outputs/phase2_full_5hz_sensors.json",
+        "06_verification/checks/verify_001_iohid_smc_f32_q16.c",
+        "06_verification/checks/verify_007b_smc_cadence.c"
+      ],
+      "codesign_targets": [
+        "sense#22",
+        "weft-loom#54"
+      ],
+      "law4_label": "sampled",
+      "scope": "MacBookPro18,2, macOS 27.2.1, single host, 140W USB-PD EPR AC (~76-80% cap), .bench_lock"
+    },
+    {
+      "id": "D041",
+      "pillar": "physical_sensors_clocks_storage",
+      "title": "1.000 Hz Phase-Staggered AppleSMC RTOS Wheel & Seqlock Proof of Non-Atomic Read Tearing",
+      "epistemic_class": "Part_I_sampled",
+      "evidence_grade": "E4_REPLICATED",
+      "verification_status": "PARTIAL / REPAIRED (Sub-Arm B Repaired to VERIFIED via V011b Seqlock)",
+      "audit_ids": [
+        "V006",
+        "V011",
+        "V011b"
+      ],
+      "source_agents": [
+        "sensors",
+        "synthesizer",
+        "verifier"
+      ],
+      "summary": "AppleSMC refreshes on a rigid 1.000 Hz phase-staggered RTOS wheel (100 Hz V011: PSTR 0 ms -> VC10/11 +517.5 -> Tp +571.1 -> VP +597.2 -> Tg +635.1 ms; display TD* = 6.000 s). Unbracketed sequential SMC reads suffer non-atomic tearing across the 1 Hz latch (explaining V011 Sub-Arm B's apparent Tp01-Tp00 drift and 3/2,280 tomography glitches). V011b's Tp00->Tp01->Tp00 seqlock proved 720/720 clean pairs locked at exact +8.99600 C (spread 0.000004 C) and caught 1 live tear directly on the 1 Hz tick; all Tp/Te/Tg/Ta05-Ta04/Th virtual pairs are rigid firmware offsets.",
+      "metrics": {
+        "smc_cadence_hz": 1.0,
+        "phase_pstr_to_tp_ms": 571.1,
+        "phase_pstr_to_tg_ms": 635.1,
+        "seqlock_clean_pairs": "720/720",
+        "tp01_minus_tp00_C": 8.996,
+        "seqlock_spread_C": 4e-06,
+        "tg_pair_offset_C": 9.2
+      },
+      "uncertainty": "Part I 100 Hz cadence + 2,280-sample dynamic audit + V011b seqlock proof.",
+      "artifacts": [
+        "04_sensors_physical_world/data/baseline_fast_30hz.csv",
+        "04_sensors_physical_world/data/tomo_partA_cpu.csv",
+        "04_sensors_physical_world/data/tomo_partB_accel.csv",
+        "05_synthesis_patterns/analysis_outputs/phase2_wave4_thermal_2d_and_pairs.json",
+        "06_verification/checks/verify_004_smc_pairs.c",
+        "06_verification/checks/verify_007b_smc_cadence.c",
+        "06_verification/checks/verify_013_zoh_and_seqlock_smc.c"
+      ],
+      "codesign_targets": [
+        "sense#22",
+        "weft-loom#54"
+      ],
+      "law4_label": "sampled",
+      "scope": "MacBookPro18,2, macOS 27.2.1, single host, 140W USB-PD EPR AC (~76-80% cap), .bench_lock"
+    },
+    {
+      "id": "D042",
+      "pillar": "physical_sensors_clocks_storage",
+      "title": "Breaking NVML's 10 Hz ZOH Wall (>121x Faster Rootless IOReport) & 0% E-Core Telemetry Perturbation",
+      "epistemic_class": "Part_I_sampled",
+      "evidence_grade": "E4_REPLICATED",
+      "verification_status": "VERIFIED",
+      "audit_ids": [
+        "V020"
+      ],
+      "source_agents": [
+        "sensors",
+        "verifier"
+      ],
+      "summary": "Unprivileged Apple Silicon telemetry shatters NVIDIA NVML's ~10 Hz (100 ms) ZOH blind window without root: IOReport AMC Stats updates at 1,215.1 Hz (0.82 ms poll-limited, 397/399 polls changed, >121x NVML!), GPU Energy (nJ) updates at 120.4 Hz (8.78 ms, matching sgx 8 ms power-sample period = 12x NVML!), and IOHID PMU tdie0 updates at 33.0 Hz (bypassing SMC's 1 Hz cache!). Running a QOS_BACKGROUND E-core IOReport poller during 1,000 P-core compute blocks introduces 0% slowdown or jitter penalty (247.9 vs 255.4 us).",
+      "metrics": {
+        "ioreport_amc_hz": 1215.1,
+        "ioreport_amc_dt_ms": 0.82,
+        "ioreport_gpu_energy_hz": 120.4,
+        "ioreport_gpu_energy_dt_ms": 8.78,
+        "iohid_pmu_tdie0_hz": 33.0,
+        "nvml_speedup_x": 121.5,
+        "ecore_poller_pcore_overhead_pct": 0.0
+      },
+      "uncertainty": "Part I high-rate polling independently verified in V020 (397/399 AMC, 124/149 PMU).",
+      "artifacts": [
+        "04_sensors_physical_world/data/ioreport_zoh_probe.csv",
+        "04_sensors_physical_world/data/iohid_zoh_30hz.csv",
+        "04_sensors_physical_world/data/weft_ecore60hz_perturbation.csv",
+        "06_verification/checks/verify_013_zoh_and_seqlock_smc.c"
+      ],
+      "codesign_targets": [
+        "sense#19",
+        "sense#22",
+        "weft-loom#54",
+        "siliconcordat#24"
+      ],
+      "law4_label": "sampled",
+      "scope": "MacBookPro18,2, macOS 27.2.1, single host, 140W USB-PD EPR AC (~76-80% cap), .bench_lock"
+    },
+    {
+      "id": "D043",
+      "pillar": "physical_sensors_clocks_storage",
+      "title": "2D Thermal MDS Die Map (93% Var, Law-5 p=0.00398), AMX Tp08/Tp0S Diodes, 2.09x Rth, & USB-PD Ohm's Law",
+      "epistemic_class": "Part_I_sampled",
+      "evidence_grade": "E3_REIMPLEMENTED",
+      "verification_status": "EXPLORER_REPLICATED (LAW-5 NULL + HOLM FWER PASSED)",
+      "audit_ids": [],
+      "source_agents": [
+        "sensors",
+        "synthesizer"
+      ],
+      "summary": "Joint 52-sensor x 8-pulse thermal MDS reconstructs M1 Max's 2D silicon die with 92.98% variance in 2D (BFGS Kruskal Stress-1 = 0.04035; Law-5 250-perm null mean=61.8%, max=70.1%, p=0.00398; CPU vs GPU Axis-1 MWU p=1.26e-5: CPU/AMX/CLVR1 -0.33 -> DRAM/ANE +0.10 -> GPU/CLVR2-3 +0.31). Discovered the 2 dedicated AMX coprocessor diodes (Tp08/Tp0S jump 3.50-3.64x hotter under AMX, peaking 114.7 C with Rth=1.387 C/W = 2.09x GPU's 0.662 C/W at identical ~30 W; Ceff: GPU 31.6 nF vs AMX 11.3 nF vs P8 7.4 nF vs 2E 1.04 nF). Live GPU CLVR rails [874,875,894,897] mV match DT fuses [878,881,893,893] mV (MAE 3.75 mV); GPU+AMX obeys linear thermal superposition (median 1.0048) & 95.1% power additivity (82.90 W, 0 SOCHOT); 140W USB-PD obeys exact Ohm's Law (R = 157.33 mOhm, r = -0.9908, 99.97% power closure).",
+      "metrics": {
+        "mds_var_2d_pct": 92.98,
+        "mds_bfgs_stress1": 0.04035,
+        "mds_law5_perm_p": 0.003984,
+        "mds_cpu_vs_gpu_mwu_p": 1.259e-05,
+        "amx_vs_gpu_rth_ratio": 2.093,
+        "amx_peak_temp_C": 114.7,
+        "gpu_peak_temp_C": 83.0,
+        "ceff_nf": {
+          "gpu32": 31.56,
+          "amx2p": 11.29,
+          "p8": 7.38,
+          "e2": 1.04
+        },
+        "gpu_clvr_vs_fuse_mae_mv": 3.75,
+        "thermal_superposition_median": 1.0048,
+        "usb_pd_impedance_mohm": 157.33,
+        "usb_pd_r": -0.9908
+      },
+      "uncertainty": "Part I 2,280-sample dual-part thermal tomography + 250-permutation Law-5 null + Holm FWER.",
+      "artifacts": [
+        "04_sensors_physical_world/data/tomo_partA_cpu.csv",
+        "04_sensors_physical_world/data/tomo_partB_accel.csv",
+        "05_synthesis_patterns/analysis_outputs/phase2_wave5_cross_domain_laws.json",
+        "05_synthesis_patterns/analysis_outputs/phase2_wave4_thermal_2d_and_pairs.json"
+      ],
+      "codesign_targets": [
+        "weft",
+        "sense#22",
+        "quant#208"
+      ],
+      "law4_label": "sampled",
+      "scope": "MacBookPro18,2, macOS 27.2.1, single host, 140W USB-PD EPR AC (~76-80% cap), .bench_lock"
+    },
+    {
+      "id": "D044",
+      "pillar": "physical_sensors_clocks_storage",
+      "title": "Multi-Clock Sub-ppm Metrology: Twin +4.6 ppm Audio/Display Offset & <0.6 ppm Thermal Crystal Bound",
+      "epistemic_class": "Part_I_sampled",
+      "evidence_grade": "E2_REPEAT",
+      "verification_status": "EXPLORER_REPLICATED (HOLM FWER PASSED)",
+      "audit_ids": [],
+      "source_agents": [
+        "sensors",
+        "synthesizer"
+      ],
+      "summary": "Across 9,036 silent CoreAudio 44.1 kHz callbacks and 12,589 ProMotion 120 Hz CVDisplayLink frames vs 24 MHz cntvct_el0, BOTH CoreAudio (+4.612/+4.628 ppm, 9 us residual) and Display TCON (+4.583 ppm, rateScalar -4.48 ppm) exhibit a twin ~+4.6 ppm offset (within arm-io/timesync +-10 ppm spec), while 14.25-day NTP tracks our 24 MHz crystal at +2.603 ppm fast vs UTC and Metal GPU shares 0.0 ns-skew 24 MHz timestamps. Controlled +18.8 C die / +1.9 C PCB burst shifted Audio by -0.42 to -0.62 ppm (5.1 sigma, p=3.40e-7), bounding short-burst board thermal crystal drift to <300 ppb/C_board.",
+      "metrics": {
+        "coreaudio_offset_ppm": [
+          4.612,
+          4.628
+        ],
+        "display_tcon_offset_ppm": 4.583,
+        "ntp_14d_crystal_fast_ppm": 2.603,
+        "metal_cpu_gpu_skew_ns": 0.0,
+        "thermal_audio_shift_ppm": -0.42,
+        "thermal_audio_p": 3.397e-07
+      },
+      "uncertainty": "Part I 45 s quiet + 60 s thermal-ramp metrology; 44.1 vs 48 kHz NCO discrimination remains an open mystery.",
+      "artifacts": [
+        "04_sensors_physical_world/data/clk_quiet_clocks.csv",
+        "04_sensors_physical_world/data/clk_quiet_audio_out.csv",
+        "04_sensors_physical_world/data/clk_quiet_vsync.csv",
+        "04_sensors_physical_world/data/clk_thermal_drift_audio_out.csv",
+        "05_synthesis_patterns/analysis_outputs/phase2_clocks_oscillators.json",
+        "05_synthesis_patterns/analysis_outputs/phase2_bw_and_thermal_clocks.json"
+      ],
+      "codesign_targets": [
+        "sense#22"
+      ],
+      "law4_label": "sampled",
+      "scope": "MacBookPro18,2, macOS 27.2.1, single host, 140W USB-PD EPR AC (~76-80% cap), .bench_lock"
+    },
+    {
+      "id": "D045",
+      "pillar": "physical_sensors_clocks_storage",
+      "title": "ANS3 NVMe/APFS Cold-Load Physics (5.34 GB/s Expert Read, 232x F_FULLFSYNC, 42x CoW, 14.5x WA) & CSPRNG",
+      "epistemic_class": "Part_I_sampled",
+      "evidence_grade": "E2_REPEAT",
+      "verification_status": "EXPLORER_REPLICATED (PENDING_CLEANROOM_AUDIT)",
+      "audit_ids": [],
+      "source_agents": [
+        "sensors",
+        "synthesizer"
+      ],
+      "summary": "Direct ANS3 NVMe / APFS tomography bounds cold model TTFT: 3 MB cold MoE expert reads hit 5.34 GB/s (0.562 ms cold vs 0.086 ms warm UBC = 6.53x cliff -> 7.7-8.6 s cold 41-46 GiB Mistral-5-Nano; 11.6-13.0 s at 1 MB). Persistence cliffs: F_FULLFSYNC = 5.10 ms vs fsync 22.0 us (232.0x barrier cliff with 4 quantized peaks), APFS CoW first-write break = 208.2 vs 5.0 us (41.8x), and live IOReport ANS2 reveals inline AES on 100% of bytes plus 14.5x DLink write amplification (50.1/49.9% P0/P1 striping). Userspace arc4random_buf & SecRandomCopyBytes hit 3.29 GB/s (8.1x faster than /dev/urandom).",
+      "metrics": {
+        "cold_expert_3mb_gbps": 5.34,
+        "cold_expert_3mb_us": 561.8,
+        "warm_expert_3mb_us": 86.0,
+        "cold_41_46gib_ttft_s": [
+          7.7,
+          8.6
+        ],
+        "fullfsync_vs_fsync_x": 232.0,
+        "apfs_cow_break_x": 41.8,
+        "dlink_write_amp_x": 14.5,
+        "arc4random_64kb_gbps": 3.29
+      },
+      "uncertainty": "Part I 64 MB scratch sweeps under .bench_lock with live IOReport ANS2 BW Monitor.",
+      "artifacts": [
+        "04_sensors_physical_world/data/nvme_apfs_latencies.csv",
+        "04_sensors_physical_world/data/nvme_sustained_64mb.csv",
+        "04_sensors_physical_world/data/rng_api_size_sweep.csv",
+        "04_sensors_physical_world/data/storage_entropy_analysis.json"
+      ],
+      "codesign_targets": [
+        "quant#208",
+        "vertical",
+        "siliconcordat#24"
+      ],
+      "law4_label": "sampled",
+      "scope": "MacBookPro18,2, macOS 27.2.1, single host, 140W USB-PD EPR AC (~76-80% cap), .bench_lock"
+    }
+  ],
+  "artifact_sha256": {
+    "01_topology_ioreg/data/deep_silicon_tables.json": "f8ee546b14b79f25d27962e1550824af12f31f84b5bd9f4f71ebaf51863dddce",
+    "01_topology_ioreg/data/dvfs_tables.csv": "b8812c038a9dfa33dd5125ed15ab6b9022a49ac7752d716d1461d84d4520c238",
+    "01_topology_ioreg/data/dvfs_tables.json": "8c9beaac4de3875eaa948efa5d1fbca96c1ff15340a506772b48462506b5f96c",
+    "01_topology_ioreg/data/hid_vs_smc_audit.json": "db5000f7965f87e929a527ad8112d4c187437180fe4d35b4b787d6f228898b16",
+    "01_topology_ioreg/data/ioservice_key_drivers.json": "fd5bbe01ef7040b03283056ec3aa4912709eca68949099cfc4e29788817d789c",
+    "01_topology_ioreg/data/live_apis_probe.json": "2e7f8da6b2968ecc20152c0c11b7f0b322858fc00371872a14d8754a32d6e6c9",
+    "01_topology_ioreg/data/pmgr_ioreport_id_maps.json": "514a076109f2cce62004db187c6cd4eaabc4195ea624ef7ff97a63ade5bf5c95",
+    "01_topology_ioreg/data/r2_mmap_wiring.txt": "0b7460d6427658fd0abb583b4f20f448ffd484ec4c0209777571e2589f5aa07d",
+    "01_topology_ioreg/data/r2_scout_probe.json": "53bd3584d0f4b8f77328b05926fd1bf8270c05b7482a17b21ab22f4ec8ef01c8",
+    "01_topology_ioreg/data/r2_scout_summary.json": "cf3e03a109d156568a9f4ac261e859516d49a34152fe4bea77c03adf4be0bc60",
+    "01_topology_ioreg/data/silicon_topology_master.json": "66e31bb141589acf25f6b306a149746c8580237084c0af598b02a636688cf841",
+    "02_cpu_memory_microarch/data/probe0_qos_freq.csv": "40c6f53189e23077e4afb2acaea190c7da3004d7b6b55e9141bc378b4f75e4c5",
+    "02_cpu_memory_microarch/data/probe1_assoc_sweep.csv": "83441b04e735fc451bef601266f413fcc9b2de1b95c3562d06679d7e8ba2b116",
+    "02_cpu_memory_microarch/data/probe1_dtlb_sweep.csv": "fec222828518fca113865cf4acf5cf60f23fec87067554196f5d1f3935aa0501",
+    "02_cpu_memory_microarch/data/probe1_latency_staircase.csv": "224d8425758bf061ae08a3c34ca85381ea383130379fc6fcd218721b5bf3e27d",
+    "02_cpu_memory_microarch/data/probe1_slc_policy.csv": "4530b042219e744cb1a0f1e8a54abf3ab54a47d451563c6d488e26be6d4a9a4d",
+    "02_cpu_memory_microarch/data/probe2_dmp_tomography.csv": "13a84146ee2a1fcae1b923a8ef1ba9b349ea5c67c7e634053f3ee7c237111106",
+    "02_cpu_memory_microarch/data/probe2_multistream_prefetch.csv": "2a44a5ba60b9b6475efb32d65c56462ee93f8eb33bb49d6d225741e3cb5fb610",
+    "02_cpu_memory_microarch/data/probe2_stride_prefetch.csv": "73c03af6a4ebd0f08c04c2adf557485d596ccc30fea282bb9d892327d41bb024",
+    "02_cpu_memory_microarch/data/probe3_atomic_contention.csv": "89c892f2c266a5e1779b021fb7a9017b656b98fcb5267b1c0d31fc82e5c27629",
+    "02_cpu_memory_microarch/data/probe3_coherency_matrix.csv": "f6268e096927e03c8aab6227b0f14b703a9e9c38bcdad905b43f7a29abce01ff",
+    "02_cpu_memory_microarch/data/probe3_false_sharing.csv": "594c51a6b06462d4fbfe4436b13a33f8fc06b4bffcc3dd30d0abca69765681ee",
+    "02_cpu_memory_microarch/data/probe4_branch_predictor.csv": "31ad94c7b66afb2a605be99f5951743a41b4c57970c31c426537a708a9d5a840",
+    "02_cpu_memory_microarch/data/probe4_fp_traps.csv": "e207b60d23740830e889859ca354a7eed0947e1d2c4a733369892135951bd108",
+    "02_cpu_memory_microarch/data/probe4_isa_fusion_simd.csv": "176ab290aa9f566c50032daefa3e1c0a44ba6ca41f57821f7fa181138d9b30d9",
+    "02_cpu_memory_microarch/data/probe4_stlf_matrix.csv": "dfa688fd6b4c0000727abb49c53aac304293f9fddf0247f34c41ab11cd7b89dd",
+    "02_cpu_memory_microarch/data/probe5_dram_bw_scaling.csv": "abc036c0b4b5dbd2e8f291d70045171a9f5a973df9278322ebade5f9475fe844",
+    "02_cpu_memory_microarch/data/probe6a_dmp_deep.csv": "c0834aae72b851c8b5ffd80118afde482f9f67a09a4eb13cbd1b15800fc3dd15",
+    "02_cpu_memory_microarch/data/probe6a_neon16_kernels.csv": "d14fbc26b1d658dd071a893223eeb625a6af996fff55f7015bfeb2d552a5eae3",
+    "02_cpu_memory_microarch/data/probe6a_rob_prf_true_dram.csv": "1314c50b672f1876484b2886ccc0acf0582ffec92ec4cbc3b3a6917b5703016c",
+    "02_cpu_memory_microarch/data/probe6b_bw_verified_compression.csv": "65b333de0ac7681c82afa5882402f6be633cfa85eec8df67174b1454dccad09a",
+    "02_cpu_memory_microarch/data/probe6b_dual_force_64b_128b.csv": "80889f7f7e679f95195ea8079e05b7da0bf3f755808189a2020b242e1603355e",
+    "02_cpu_memory_microarch/data/probe6b_l2_fine_8_to_12mb.csv": "4d8f39b2296cce8dff6e778d80febbaec0da641528cb7642c405848fd19659cc",
+    "03_gpu_amx_ane/data/amx_size_sweep.csv": "740e2fbb0f97813d65b904f36f95260f3b52f7cc6c7a08fec5ea41bdd6e7773a",
+    "03_gpu_amx_ane/data/amx_topology.csv": "2149589c7dc42e38b274f8a8286899f4a1173f6495991b66f527e54455adffc2",
+    "03_gpu_amx_ane/data/coupling_coherence.csv": "0812286f9ab0b9d6486ae1b170e4df2dfeced7d63cbbdb056892febf4dc26cb9",
+    "03_gpu_amx_ane/data/coupling_contention.csv": "054e517b928bfc9e1c6f41674b3512449c058130e28180b19b22743b5027b706",
+    "03_gpu_amx_ane/data/coupling_slc_clean.csv": "69808f259a109552ee03a69cd51e7319bebba0a5ea3e667e4faa92e376b13eb3",
+    "03_gpu_amx_ane/data/crypto_compression.csv": "b813fb37bb1c8f50fb06eb6e0aa8d8d62f8b6321c4b8278d8471e207904c851a",
+    "03_gpu_amx_ane/data/m1max_copy_calibration_k47.csv": "587b5e27656e8672dd8f05cd52b669fe36ae7c66b43b5bae78cd109bf2017d2c",
+    "03_gpu_amx_ane/data/metal_alu_dissection.csv": "ad43312c3ff8425fd1f9c3a82b0dd7923a1ab05c4ae94ca16e70333174296688",
+    "03_gpu_amx_ane/data/metal_compression_bw.csv": "7b49c2d1e643a36227121c1d4606956f2a41a3a265f371ee172aa99c6d6a770c",
+    "03_gpu_amx_ane/data/metal_dvfs_ramp.csv": "4a9fff32d993234e8276b3bb37efda17a099af59cdc0d247daafd6d293a50f9d",
+    "03_gpu_amx_ane/data/metal_inference_prims.csv": "7ef5c03f961d0a461ea85e347304809cdf4b49b28b42efc26de0498d1ca0fb12",
+    "03_gpu_amx_ane/data/metal_pchase_64b.csv": "110573c74832ab6fb130cd93393e267cc1e9ffba03fee9afa168eb334dea87a3",
+    "03_gpu_amx_ane/data/metal_reg_occupancy_pipelined.csv": "ca97493a02b0fecadd95ba796c0ca0fe8f14274f9cc8fa9f27422009c0df1750",
+    "03_gpu_amx_ane/data/metal_tgem_swizzle_grid_clean.csv": "c3d55cce7e5eec11538fe16679bfb46b47be20271cce0c2935050f35aab71320",
+    "03_gpu_amx_ane/data/metal_tgem_ushort_23_31.csv": "398fbd829b3a63b414986d69e80849619b3a07b804dd000d635183205bbbf3de",
+    "03_gpu_amx_ane/data/numerical_accum_tree.csv": "0e1065b69e692ae1288332678f1e2387bae3df921d72186006fcab7cdf1ab819",
+    "03_gpu_amx_ane/data/numerical_edge_cases.csv": "db7db7a0af225d48d25edc22be636549c2ad189c6b8e6a3cf5ee602afca7e0e5",
+    "03_gpu_amx_ane/data/wdcsd_metal_amx_parity.csv": "14d1d379026e8dab80a0f2683dc6ec40533ae263d6a8f9dc0d4e0ab76f2e9e63",
+    "03_gpu_amx_ane/data/weft_seams.csv": "fe6a1cb0542deedc2cdfb16e6e540e5096e789e610bf78139a92fa884871fdf7",
+    "03_gpu_amx_ane/data/weft_seams_clean.csv": "f16433cc5cbf58f47fb0e969c94d631825338fd29f09ea661918b0b308d175ec",
+    "04_sensors_physical_world/data/baseline_fast_30hz.csv": "c559ce64eaf4ea545dcde991f0aca43fb5c6fe2eb433178c6b80cbd191c0367f",
+    "04_sensors_physical_world/data/baseline_full_5hz.csv": "5d7fff2da0f08fe2108f2802ef247d3803de1149a66db37c5f127b6e65983edc",
+    "04_sensors_physical_world/data/clk_quiet_audio_out.csv": "746f211572f5f3072402b6aa8e3cb1ae06dd54ca11ced737fb6c3d4a6b079c40",
+    "04_sensors_physical_world/data/clk_quiet_clocks.csv": "90b6ae1ef73652fd4348b5ce5f2d7dd0aa9eb99eaa30db62b2f1ae073c8637ae",
+    "04_sensors_physical_world/data/clk_quiet_vsync.csv": "c0898881b6e5e930867e5b87898272d1c9df1fb6272121f3386c56e44f6c9683",
+    "04_sensors_physical_world/data/clk_thermal_drift_audio_out.csv": "fbb6edafe46535352bcf45934b83acfdcc619fedfc0bd83218715ba70f10500c",
+    "04_sensors_physical_world/data/iohid_zoh_30hz.csv": "078a5a50835bb961fe5c2ce7cb47f49b141c960449a8b97adcc667d6e68996d6",
+    "04_sensors_physical_world/data/ioreport_zoh_probe.csv": "075e3d968c515bb8aab47f878101d767a561da034959e1879720fdab744c2f3c",
+    "04_sensors_physical_world/data/nvme_apfs_latencies.csv": "bcf8be200eabbee195583ad5e56a917ab1a9099082b9770a422d72c1085793e0",
+    "04_sensors_physical_world/data/nvme_sustained_64mb.csv": "2e7b637af8bfb87f9fa5da1698baf216f85209a35b2d1ed09d1059ce6071663e",
+    "04_sensors_physical_world/data/rng_api_size_sweep.csv": "11714c6cbd739ca4cc15798c9b4de29daf64f69f419fd832f714295517f2cc81",
+    "04_sensors_physical_world/data/storage_entropy_analysis.json": "625a6be3aa42c8581d9050aba3dc5744cbbcea49f39967384450e3d4c826e881",
+    "04_sensors_physical_world/data/tomo_partA_cpu.csv": "d2b6e57ac67fda060ed699f3f943c60ba18111abd7956034264895be006d0820",
+    "04_sensors_physical_world/data/tomo_partB_accel.csv": "a701565c4f53ba30a4fb7a691682bb1dd2155416851347bddc0100a783994f51",
+    "04_sensors_physical_world/data/weft_ecore60hz_perturbation.csv": "6597b40887e0dc97309d23f003fa1b570bbfe18d2be717b792888e3c0d6cbb1b",
+    "05_synthesis_patterns/analysis_outputs/phase1_dvfs_dt_analysis.json": "86c37a9e70f4f3ac408f35eff25837d8114d5fae8773d53377b1e11b4fd7acdc",
+    "05_synthesis_patterns/analysis_outputs/phase2_bw_and_thermal_clocks.json": "05490fdeaae9f10d043cdf2988bf1dcb673eee44d9f1463019f75caa34cd5940",
+    "05_synthesis_patterns/analysis_outputs/phase2_clocks_oscillators.json": "3bcf5137dbef0b3babddfd4f0ceb6189f425b548a612595b5151848fb6dc86a7",
+    "05_synthesis_patterns/analysis_outputs/phase2_full_5hz_sensors.json": "84672f09ad027087b9ce5dd75a31a3987db30dcc3fcc307cca0f8fe8b2535862",
+    "05_synthesis_patterns/analysis_outputs/phase2_microarch_p34.json": "f1a441b44a5ed977677231fb0e260d52f54f8459fda9bc5823954a4b7eaec01a",
+    "05_synthesis_patterns/analysis_outputs/phase2_peer_swarm_review_verification.json": "078883867691dfe5900dd43b8d93b5ee0251b9f66b6cd317e22ad6dd69dc8ac8",
+    "05_synthesis_patterns/analysis_outputs/phase2_wave4_gpu_coupling_microarch.json": "5e48bfa5c03d78ff3ef5bf5b89020144ef33e183bc7b64e710900564c142c6f1",
+    "05_synthesis_patterns/analysis_outputs/phase2_wave4_thermal_2d_and_pairs.json": "9adff2f6f489e591a21a2a13ceabb8340d134b6aeb6bab29ae3fd007340ea239",
+    "05_synthesis_patterns/analysis_outputs/phase2_wave5_cross_domain_laws.json": "3c8ce25b072b7cb6065d7a2181e18ca4fafdf6a1a96e449a18ba9de13b6007f1",
+    "05_synthesis_patterns/analysis_outputs/phase2_wave6_codesign_roofline.json": "78f738c1fe335a5b2d211a62edfc84b95e2a5005d258642ae6af6bda31fe44aa",
+    "05_synthesis_patterns/analysis_outputs/phase2_wave6b_accum_tree.json": "cb860de4e2788a9832104b031907b623d04fc72dcc0da15e0c862291a7ae73ca",
+    "05_synthesis_patterns/analysis_outputs/phase2_wave7_ane_and_peer_grids.json": "0e843a0ed29daed4e8d4c7d90f3cdfa705c60bb26c23703d46e179c451b890a9",
+    "05_synthesis_patterns/analysis_outputs/phase2_wave8_ane_complete.json": "372b978ef1375e9e8e1af3aefb1c86997a68dc489abd106adadfa281d7dc7b1b",
+    "05_synthesis_patterns/analysis_outputs/phase2_wave9_final_deltas.json": "3324e1c75fde03b523cb18d50f67eb0a49239bab63643af9a7a5dd79253f89fc",
+    "06_verification/AUDIT_LOG.md": "e47be183517b8ec20f155b8231c15b6c5e909b10adf30aded44456da5cceff12",
+    "06_verification/checks/m1max_k47_copy_calibration.csv": "a1a08a33c58b501ea74c86735afcdb796d1f773a2de352f5bd3d6b529db38781",
+    "06_verification/checks/verify_001_iohid_smc_f32_q16.c": "373018f1fc29c8189cc4aadb3e0e4baa377c9125f25b8e6c5f20a3ab1ea07d86",
+    "06_verification/checks/verify_002_dvfs_and_dt.py": "6103d21e5455063793f08b6bcba7bea6845c9d6fb2a8359c029b3ab133ae9ab0",
+    "06_verification/checks/verify_003_dczid_and_zva.c": "48631d40dbd2b13443299a0ae9b64b55e4d549ff355520ca574189fafb770671",
+    "06_verification/checks/verify_004_smc_pairs.c": "3114e29dd67d396654918f5cc1111e51e5a62683e64c9377dbd0a1a5a60a1d2b",
+    "06_verification/checks/verify_005_amx_stride_and_topology.c": "2a19a969935871294e2e418e613b787c81bb58e83eda5ec970cef8191f9f1ac2",
+    "06_verification/checks/verify_006_metal_compression_and_dvfs.mm": "d23d7808b405a1765107540feb4ef1f9400a42ab03bf7549831fe3dace89881b",
+    "06_verification/checks/verify_007_cartographer_wave2.py": "cc17b7179be9c37edc147127a51bbc29d32f5612724e93b4ef994b141709e5c8",
+    "06_verification/checks/verify_007b_smc_cadence.c": "fe9191ce7b28b28f7790db586b071d99be065e4255f4820181a6369db3551ddd",
+    "06_verification/checks/verify_008b_l2_slc_tlb_deconfounded.c": "42fe61acae86e76454b94989b463adc77aca3ac9335e2d9e45ddb05c1950c808",
+    "06_verification/checks/verify_009_metal_caps_and_mmap.m": "341c48e8f7dd18073611df004c25a84be3792b37faaa535e03ec68d028f23c53",
+    "06_verification/checks/verify_010_microarch_adversarial.c": "085662aa5618879269efe8bba1b1049ccbfef26478f6e09dd90763fc0464a09c",
+    "06_verification/checks/verify_011_accelerators_exact_and_seams.mm": "7af0a7561e182bc9dfacec2a1a45c99fe876c202235f0b3a2ce2cd3ba8dcc2a7",
+    "06_verification/checks/verify_013_zoh_and_seqlock_smc.c": "4a0909ebc2989d424cec1bce9b0b00469f7bcb0e43fb24fcf9a5ceceaf2feb93",
+    "06_verification/checks/verify_014_tgem_bank_inversion.mm": "566172e87887df20447d6cf8e85d2681c8d9a0790b8337191e9e21d5618904d2",
+    "06_verification/checks/verify_015_dmp_and_ldnp_final.mm": "0e179a854f328752ae64dc3f6e59c2ec853cc298a4a6906e9525798d15a6a546",
+    "06_verification/checks/verify_015c_dmp_exact_bit.c": "240a67948078bd2679982b3383ab81f240e7b72e5931b4defbfda8fbf123bb3a",
+    "06_verification/checks/verify_016_ushort_23_31_and_k47.mm": "88600332fc2f7d4588a78f7aeb63caa4e505ddbdb9c7636067b17694bf87a009",
+    "06_verification/checks/verify_017_ane_gen.py": "ba1c84303653ba00e6edcca8e2282fcc9fc825b0b28c78413ca87febb70d607e",
+    "06_verification/checks/verify_017_ane_runner.mm": "7317e952e2a1cec9f760d575b72a860a9afd8ad237fddd05af761a82c92547e8",
+    "07_neural_engine/data/exp0_first_light.json": "755fbde2a4a90a4e9f5c9c175c26c42d748615acf496410551246e272ebc24c7",
+    "07_neural_engine/data/exp1_sram_cliff.csv": "48d2c80feab7b70451bde416f03d75f245c63e5948c3f70eaeb7deb83cbc8780",
+    "07_neural_engine/data/exp1b_sram_act_and_roofline.csv": "16e746ef2fa5edc36a0f3ddd05809c18982ab1eed2d2bfb8b51bc9ef4cf06ebe",
+    "07_neural_engine/data/exp1c_fine_sram_boundary.csv": "d83e0c6b358b5a140d375de728ca613fb7e24bcc6f02b0499e2bea27293ce073",
+    "07_neural_engine/data/exp1c_weight_reuse_loop.csv": "5856562d75a5388838724687bdf2442ce26af7ac597825783bacf29e4be23c2f",
+    "07_neural_engine/data/exp2_layout_alignment.csv": "90a456a641bebdb0a56963f382ade08bdb93cbe0f5fb9c76fb737e89cd26fcca",
+    "07_neural_engine/data/exp3_compression_lut.csv": "d57114afa19b1ccaa05ceb42bd80e8139209dadf8c908256eac97a76e30d8c2e",
+    "07_neural_engine/data/exp4b_dvfs_ramp_trace.csv": "c12bab383d11e11531dec7d91382c98f2483e7490cf64a6904059e0b52e22b9a",
+    "07_neural_engine/data/exp4b_peak_power_efficiency.csv": "ddb55037e03559be2375d831c3bb5d8d20568896cc133d5a8d0d61d9f3c4d8f0",
+    "07_neural_engine/data/exp4b_true_ane_wakeup.csv": "61a558f715aff9518c7d3b14449cb1b7595634be02a571283bf74d9028e4112d",
+    "07_neural_engine/data/exp5c_mac_silicon_verified.csv": "43e4c288627e61bb353ad8e877456ecdb6d328bfc4b409da7f3899a654e609c1",
+    "07_neural_engine/data/exp5c_nonlin_silicon_verified.csv": "4a6b0892a4a4e773c698c4102f81a6dc1ed66e8166541678d80c1818a7c044cc",
+    "07_neural_engine/data/exp5e_ane_accumulator_xray.csv": "4396ea006a1875e2c7b21c5183f75e1c09641b61eed1a8a6608a4aa93ebf0e33",
+    "07_neural_engine/data/exp5f_q1516_proof.csv": "964617a2fa67e30f4e015c2bfcfe9cdec8ba33b18dc17b3cc15f1d1cb25fd51e",
+    "07_neural_engine/data/exp6_compute_plans.json": "5ae1590922cd7e2117699e56df863be07ddb73d6e8ac18c8ea75e354648b520d",
+    "07_neural_engine/data/exp6_gemma_transformer.csv": "8178266f23d2c06718e4b306b9944414aaa4ecba116ee5de53666b8a9f0436d4",
+    "07_neural_engine/data/exp6_iosurface_handoff.csv": "fc537f224a936a139a8f61446187de142f989dfab4c81857b6b9a602207caea7",
+    "07_neural_engine/data/exp6b_tinystories_real.csv": "b0d58c71d2a41bd9d26afb0574a57321ee342d93de9cec456293ade9e7d4929c",
+    "07_neural_engine/data/exp7_hetero_braid_clean.csv": "efe3c1b73e24fc190a5ef74806069b7c416aeb43800738c4c1c58e29bbeac203",
+    "07_neural_engine/data/exp7_hetero_braid_clean.json": "8e4f563e7a004ea04cb2505a7c8b78a8ef542f666728f8908392685ed3a9ffad"
+  },
+  "terminology_glossary": {
+    "Aletheia_Law_4": "Claim classification convention tagging every entry as exact, sampled, or anchor with explicit hardware scope.",
+    "Part_E_exact": "Deterministic hardware registers, factory-fused IODeviceTree tables, exact integer ratios, and bit-exact arithmetic/RTL gate tests.",
+    "Part_I_sampled": "Live timed silicon measurements (latency, bandwidth, power, thermal, clock, storage) sampled on this single host.",
+    "E2_REPEAT": "Multi-trial empirical sweep replicated within the primary measurement harness.",
+    "E3_REIMPLEMENTED": "Empirical measurement corroborated via independent hardware counters or secondary probe geometry.",
+    "E4_REPLICATED": "Independently replicated with zero shared code by a clean-room verification harness.",
+    "E5_LAW": "Verified hardware quantization or RTL law backed by exact combinatorial or bit-level proof.",
+    "FALSIFIED": "Initial empirical hypothesis refuted by clean-room control testing.",
+    "Wave_1": "Initial baseline collection phase taken on ~79% laptop battery power with fans at 0 RPM (early microarch probe0-2, static DT dumps, sensor inventory).",
+    "Waves_2_4": "Follow-up deep-dives, Neural Engine runs, and all 25 clean-room verification audits taken on 140W USB-PD EPR AC power under .bench_lock.",
+    "PSVR": "AppleSMC SoC package voltage-regulator power rail (compute die rails).",
+    "PSTR": "AppleSMC total system power rail (SoC plus display, DRAM, storage, fans, and board conversion losses)."
+  },
+  "audit_verdicts": {
+    "V001": "VERIFIED",
+    "V002": "VERIFIED",
+    "V003": "VERIFIED",
+    "V004": "VERIFIED",
+    "V005": "VERIFIED",
+    "V006": "VERIFIED",
+    "V007": "FALSIFIED",
+    "V008": "VERIFIED",
+    "V009": "VERIFIED",
+    "V010": "VERIFIED",
+    "V011": "PARTIAL / CONFOUNDED",
+    "V011b": "V011 Sub-Arm B REPAIRED TO VERIFIED",
+    "V012": "VERIFIED",
+    "V013": "VERIFIED",
+    "V014": "VERIFIED",
+    "V015": "PARTIAL / CONFOUNDED",
+    "V016": "PARTIAL / CONFOUNDED",
+    "V017": "VERIFIED",
+    "V018": "VERIFIED",
+    "V019": "VERIFIED",
+    "V020": "VERIFIED",
+    "V021": "VERIFIED",
+    "V022": "VERIFIED",
+    "V023": "VERIFIED",
+    "V024": "VERIFIED"
+  }
+}
