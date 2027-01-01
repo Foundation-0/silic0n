@@ -1,0 +1,328 @@
+ASYNC VLSI INTERCONNECT -- EXACT VERIFIER
+
+== 1. Wire physics: energy, delay and skew
+[SYMPY] P1 n=2 supply energy - stored change = (1/2) dv^T C dv
+[SYMPY] P2 n=2 charpoly(C) obeys p_n=(x-1-2L)p_(n-1)-L^2 p_(n-2)
+[SYMPY] P1 n=3 supply energy - stored change = (1/2) dv^T C dv
+[SYMPY] P2 n=3 charpoly(C) obeys p_n=(x-1-2L)p_(n-1)-L^2 p_(n-2)
+[SYMPY] P1 n=4 supply energy - stored change = (1/2) dv^T C dv
+[SYMPY] P2 n=4 charpoly(C) obeys p_n=(x-1-2L)p_(n-1)-L^2 p_(n-2)
+[SYMPY] P1 n=5 supply energy - stored change = (1/2) dv^T C dv
+[SYMPY] P2 n=5 charpoly(C) obeys p_n=(x-1-2L)p_(n-1)-L^2 p_(n-2)
+[EXACT] P3 dv^T C dv = SUM of Miller factors of the switching wires (all d in {-1,0,1}^n, n<=7) :: 3279 vectors
+[EXACT] P4 fully skewed energy - simultaneous energy = 2*lambda*sum d_i d_(i+1)
+[EXACT] P4a skew-invariant for every sign pattern iff no two adjacent wires switch together
+
+== 2. Trace theorem: E = sum_i alpha_i C_ii for state-independent transition codes
+[EXACT] T1 NRZ n=4: all states x symbols :: alpha=2, E=alpha(1+2L)
+[EXACT] T1 LEDR/dual-rail: all states x symbols :: alpha=1, E=alpha(1+2L)
+[EXACT] T1 2-phase 1-of-4: all states x symbols :: alpha=1, E=alpha(1+2L)
+[EXACT] T1 LWC 2b/3w: all states x symbols :: alpha=3/4, E=alpha(1+2L)
+[EXACT] T1 Bus-Invert 4+1: all states x symbols :: alpha=25/16, E=alpha(1+2L)
+[EXACT] T1 S2x8: all states x symbols :: alpha=2, E=alpha(1+2L)
+      2-phase 1-of-2  energy/bit vs free-clock NRZ: ratio 2 (loses)
+      2-phase 1-of-4  energy/bit vs free-clock NRZ: ratio 1 (TIES)
+      2-phase 1-of-8  energy/bit vs free-clock NRZ: ratio 2/3 (wins)
+      2-phase 1-of-16 energy/bit vs free-clock NRZ: ratio 1/2 (wins)
+      2-phase 1-of-32 energy/bit vs free-clock NRZ: ratio 2/5 (wins)
+[EXACT] T2 one-hot beats NRZ energy iff log2 N > 2; 1-of-4 is an exact tie
+
+== 3. Obstruction: with a free clock no DI code is Pareto-optimal
+[EXACT] O1 swap theorem: replace heaviest word by 'no transition' => same wires/rate, E strictly lower, D no worse :: all 151 DI codes with |S|>=2 on 4 wires
+[EXACT] O1a 2 bits: sync LWC on 3 wires (alpha=3/4) beats 2-phase 1-of-4 on 4 wires (alpha=1), same Miller class
+[EXACT] O2 one wire carries no DI code: max antichain of 2^[1] is 1
+
+== 4. DI <=> antichain <=> detects all unidirectional errors; Sperner limits
+[EXACT] D1 premature completion under some arrival order <=> not antichain <=> some unidirectional error undetected :: all 256 codes on 3 wires
+[EXACT] D2 Sperner bound certified by explicit symmetric chain covers, n=1..8
+[EXACT] D3 minimum DI wires for b bits :: {1: 2, 2: 4, 3: 5, 4: 6, 8: 11, 16: 19, 32: 35}; 8 bits: C(10,5)=252 < 256
+[EXACT] D4 Berger code (4+3 wires) is an antichain hence DI :: 7 wires vs Sperner minimum 6
+[NEGCTL] D5 Borden t=1 code (weights = 0 mod 2, n=5) is NOT DI :: |S|=16
+
+== 5. Timing reference charged: DI vs the BEST strobed synchronous code (exact optima, alpha per word)
+[EXACT] S0 profile DP = brute force over all antichains of 2^[4] :: {1: 0, 2: 2, 3: 3, 4: 4, 5: 10, 6: 12}
+      b=1  DI/strobed  n=2:1/3/2 WIN  n=3:1/3/2 WIN  n=4:1/3/2 WIN  n=5:1/3/2 WIN  n=6:1/3/2 WIN  n=7:1/3/2 WIN  n=8:1/3/2 WIN  n=9:1/3/2 WIN  n=10:1/3/2 WIN
+      b=2  DI/strobed  n=3:-/2 inf  n=4:1/7/4 WIN  n=5:1/7/4 WIN  n=6:1/7/4 WIN  n=7:1/7/4 WIN  n=8:1/7/4 WIN  n=9:1/7/4 WIN  n=10:1/7/4 WIN
+      b=3  DI/strobed  n=4:-/5/2 inf  n=5:2/9/4 WIN  n=6:7/4/17/8 WIN  n=7:13/8/2 WIN  n=8:1/15/8 WIN  n=9:1/15/8 WIN  n=10:1/15/8 WIN
+      b=4  DI/strobed  n=5:-/3 inf  n=6:47/16/41/16 LOSE  n=7:31/16/5/2 WIN  n=8:15/8/39/16 WIN  n=9:29/16/19/8 WIN  n=10:7/4/37/16 WIN
+      b=5  DI/strobed  n=6:-/7/2 inf  n=7:3/49/16 WIN  n=8:83/32/45/16 WIN  n=9:2/43/16 WIN  n=10:63/32/85/32 WIN
+[EXACT] S1 b<=5, b<n<=10 (b,n)-grid: DI has strictly lower energy at equal wires except where listed :: WIN=30 TIE=0 LOSE=[(4, 6)] DI-infeasible=[(2, 3), (3, 4), (4, 5), (5, 6)]
+[EXACT] S2 b=1: LEDR/dual-rail (alpha 1) strictly dominates NRZ+strobe (alpha 3/2) on the same 2 wires
+      K=1 digits ( 2 bits): 2-phase 1-of-4 alpha=1, 4 wires | 3-wire LWC+strobe alpha=7/4, 4 wires
+      K=2 digits ( 4 bits): 2-phase 1-of-4 alpha=2, 8 wires | 3-wire LWC+strobe alpha=5/2, 7 wires
+      K=3 digits ( 6 bits): 2-phase 1-of-4 alpha=3, 12 wires | 3-wire LWC+strobe alpha=13/4, 10 wires
+      K=4 digits ( 8 bits): 2-phase 1-of-4 alpha=4, 16 wires | 3-wire LWC+strobe alpha=4, 13 wires
+      K=5 digits (10 bits): 2-phase 1-of-4 alpha=5, 20 wires | 3-wire LWC+strobe alpha=19/4, 16 wires
+      K=8 digits (16 bits): 2-phase 1-of-4 alpha=8, 32 wires | 3-wire LWC+strobe alpha=7, 25 wires
+[EXACT] S3 strobe amortisation of ONE code pair: replicated 1-of-4 beats 3-wire LWC + one strobe iff K<4, ties at 8 bits, loses beyond
+
+== 5b. One strobe shared by a 16-bit word: DI vs the best strobed mask code on the same tracks, D<=1+2L
+[EXACT] S4 count formula = enumeration
+[EXACT] S5 16 bits, W=68: 2ph 1-of-16 x4 shielded beats every state-independent strobed code even though the strobe is shared by two byte lanes :: alpha 4 < 141869/32768 (about 433/100)
+[EXACT] S5 16 bits, W=28: 2ph 6-of-27 sparse beats every state-independent strobed code even though the strobe is shared by two byte lanes :: alpha 6 < 417225/65536 (about 637/100)
+      b=8: constant-weight sparse DI wins at 49 of 51 wire counts up to n=64; loses at n=[14, 24]
+      b=16: constant-weight sparse DI wins at 102 of 103 wire counts up to n=128; loses at n=[26]
+      b=24: constant-weight sparse DI wins at 151 of 155 wire counts up to n=192; loses at n=[38, 40, 45, 55]
+      b=32: constant-weight sparse DI wins at 202 of 207 wire counts up to n=256; loses at n=[50, 51, 52, 55, 226]
+      b=64: constant-weight sparse DI wins at 402 of 416 wire counts up to n=512; loses at n=[97, 98, 99, 101, 102, 104, 105, 108, 109, 114, 121, 131, 163, 292]
+[EXACT] S6 so sharing a strobe does not by itself decide the winner: DI words as wide as the strobe domain still win at most wire counts
+
+== 6. Crosstalk-avoiding alphabets (Miller factor <= 1+2L)
+[SYMPY] X1 transfer matrix charpoly = x^2-x-1, spectral radius (1+sqrt5)/2
+[EXACT] X2 counts: FTF = F(n+2), FPF = 2F(n+1), independent masks = F(n+2), n=2..12
+[EXACT] X3 state-independent mask code has D<=1+2L iff masks have no two adjacent wires
+[EXACT] X4 max DI code with D<=1+2L (Dilworth matching, n=1..14) = max_m C(n-m+1,m) :: {1: 1, 2: 2, 3: 3, 4: 4, 5: 6, 6: 10, 7: 15, 8: 21, 9: 35, 10: 56, 11: 84, 12: 126, 13: 210, 14: 330}
+[EXACT] X5 F(n+2)=sum_m C(n-m+1,m), so DI+crosstalk-free rate -> log2(phi), same exponent as sync FTF
+[EXACT] X6 4 bits need 8 wires (7 wires reach only 15 of 16); 8 bits need 14
+[EXACT] X7 S2x8: 16 words, antichain, independent => DI, D=1+2L, alpha=2, no internal shield
+[NEGCTL] X7a without the 4'hC remap the word {3,4} raises the class to 1+3L
+[EXACT] X8 4 bits, 8 wires, D<=1+2L: S2x8 alpha=2 < best strobed mask code alpha=5/2
+[EXACT] X8a disclosure: S2x8 is wire-minimal but NOT energy-minimal; a mixed-weight DI code on the same 8 wires has alpha=31/16
+[EXACT] X8b L=0: S2x8 energy 2 < lower bound 5/2 for ANY state-dependent code on 6 wires + isolated strobe, D<=1+2L
+[EXACT] X8b L=1: S2x8 energy 6 < lower bound 53/8 for ANY state-dependent code on 6 wires + isolated strobe, D<=1+2L
+[EXACT] X8b L=2: S2x8 energy 10 < lower bound 21/2 for ANY state-dependent code on 6 wires + isolated strobe, D<=1+2L
+[EXACT] X8b L=4: S2x8 energy 18 < lower bound 73/4 for ANY state-dependent code on 6 wires + isolated strobe, D<=1+2L
+[EXACT] X8b L=5: S2x8 energy 22 < lower bound 177/8 for ANY state-dependent code on 6 wires + isolated strobe, D<=1+2L
+      L=6: S2x8 26 vs bound 26 -> bound no longer proves a win
+      L=7: S2x8 30 vs bound 239/8 -> bound no longer proves a win
+[EXACT] X9 8 bits, 14 wires, D<=1+2L: explicit DI antichain alpha=941/256 < best strobed mask code alpha=505/128 :: X=(1, 4)
+[EXACT] X10 the X9 win of an 8-bit code REPLICATED per lane dies when one strobe serves >= 2 such lanes (a wider DI word can win it back, S5) :: 377/128 + 1/L < 941/256
+[EXACT] X11 4-phase RZ: each phase is monotone => D<=1+2L for ANY code and layout, no shields
+
+== 7. Serial line codes on one wire: exact transitions per data bit
+[EXACT] L1 8B10B table: 256 distinct words per disparity, running disparity +-1, max run 5
+[EXACT] L2 transitions/bit :: {'NRZ': '1/2', 'NRZI': '1/2', 'Manchester': '3/2', '4B5B+NRZI': '49/64', '8B10B': '25049/32768', '64B66B': '67/128'}
+[EXACT] L3 8B10B data-word single-flip in-word detection rate (known disparity) :: 827/1280
+[EXACT] L4 all of these beat LEDR (1 transition/bit) on energy except Manchester; none is DI (1 wire, O2)
+
+== 8. Pulse-count, run-length and phase-order codes
+[EXACT] B1 pulse-count (symbol k = k pulses, M=2^j) costs (M+1)/j > 1/2 transitions/bit: always worse than NRZ
+      run-length (1 transition per symbol, M=2^j durations): M=2 alpha/bit=1 time/bit=3/2  M=4 alpha/bit=1/2 time/bit=5/4  M=8 alpha/bit=1/3 time/bit=3/2  M=16 alpha/bit=1/4 time/bit=17/8  M=32 alpha/bit=1/5 time/bit=33/10
+[EXACT] B2 run-length: beats NRZ energy iff M>4, and always needs > 1 time slot/bit
+[SYMPY] B3 (d,k)=(1,3) RLL charpoly and Perron root in (2931/2000,916/625), largest real root
+[SYMPY] B3 (d,k)=(2,7) RLL charpoly and Perron root in (14313/10000,7157/5000), largest real root
+[EXACT] B4 phase-order: n! > 2^n iff n>=4 (more bits than NRZ/wire), but n! > 4^n (less energy/bit) iff n>=9
+[NEGCTL] B5 phase-order is not DI: delaying one wire is harmless below one slot, and at 3/2 slots misreads all but the last-launched wire :: misread of 96: {'0': 0, '1/2': 0, '3/2': 72}
+
+== 9. Exact Pareto tables, 8-bit word. E/bit in units (1/2)C_g V^2; tracks W include internal shields + 1 boundary shield
+      NRZ-8                        W=9   T=1     alpha=4         E_word=4 + 8*L  D=1+4L  flip-detect=0  [free]
+      NRZ-8 shielded               W=16  T=1     alpha=4         E_word=4 + 8*L  D=1+2L  flip-detect=0  [free]
+      Bus-Invert 8+1               W=10  T=1     alpha=837/256   E_word=837/256 + 837/128*L  D=1+4L  flip-detect=35/128  [free]
+      Bus-Invert 2x(4+1)           W=11  T=1     alpha=25/8      E_word=25/8 + 25/4*L  D=1+4L  flip-detect=3/8  [free]
+      LWC-10 (lightest 256)        W=11  T=1     alpha=195/64    E_word=195/64 + 195/32*L  D=1+4L  flip-detect=25/64  [free]
+      LWC-13 (lightest 256)        W=14  T=1     alpha=661/256   E_word=661/256 + 661/128*L  D=1+4L  flip-detect=1003/1664  [free]
+      LWC 2x(0-or-1-of-15) shielded W=32  T=1     alpha=15/8      E_word=15/8 + 15/4*L  D=1+2L  flip-detect=7/8  [free]
+      LWC 4x(2b/3w)                W=13  T=1     alpha=3         E_word=3 + 6*L  D=1+3L  flip-detect=1/2  [free]
+      sparse LWC-12                W=13  T=1     alpha=377/128   E_word=377/128 + 377/64*L  D=1+2L  flip-detect=391/768  [free]
+      CAC FPF-11                   W=12  T=1     alpha=179149/32768 E_word=179149/32768 + 114971/16384*L  D=1+3L  flip-detect=811/1408  [free]
+      CAC FPF-12 edge-safe         W=13  T=1     alpha=23703/4096 E_word=23703/4096 + 110857/16384*L  D=1+2L  flip-detect=171/256  [free]
+      CAC FTF-12                   W=13  T=1     alpha=75831/16384 E_word=75831/16384 + 49435/8192*L  D=1+2L  flip-detect=181/384  [free]
+      serial NRZ/NRZI              W=2   T=8     alpha=4         E_word=4 + 8*L  D=1+2L  flip-detect=0  [free]
+      serial Manchester            W=2   T=16    alpha=12        E_word=12 + 24*L  D=1+2L  flip-detect=n/a  [cdr]
+      serial 4B5B+NRZI             W=2   T=10    alpha=49/8      E_word=49/8 + 49/4*L  D=1+2L  flip-detect=n/a  [cdr]
+      serial 8B10B                 W=2   T=10    alpha=25049/4096 E_word=25049/4096 + 25049/2048*L  D=1+2L  flip-detect=827/1280  [cdr]
+      serial 64B66B                W=2   T=33/4  alpha=67/16     E_word=67/16 + 67/8*L  D=1+2L  flip-detect=n/a  [cdr]
+      phase-order 6 wires          W=7   T=6     alpha=6         E_word=6 + 12*L  D=1+2L  flip-detect=n/a  [order]
+      LEDR serial                  W=3   T=8     alpha=8         E_word=8 + 16*L  D=1+2L  flip-detect=1  [DI]
+      LEDR x8                      W=17  T=1     alpha=8         E_word=8 + 16*L  D=1+3L  flip-detect=1  [DI]
+      2ph 1-of-4 x4                W=17  T=1     alpha=4         E_word=4 + 8*L  D=1+3L  flip-detect=1  [DI]
+      2ph 1-of-4 x4 shielded       W=20  T=1     alpha=4         E_word=4 + 8*L  D=1+2L  flip-detect=1  [DI]
+      2ph 1-of-16 x2 shielded      W=34  T=1     alpha=2         E_word=2 + 4*L  D=1+2L  flip-detect=1  [DI]
+      2ph 2-of-7 x2                W=15  T=1     alpha=4         E_word=4 + 8*L  D=1+4L  flip-detect=1  [DI]
+      2ph 4-of-11                  W=12  T=1     alpha=4         E_word=4 + 8*L  D=1+4L  flip-detect=1  [DI]
+      2ph S2x8 x2 shielded (RTL)   W=18  T=1     alpha=4         E_word=4 + 8*L  D=1+2L  flip-detect=1  [DI]
+      2ph sparse-14                W=15  T=1     alpha=941/256   E_word=941/256 + 941/128*L  D=1+2L  flip-detect=1  [DI]
+      4ph 1-of-4 x4                W=17  T=2     alpha=8         E_word=8 + 61/4*L  D=1+2L  flip-detect=1  [DI]
+      coupling-aware BI 8+1 (a,b,k) per L: L=0:(837/256,837/128,4)  L=1:(13845/4096,50731/8192,4)  L=2:(55811/16384,50587/8192,4)  L=4:(27923/8192,12645/2048,4)  L=5:(27923/8192,12645/2048,4)
+      strobed state-dep 10+1 wires W=12 (strobe included), D<=1+4L, E_word at most: L=0:259/64  L=1:3057/256  L=2:1259/64  L=4:2235/64  L=5:10887/256
+      strobed state-dep 12 wires   W=15 (strobe included), D<=1+2L, E_word at most: L=0:505/128  L=1:10739/1024  L=2:8781/512  L=4:7769/256  L=5:37777/1024
+   -- A free clock, L=0: (E/bit, D, bits/track/slot)
+        LWC 2x(0-or-1-of-15) shielded free  E=15/64        D=1   R=1/4
+        LWC-13 (lightest 256)        free  E=661/2048     D=1   R=4/7
+        sparse LWC-12                free  E=377/1024     D=1   R=8/13
+        LWC-10 (lightest 256)        free  E=195/512      D=1   R=8/11
+        Bus-Invert 8+1               free  E=837/2048     D=1   R=4/5
+        coupling-aware BI 8+1        free  E=837/2048     D=1   R=4/5
+        NRZ-8                        free  E=1/2          D=1   R=8/9
+   -- A free clock, L=1: (E/bit, D, bits/track/slot)
+        LWC 2x(0-or-1-of-15) shielded free  E=45/64        D=3   R=1/4
+        LWC-13 (lightest 256)        free  E=1983/2048    D=5   R=4/7
+        sparse LWC-12                free  E=1131/1024    D=3   R=8/13
+        LWC-10 (lightest 256)        free  E=585/512      D=5   R=8/11
+        coupling-aware BI 8+1        free  E=78421/65536  D=5   R=4/5
+        NRZ-8                        free  E=3/2          D=5   R=8/9
+        CAC FPF-11                   free  E=409091/262144 D=4   R=2/3
+   -- A free clock, L=2: (E/bit, D, bits/track/slot)
+        LWC 2x(0-or-1-of-15) shielded free  E=75/64        D=5   R=1/4
+        LWC-13 (lightest 256)        free  E=3305/2048    D=9   R=4/7
+        sparse LWC-12                free  E=1885/1024    D=5   R=8/13
+        LWC-10 (lightest 256)        free  E=975/512      D=9   R=8/11
+        coupling-aware BI 8+1        free  E=258159/131072 D=9   R=4/5
+        CAC FPF-11                   free  E=639033/262144 D=7   R=2/3
+        NRZ-8                        free  E=5/2          D=9   R=8/9
+   -- A free clock, L=4: (E/bit, D, bits/track/slot)
+        LWC 2x(0-or-1-of-15) shielded free  E=135/64       D=9   R=1/4
+        LWC-13 (lightest 256)        free  E=5949/2048    D=17  R=4/7
+        sparse LWC-12                free  E=3393/1024    D=9   R=8/13
+        LWC-10 (lightest 256)        free  E=1755/512     D=17  R=8/11
+        coupling-aware BI 8+1        free  E=230243/65536 D=17  R=4/5
+        CAC FPF-11                   free  E=1098917/262144 D=13  R=2/3
+        NRZ-8                        free  E=9/2          D=17  R=8/9
+   -- A free clock, L=5: (E/bit, D, bits/track/slot)
+        LWC 2x(0-or-1-of-15) shielded free  E=165/64       D=11  R=1/4
+        LWC-13 (lightest 256)        free  E=7271/2048    D=21  R=4/7
+        sparse LWC-12                free  E=4147/1024    D=11  R=8/13
+        LWC-10 (lightest 256)        free  E=2145/512     D=21  R=8/11
+        coupling-aware BI 8+1        free  E=280823/65536 D=21  R=4/5
+        CAC FPF-11                   free  E=1328859/262144 D=16  R=2/3
+        NRZ-8                        free  E=11/2         D=21  R=8/9
+   -- B strobe charged, L=0: (E/bit, D, bits/track/slot)
+        2ph 1-of-16 x2 shielded      DI    E=1/4          D=1   R=4/17
+        LWC 2x(0-or-1-of-15) shielded free  E=23/64        D=1   R=8/33
+        LWC-13 (lightest 256)        free  E=917/2048     D=1   R=8/15
+        sparse LWC-12                free  E=505/1024     D=1   R=4/7
+        2ph 4-of-11                  DI    E=1/2          D=1   R=2/3
+        Bus-Invert 8+1               free  E=1093/2048    D=1   R=8/11
+        coupling-aware BI 8+1        free  E=1093/2048    D=1   R=8/11
+        NRZ-8                        free  E=5/8          D=1   R=4/5
+   -- B strobe charged, L=1: (E/bit, D, bits/track/slot)
+        2ph 1-of-16 x2 shielded      DI    E=3/4          D=3   R=4/17
+        LWC 2x(0-or-1-of-15) shielded free  E=69/64        D=4   R=8/33
+        strobed state-dep 12 wires   free  E=10739/8192   D=3   R=8/15
+        sparse LWC-12                free  E=1515/1024    D=4   R=4/7
+        strobed state-dep 10+1 wires free  E=3057/2048    D=5   R=2/3
+        coupling-aware BI 8+1        free  E=102997/65536 D=5   R=8/11
+        NRZ-8                        free  E=15/8         D=5   R=4/5
+   -- B strobe charged, L=2: (E/bit, D, bits/track/slot)
+        2ph 1-of-16 x2 shielded      DI    E=5/4          D=5   R=4/17
+        LWC 2x(0-or-1-of-15) shielded free  E=115/64       D=7   R=8/33
+        strobed state-dep 12 wires   free  E=8781/4096    D=5   R=8/15
+        strobed state-dep 10+1 wires free  E=1259/512     D=9   R=2/3
+        sparse LWC-12                free  E=2525/1024    D=7   R=4/7
+        coupling-aware BI 8+1        free  E=340079/131072 D=9   R=8/11
+        NRZ-8                        free  E=25/8         D=9   R=4/5
+   -- B strobe charged, L=4: (E/bit, D, bits/track/slot)
+        2ph 1-of-16 x2 shielded      DI    E=9/4          D=9   R=4/17
+        LWC 2x(0-or-1-of-15) shielded free  E=207/64       D=13  R=8/33
+        strobed state-dep 12 wires   free  E=7769/2048    D=9   R=8/15
+        strobed state-dep 10+1 wires free  E=2235/512     D=17  R=2/3
+        sparse LWC-12                free  E=4545/1024    D=13  R=4/7
+        coupling-aware BI 8+1        free  E=303971/65536 D=17  R=8/11
+        NRZ-8                        free  E=45/8         D=17  R=4/5
+   -- B strobe charged, L=5: (E/bit, D, bits/track/slot)
+        2ph 1-of-16 x2 shielded      DI    E=11/4         D=11  R=4/17
+        LWC 2x(0-or-1-of-15) shielded free  E=253/64       D=16  R=8/33
+        strobed state-dep 12 wires   free  E=37777/8192   D=11  R=8/15
+        strobed state-dep 10+1 wires free  E=10887/2048   D=21  R=2/3
+        sparse LWC-12                free  E=5555/1024    D=16  R=4/7
+        coupling-aware BI 8+1        free  E=370935/65536 D=21  R=8/11
+        NRZ-8                        free  E=55/8         D=21  R=4/5
+   -- C strobe for sync, ack for DI, L=0: (E/bit, D, bits/track/slot)
+        LWC 2x(0-or-1-of-15) shielded free  E=23/64        D=1   R=8/33
+        LWC-13 (lightest 256)        free  E=917/2048     D=1   R=8/15
+        sparse LWC-12                free  E=505/1024     D=1   R=4/7
+        LWC-10 (lightest 256)        free  E=259/512      D=1   R=2/3
+        strobed state-dep 10+1 wires free  E=259/512      D=1   R=2/3
+        Bus-Invert 8+1               free  E=1093/2048    D=1   R=8/11
+        coupling-aware BI 8+1        free  E=1093/2048    D=1   R=8/11
+        NRZ-8                        free  E=5/8          D=1   R=4/5
+   -- C strobe for sync, ack for DI, L=1: (E/bit, D, bits/track/slot)
+        LWC 2x(0-or-1-of-15) shielded free  E=69/64        D=3   R=4/17
+        LWC 2x(0-or-1-of-15) shielded free  E=69/64        D=4   R=8/33
+        strobed state-dep 12 wires   free  E=10739/8192   D=3   R=8/15
+        sparse LWC-12                free  E=1515/1024    D=4   R=4/7
+        strobed state-dep 10+1 wires free  E=3057/2048    D=5   R=2/3
+        coupling-aware BI 8+1        free  E=102997/65536 D=5   R=8/11
+        NRZ-8                        free  E=15/8         D=5   R=4/5
+   -- C strobe for sync, ack for DI, L=2: (E/bit, D, bits/track/slot)
+        LWC 2x(0-or-1-of-15) shielded free  E=115/64       D=5   R=4/17
+        LWC 2x(0-or-1-of-15) shielded free  E=115/64       D=7   R=8/33
+        strobed state-dep 12 wires   free  E=8781/4096    D=5   R=8/15
+        strobed state-dep 10+1 wires free  E=1259/512     D=9   R=2/3
+        sparse LWC-12                free  E=2525/1024    D=7   R=4/7
+        coupling-aware BI 8+1        free  E=340079/131072 D=9   R=8/11
+        NRZ-8                        free  E=25/8         D=9   R=4/5
+   -- C strobe for sync, ack for DI, L=4: (E/bit, D, bits/track/slot)
+        LWC 2x(0-or-1-of-15) shielded free  E=207/64       D=9   R=4/17
+        LWC 2x(0-or-1-of-15) shielded free  E=207/64       D=13  R=8/33
+        strobed state-dep 12 wires   free  E=7769/2048    D=9   R=8/15
+        strobed state-dep 10+1 wires free  E=2235/512     D=17  R=2/3
+        sparse LWC-12                free  E=4545/1024    D=13  R=4/7
+        coupling-aware BI 8+1        free  E=303971/65536 D=17  R=8/11
+        NRZ-8                        free  E=45/8         D=17  R=4/5
+   -- C strobe for sync, ack for DI, L=5: (E/bit, D, bits/track/slot)
+        LWC 2x(0-or-1-of-15) shielded free  E=253/64       D=11  R=4/17
+        LWC 2x(0-or-1-of-15) shielded free  E=253/64       D=16  R=8/33
+        strobed state-dep 12 wires   free  E=37777/8192   D=11  R=8/15
+        strobed state-dep 10+1 wires free  E=10887/2048   D=21  R=2/3
+        sparse LWC-12                free  E=5555/1024    D=16  R=4/7
+        coupling-aware BI 8+1        free  E=370935/65536 D=21  R=8/11
+        NRZ-8                        free  E=55/8         D=21  R=4/5
+      DI codes on candidate frontier A: {0: [], 1: [], 2: [], 4: [], 5: []}
+      DI codes on candidate frontier B: {0: ['2ph 1-of-16 x2 shielded', '2ph 4-of-11'], 1: ['2ph 1-of-16 x2 shielded'], 2: ['2ph 1-of-16 x2 shielded'], 4: ['2ph 1-of-16 x2 shielded'], 5: ['2ph 1-of-16 x2 shielded']}
+      DI codes on candidate frontier C: {0: [], 1: [], 2: [], 4: [], 5: []}
+[EXACT] F1 frontier A (free clock) contains no DI code at any L
+[EXACT] F2 frontier B (strobe charged): the only DI codes left are 1-of-16 x2 at every L and 4-of-11 at L=0
+[EXACT] F3 frontier C (DI also pays its ack) contains no DI code at any L
+[EXACT] F4 accounting B: sparse-14 strictly dominates strobed CAC FTF-12 for every L>=0 (coefficientwise) :: 941/256+941/128L < 92215/16384+65819/8192L, W 15<=15
+[EXACT] F4 accounting B: sparse-14 strictly dominates strobed CAC FPF-12 edge-safe for every L>=0 (coefficientwise) :: 941/256+941/128L < 27799/4096+143625/16384L, W 15<=15
+[EXACT] F4 accounting B: sparse-14 strictly dominates strobed sparse LWC-12 for every L>=0 (coefficientwise) :: 941/256+941/128L < 505/128+505/64L, W 15<=15
+[EXACT] F7 strobed state-dep 10+1 wires beats 2ph 4-of-11 at L=1,2,4,5 on the same tracks with no worse D :: L=1: 3057/256 < 12; L=2: 1259/64 < 20; L=4: 2235/64 < 36; L=5: 10887/256 < 44
+[EXACT] F7 strobed state-dep 12 wires beats 2ph sparse-14 at L=1,2,4,5 on the same tracks with no worse D :: L=1: 10739/1024 < 2823/256; L=2: 8781/512 < 4705/256; L=4: 7769/256 < 8469/256; L=5: 37777/1024 < 10351/256
+[EXACT] F7a at L=0 (no coupling, every D is 1) sparse-14 also loses, to strobed LWC-13 on the same 15 tracks :: 917/256 < 941/256
+[EXACT] F8 at L=0 no one-strobe code on 12 tracks reaches the energy of 4-of-11 :: 259/64 > 4
+[EXACT] F9 1-of-16 x2 (energy 2+4L, 34 tracks) beats EVERY one-strobe code on 34 tracks, state-dependent or not, for L=0,1,2,3,4; at L=5 the bound no longer decides :: L=0: floor 367/128 vs 2; L=1: floor 1867/256 vs 6; L=2: floor 1421/128 vs 10; L=3: floor 3785/256 vs 14; L=4: floor 293/16 vs 18; L=5: floor 5543/256 vs 22
+[EXACT] F10 sparse LWC-12 with the strobe on its edge strictly dominates FPF-11 with a shielded strobe, for every L>=0 :: W=14, D=1+3L, 505/128+505/64L < 211917/32768+147739/16384L
+[EXACT] F10a so FPF-11 is on frontier B at no L, with the strobe shielded or on its edge (class 1+4L)
+[EXACT] F11 LIMIT of the list: 3-of-14 without three in a row is a DI byte code (alpha 3, 15 tracks, D<=1+3L) not in the table; at L=0 no one-strobe code on 15 tracks reaches it :: 352 words, floor 917/256
+[EXACT] F5 S2x8 dominates shielded 1-of-4: same alpha, D, DI and detection, fewer tracks :: 18 < 20
+[EXACT] F6 but sparse-14 dominates S2x8 x2 on wires and energy; S2x8 is chosen for its 2-C-element completion logic
+
+== 10. Single-event transients
+[EXACT] E1 1-of-2: flips after completion detected 100%; latched 0->1 upset before completion gives a FALSE token w.p. m/(m+1) :: 1/2
+[EXACT] E2 1-of-2: undetected double-flip rate = m(n-m)/C(n,2) :: 1
+[EXACT] E1 1-of-4: flips after completion detected 100%; latched 0->1 upset before completion gives a FALSE token w.p. m/(m+1) :: 1/2
+[EXACT] E2 1-of-4: undetected double-flip rate = m(n-m)/C(n,2) :: 1/2
+[EXACT] E1 2-of-4: flips after completion detected 100%; latched 0->1 upset before completion gives a FALSE token w.p. m/(m+1) :: 2/3
+[EXACT] E2 2-of-4: undetected double-flip rate = m(n-m)/C(n,2) :: 2/3
+[EXACT] E1 2-of-7: flips after completion detected 100%; latched 0->1 upset before completion gives a FALSE token w.p. m/(m+1) :: 2/3
+[EXACT] E2 2-of-7: undetected double-flip rate = m(n-m)/C(n,2) :: 10/21
+[EXACT] E1 3-of-6: flips after completion detected 100%; latched 0->1 upset before completion gives a FALSE token w.p. m/(m+1) :: 3/4
+[EXACT] E2 3-of-6: undetected double-flip rate = m(n-m)/C(n,2) :: 3/5
+      S2x8 false-token exposure = 25/72, single-flip detection after completion = 1
+[EXACT] E3 S2x8 exposure is below the full 2-of-n value 2/3 :: 25/72
+[EXACT] E4 constant-weight distance-4 code (3-of-6, 4 words, 2 bits) has ZERO false-token exposure
+[NEGCTL] E4a distance 4 alone is NOT enough: the antichain {0111, 1000} has mixed weight :: exposure 1/5
+[EXACT] E4b exact condition: exposure is 0 iff every ordered pair of words has |t minus s| >= 2 (all antichain pairs on 6 wires; exposure is decided pair by pair) :: 1351 pairs
+[EXACT] E4c with constant weight that condition IS distance >= 4 (all equal-weight pairs on 10 wires) :: 91866 pairs
+[EXACT] E4d S2x8 x2 is constant-weight: all 256 words toggle exactly 2 wires in each lane, so all 65536 word-to-word transitions do
+[EXACT] E4e S2x8 has distance 2, so it is outside E4; sparse-14 mixes weights, so distance says nothing by itself :: exposures: S2x8 25/72, sparse-14 3884/9563
+[NEGCTL] E5 NRZ detects no flip; an upset on an IDLE link is a legal token for every one-hot word and for no S2x8 word
+
+== 11. Clock-tree crossover length L* (sync wins beyond L*)
+[SYMPY] K1 H-tree wire for 4^k sinks on a D x D die = (3D/2)(2^k - 1)
+[SYMPY] K2 L* = (2 l_c/u - l_x)/((1+2L)(a_d - a_s))
+      L=0: L*/(2 l_c/u - l_x) for RTL codec+ack (alpha 5): vs NRZ-8 1 | vs BI-8 256/443 | vs coupling-aware BI 256/443
+      L=1: L*/(2 l_c/u - l_x) for RTL codec+ack (alpha 5): vs NRZ-8 1/3 | vs BI-8 256/1329 | vs coupling-aware BI 8192/44459
+      L=2: L*/(2 l_c/u - l_x) for RTL codec+ack (alpha 5): vs NRZ-8 1/5 | vs BI-8 256/2215 | vs coupling-aware BI 16384/151441
+      L=4: L*/(2 l_c/u - l_x) for RTL codec+ack (alpha 5): vs NRZ-8 1/9 | vs BI-8 256/3987 | vs coupling-aware BI 8192/138397
+      L=5: L*/(2 l_c/u - l_x) for RTL codec+ack (alpha 5): vs NRZ-8 1/11 | vs BI-8 256/4873 | vs coupling-aware BI 8192/169737
+[EXACT] K3 random NRZ data: DI (alpha 4 + ack 1) loses per unit length to free-clock NRZ-8 (alpha 4) and BI-8
+[EXACT] K4 wire-only: S2x8 x2 + ack ties NRZ-8 at data activity 5/8 per bit, wins above and loses below (NRZ-8 energy summed over all masks and states)
+
+== 12. Event-driven gate-level simulation of the synthesized RTL netlist (async_codec_ref.sv -> Yosys gates)
+[EXACT] R1 netlist is bound to the shipped RTL by SHA-256 :: encoder 77 cells, decoder 177 cells
+[EXACT] R2 encoder netlist = specification on all 256 bytes
+[EXACT] R3 decoder netlist on all 256 received lane patterns: 16 words decode, 9 partials wait, 231 illegal are flagged AND refused (valid_o=0)
+[EXACT] R4 stimulus covers every (byte, arrival order) pair
+[EXACT] R5 end-to-end: 3 gate-delay corners x 6144 tokens x all 24 arrival orders, 0 errors, 0 lost, 0 duplicated :: 6933052 events
+[EXACT] R6 same with a near-zero ack wire
+[NEGCTL] N1 a wire that never arrives stalls the link and never yields a wrong word :: 32/32
+[NEGCTL] N2 NRZ-4 + strobe under arbitrary skew samples wrong data :: exact failure rate 49/80
+[NEGCTL] N3 (early, wrong nibble) of 32 arrival orders: C-element completion vs OR completion with unchecked data :: {'C': (0, 0), 'OR': (32, 25)}
+[NEGCTL] N3a the same swap in the decoder gates: the legality check refuses the partial word, so the link stops at word 0 instead of lying
+[NEGCTL] N4 sending a 2nd token before the ack can decode wrongly (one-token-per-round-trip limit) :: 240/256 token pairs mis-decodable, 116 share a wire
+[EXACT] N5a majority-keeper C-element holds 1 when one input falls :: (1, 1)
+[NEGCTL] N5b latch-inferred C-element (en = a~^b, d = a) drops its state :: (1, 0)
+
+ALL CHECKS PASSED: EXACT=89, NEGCTL=11, SYMPY=13
